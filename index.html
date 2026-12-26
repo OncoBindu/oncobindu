@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Oncobindu | Computational Oncogenomics & Precision Medicine</title>
+  <meta name="description" content="Oncobindu by Bindu — Dot-level computational precision in oncogenomics, dry-lab bioinformatics, and precision cancer research.">
   <style>
     :root {
       --primary: #0b5394;
@@ -11,10 +12,12 @@
       --primary-light: #e8f1fa;
       --accent: #008080;
       --accent-light: #e6f4f4;
-      --text-dark: #1f2937;
-      --text-muted: #4b5563;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
       --bg-light: #f8fafc;
       --border: #e2e8f0;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(11, 83, 148, 0.1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -26,17 +29,19 @@
       background: #ffffff;
     }
 
+    /* Sticky Glass Navigation */
     header {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 100;
     }
     .nav-container {
-      max-width: 1040px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 0.9rem 1.5rem;
+      padding: 0.85rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -46,63 +51,71 @@
     .logo {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.6rem;
       font-size: 1.45rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--primary);
       text-decoration: none;
+      letter-spacing: -0.02em;
     }
-    .logo-dot {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-    nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+    .logo span { color: var(--accent); }
+    nav { display: flex; flex-wrap: wrap; gap: 1.35rem; align-items: center; }
     nav a {
       text-decoration: none;
       color: var(--text-dark);
       font-weight: 500;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
+      transition: color 0.2s;
     }
     nav a:hover { color: var(--primary); }
+    .nav-cta {
+      background: var(--primary);
+      color: #ffffff !important;
+      padding: 0.45rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .nav-cta:hover { background: var(--primary-dark); }
 
+    /* Hero Banner */
     .hero {
-      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--accent) 100%);
+      background: radial-gradient(circle at top right, #0e66b5 0%, var(--primary-dark) 60%, #052544 100%);
       color: #ffffff;
-      padding: 4.5rem 1.5rem;
+      padding: 4.75rem 1.5rem;
     }
     .hero-inner {
-      max-width: 1040px;
+      max-width: 1080px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
+      grid-template-columns: 1.3fr 0.7fr;
       gap: 2.5rem;
       align-items: center;
     }
     .hero-badge {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.15);
-      padding: 0.3rem 0.85rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.35rem 0.9rem;
       border-radius: 20px;
-      font-size: 0.85rem;
-      margin-bottom: 1rem;
+      font-size: 0.83rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 1.1rem;
     }
-    .hero h1 { font-size: 2.75rem; line-height: 1.2; margin-bottom: 1rem; }
-    .hero p { font-size: 1.1rem; opacity: 0.95; margin-bottom: 1.75rem; }
-    .hero-buttons { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+    .hero h1 { font-size: 2.9rem; line-height: 1.15; margin-bottom: 1rem; letter-spacing: -0.02em; }
+    .hero p { font-size: 1.12rem; opacity: 0.94; margin-bottom: 1.85rem; max-width: 600px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 0.9rem; }
     .btn {
       display: inline-block;
       background: #ffffff;
       color: var(--primary);
-      padding: 0.75rem 1.6rem;
+      padding: 0.78rem 1.65rem;
       border-radius: 6px;
       text-decoration: none;
       font-weight: 600;
       font-size: 0.95rem;
+      transition: transform 0.15s, background 0.2s;
     }
-    .btn:hover { background: var(--primary-light); }
+    .btn:hover { background: var(--primary-light); transform: translateY(-1px); }
     .btn-outline {
       background: transparent;
       color: #ffffff;
@@ -110,58 +123,116 @@
     }
     .btn-outline:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
 
-    .hero-visual-placeholder {
-      background: rgba(255, 255, 255, 0.12);
-      border: 2px dashed rgba(255, 255, 255, 0.45);
-      border-radius: 12px;
-      height: 240px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+    /* Custom Bindu Precision SVG Visual Card */
+    .hero-visual-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 1.75rem 1.25rem;
       text-align: center;
-      padding: 1.5rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+    }
+    .hero-visual-caption {
+      font-size: 0.82rem;
+      opacity: 0.88;
+      margin-top: 0.85rem;
+      letter-spacing: 0.02em;
     }
 
-    section { max-width: 1040px; margin: 0 auto; padding: 4rem 1.5rem; }
+    /* Sections */
+    section { max-width: 1080px; margin: 0 auto; padding: 4.25rem 1.5rem; }
     .section-bg {
       background: var(--bg-light);
       max-width: 100%;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
-    .section-inner { max-width: 1040px; margin: 0 auto; }
-    h2 { font-size: 1.85rem; color: var(--primary); margin-bottom: 0.6rem; }
-    .section-subtitle { color: var(--text-muted); margin-bottom: 2rem; font-size: 1rem; }
+    .section-inner { max-width: 1080px; margin: 0 auto; }
+    h2 { font-size: 1.9rem; color: var(--primary); margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+    .section-subtitle { color: var(--text-muted); margin-bottom: 2.15rem; font-size: 1.02rem; }
 
+    /* Etymology Callout Box */
+    .etymology-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.75rem;
+    }
+    .etymology-box {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 1.25rem 1.4rem;
+      border-radius: 6px;
+    }
+    .etymology-box.teal {
+      background: var(--accent-light);
+      border-left-color: var(--accent);
+    }
+    .etymology-box h4 { color: var(--primary-dark); margin-bottom: 0.3rem; font-size: 1.05rem; }
+    .etymology-box.teal h4 { color: #005959; }
+    .etymology-box p { font-size: 0.93rem; color: var(--text-dark); }
+
+    /* Cards & Dry-Lab Stack */
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 1.5rem;
     }
     .card {
       background: #ffffff;
-      border-radius: 8px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      padding: 1.65rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
     }
-    .card-banner {
-      height: 110px;
-      background: var(--primary-light);
-      color: var(--primary);
-      display: flex;
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .card-icon {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-weight: 600;
-      font-size: 0.85rem;
-      border-bottom: 1px solid var(--border);
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
     }
-    .card-banner.teal { background: var(--accent-light); color: var(--accent); }
-    .card-body { padding: 1.4rem; flex: 1; }
-    .card h3 { color: var(--accent); margin-bottom: 0.5rem; font-size: 1.15rem; }
+    .card-icon.teal { background: var(--accent-light); color: var(--accent); }
+    .card h3 { color: var(--text-dark); margin-bottom: 0.55rem; font-size: 1.18rem; }
     .card p { color: var(--text-muted); font-size: 0.95rem; }
+
+    .tech-tags { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 2rem; }
+    .tech-tag {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text-dark);
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Interactive Filter Tabs for Curated Updates */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; }
+    .filter-btn {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.45rem 1rem;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
 
     .update-item {
       background: #ffffff;
@@ -169,36 +240,39 @@
       border-top: 1px solid var(--border);
       border-right: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      padding: 1.35rem 1.5rem;
-      border-radius: 6px;
+      padding: 1.45rem 1.6rem;
+      border-radius: 8px;
       margin-bottom: 1.15rem;
+      box-shadow: var(--shadow-sm);
     }
     .update-meta {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--accent);
       font-weight: 700;
       margin-bottom: 0.35rem;
     }
-    .update-item h3 { font-size: 1.12rem; margin-bottom: 0.45rem; color: var(--text-dark); }
-    .update-item p { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.65rem; }
+    .update-item h3 { font-size: 1.14rem; margin-bottom: 0.45rem; color: var(--text-dark); }
+    .update-item p { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.7rem; }
     .update-item a { color: var(--primary); font-size: 0.9rem; font-weight: 600; text-decoration: none; }
     .update-item a:hover { text-decoration: underline; }
 
+    /* Founder Bio */
     .bio-wrapper {
       background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 2rem;
+      border-radius: 12px;
+      padding: 2.25rem;
       display: flex;
-      gap: 2rem;
+      gap: 2.25rem;
       align-items: flex-start;
       flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
     }
     .bio-photo-placeholder {
-      width: 140px;
-      height: 140px;
+      width: 145px;
+      height: 145px;
       border-radius: 50%;
       border: 3px dashed var(--primary);
       background: var(--primary-light);
@@ -208,17 +282,17 @@
       justify-content: center;
       text-align: center;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       padding: 0.75rem;
       flex-shrink: 0;
     }
     .bio-details { flex: 1; min-width: 260px; }
-    .bio-role { color: var(--accent); font-weight: 600; font-size: 0.98rem; margin-bottom: 0.75rem; }
-    .social-links { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.25rem; }
+    .bio-role { color: var(--accent); font-weight: 600; font-size: 0.98rem; margin-bottom: 0.8rem; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.35rem; }
     .social-pill {
       display: inline-flex;
       align-items: center;
-      padding: 0.45rem 0.95rem;
+      padding: 0.45rem 1rem;
       background: var(--primary-light);
       color: var(--primary);
       border-radius: 20px;
@@ -226,92 +300,34 @@
       font-size: 0.88rem;
       font-weight: 600;
       border: 1px solid #cfe0f5;
+      transition: all 0.2s;
     }
     .social-pill:hover { background: var(--primary); color: #ffffff; }
 
+    /* Contact & Copy Email */
     .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 2rem; }
     .contact-card {
       background: var(--primary-light);
-      padding: 1.75rem;
-      border-radius: 8px;
+      padding: 1.85rem;
+      border-radius: 10px;
       border: 1px solid #cfe0f5;
     }
-    .contact-card h3 { color: var(--primary); margin-bottom: 1rem; font-size: 1.2rem; }
-    .contact-row { margin-bottom: 0.9rem; font-size: 0.95rem; }
-    .contact-row strong {
-      display: block;
-      color: var(--text-dark);
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-    .contact-row a { color: var(--primary); font-weight: 600; text-decoration: none; }
-    .contact-row a:hover { text-decoration: underline; }
-
-    form {
-      background: #ffffff;
-      padding: 1.75rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-    .form-group label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 0.35rem;
-      color: var(--text-dark);
-    }
-    input, select, textarea {
-      width: 100%;
-      padding: 0.75rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      font-family: inherit;
-      font-size: 0.95rem;
-    }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
-    .btn-submit {
-      background: var(--primary);
-      color: #ffffff;
-      padding: 0.85rem 1.5rem;
-      border: none;
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 0.98rem;
-      cursor: pointer;
-    }
-    .btn-submit:hover { background: var(--primary-dark); }
-    .form-note { font-size: 0.8rem; color: var(--text-muted); }
-
-    footer {
-      background: #1e293b;
-      color: #cbd5e1;
-      padding: 2.5rem 1.5rem;
-      text-align: center;
-      font-size: 0.9rem;
-    }
-    footer a { color: #93c5fd; text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-
-    @media (max-width: 768px) {
-      .hero-inner, .contact-grid { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 2.15rem; }
-    }
-  </style>
-</head>
-<body>
-    <header>
+```html
+  <header>
     <div class="nav-container">
-      <a href="#" class="logo"><span class="logo-dot"></span> Oncobindu</a>
+      <a href="#" class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" stroke="#0b5394" stroke-width="2" stroke-dasharray="3 3"/>
+          <circle cx="12" cy="12" r="4.5" fill="#008080"/>
+        </svg>
+        Onco<span>bindu</span>
+      </a>
       <nav>
         <a href="#about">About</a>
         <a href="#focus">Focus Areas</a>
         <a href="#updates">Curated Updates</a>
         <a href="#founder">About Bindu</a>
-        <a href="#contact">Contact</a>
+        <a href="#contact" class="nav-cta">Contact</a>
       </nav>
     </div>
   </header>
@@ -327,75 +343,102 @@
           <a href="#contact" class="btn btn-outline">Connect with Bindu</a>
         </div>
       </div>
-      <div class="hero-visual-placeholder">
-        <strong>[Hero Visual Placeholder]</strong>
-        <span style="font-size: 0.85rem; opacity: 0.9; margin-top: 0.4rem;">Replace with Genomic Data / DNA Graphic</span>
+
+      <div class="hero-visual-card">
+        <svg width="160" height="160" viewBox="0 0 160 160" fill="none" aria-label="Oncobindu Precision Genomic Target">
+          <circle cx="80" cy="80" r="68" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <circle cx="80" cy="80" r="46" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+          <circle cx="80" cy="80" r="24" stroke="#5eead4" stroke-width="2"/>
+          <circle cx="80" cy="80" r="8" fill="#ffffff"/>
+          <circle cx="80" cy="12" r="4" fill="#5eead4"/>
+          <circle cx="126" cy="80" r="4" fill="#93c5fd"/>
+          <circle cx="56" cy="120" r="4" fill="#5eead4"/>
+        </svg>
+        <div class="hero-visual-caption"><strong>The Bindu Principle:</strong> Pinpoint Genomic Resolution</div>
       </div>
     </div>
   </div>
 
   <section id="about">
     <h2>About Oncobindu</h2>
-    <p class="section-subtitle">Where dot-level precision meets cancer genomics.</p>
+    <p class="section-subtitle">Where dot-level computational precision meets cancer genomics.</p>
     <p>
       Oncobindu is an independent initiative by Bindu, born at the intersection of her name and her scientific focus.
-      In Sanskrit, <strong>"Bindu"</strong> signifies a singular, exact point—symbolizing dot-level computational precision—while
-      <strong>"Onco"</strong> reflects her dedication to oncology. Together, Oncobindu embodies her work in precision medicine and
-      oncogenomics: applying dry-lab bioinformatics, genomic data analysis, and molecular profiling to decode the
-      genetic architecture of cancer. The platform serves as a hub for curated updates, clinical perspectives, and
-      evidence-based resources in precision cancer care.
+      Together, Oncobindu embodies her work in precision medicine and oncogenomics: applying dry-lab bioinformatics,
+      genomic data analysis, and molecular profiling to decode the genetic architecture of cancer. The platform serves
+      as a hub for curated updates, clinical perspectives, and evidence-based resources in precision cancer care.
     </p>
+    <div class="etymology-grid">
+      <div class="etymology-box">
+        <h4>Onco &mdash; Cancer Biology</h4>
+        <p>Focused on tumor heterogeneity, somatic driver mutations, and molecular pathways underlying cancer progression.</p>
+      </div>
+      <div class="etymology-box teal">
+        <h4>Bindu &mdash; Dot-Level Precision</h4>
+        <p>Named after Bindu and the Sanskrit concept of a singular focal point—symbolizing single-nucleotide and dry-lab analytical accuracy.</p>
+      </div>
+    </div>
   </section>
 
   <div class="section-bg">
     <section id="focus" class="section-inner">
-      <h2>Key Focus Areas</h2>
-      <p class="section-subtitle">Core pillars of dry-lab research and curation on Oncobindu.</p>
+      <h2>Key Focus Areas &amp; Dry-Lab Stack</h2>
+      <p class="section-subtitle">Core pillars of computational research and curation on Oncobindu.</p>
       <div class="grid-3">
         <div class="card">
-          <div class="card-banner">[Image Placeholder: Genomics]</div>
-          <div class="card-body">
-            <h3>Computational Oncogenomics</h3>
-            <p>Dry-lab analysis of tumor sequencing data (WES/WGS/RNA-seq), somatic variant calling, and biomarker discovery.</p>
-          </div>
+          <div class="card-icon">01</div>
+          <h3>Computational Oncogenomics</h3>
+          <p>Dry-lab analysis of tumor sequencing data (WES/WGS/RNA-seq), somatic variant calling, and biomarker discovery.</p>
         </div>
         <div class="card">
-          <div class="card-banner teal">[Image Placeholder: Precision Medicine]</div>
-          <div class="card-body">
-            <h3>Precision Medicine</h3>
-            <p>Translating molecular signatures and actionable mutations into targeted, data-driven therapeutic perspectives.</p>
-          </div>
+          <div class="card-icon teal">02</div>
+          <h3>Precision Medicine</h3>
+          <p>Translating molecular signatures and actionable mutations into targeted, data-driven therapeutic perspectives.</p>
         </div>
         <div class="card">
-          <div class="card-banner">[Image Placeholder: Dry-Lab Tools]</div>
-          <div class="card-body">
-            <h3>Curated Updates &amp; Resources</h3>
-            <p>Evidence-based literature syntheses, clinical trial insights, and open-access bioinformatics databases.</p>
-          </div>
+          <div class="card-icon">03</div>
+          <h3>Curated Updates &amp; Resources</h3>
+          <p>Evidence-based literature syntheses, clinical trial insights, and open-access bioinformatics databases.</p>
         </div>
+      </div>
+
+      <div class="tech-tags" aria-label="Placeholder Dry-Lab Toolkit">
+        <span class="tech-tag">NGS Data Analysis</span>
+        <span class="tech-tag">Somatic Variant Calling</span>
+        <span class="tech-tag">Python &amp; R / Bioconductor</span>
+        <span class="tech-tag">TCGA &amp; cBioPortal</span>
+        <span class="tech-tag">OncoKB &amp; COSMIC</span>
+        <span class="tech-tag">Nextflow / Snakemake</span>
       </div>
     </section>
   </div>
 
   <section id="updates">
     <h2>Curated Updates &amp; Evidence-Based Resources</h2>
-    <p class="section-subtitle">[Placeholder Feed: Replace these dummy entries with literature reviews, notes, or publications]</p>
+    <p class="section-subtitle">Filter by category below &bull; <em>[Placeholder Feed: Replace with Bindu's literature notes &amp; publications]</em></p>
 
-    <div class="update-item">
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterUpdates('all', this)">All Updates</button>
+      <button class="filter-btn" onclick="filterUpdates('literature', this)">Curated Literature</button>
+      <button class="filter-btn" onclick="filterUpdates('clinical', this)">Clinical Perspectives</button>
+      <button class="filter-btn" onclick="filterUpdates('resource', this)">Dry-Lab Resources</button>
+    </div>
+
+    <div class="update-item" data-category="literature">
       <div class="update-meta">Curated Literature &bull; [Dummy Date: Dec 2026]</div>
       <h3>[Dummy Title] Benchmarking Somatic Variant Callers in Low-Purity Tumor Samples</h3>
       <p>A concise dry-lab synthesis comparing sensitivity and precision across Mutect2, Strelka2, and VarScan2 for detecting subclonal driver mutations in clinical sequencing datasets.</p>
       <a href="#updates">Read Full Summary / DOI &rarr;</a>
     </div>
 
-    <div class="update-item">
+    <div class="update-item" data-category="clinical">
       <div class="update-meta">Clinical Perspective &bull; [Dummy Date: Nov 2026]</div>
       <h3>[Dummy Title] Actionable Biomarkers &amp; Molecular Tumor Boards in Precision Cancer Care</h3>
       <p>Exploring how genomic knowledgebases (OncoKB, CIViC, COSMIC) standardize variant interpretation for targeted therapies and clinical trial matching.</p>
       <a href="#updates">Explore Clinical Notes &rarr;</a>
     </div>
 
-    <div class="update-item">
+    <div class="update-item" data-category="resource">
       <div class="update-meta">Dry-Lab Resource &bull; [Dummy Date: Oct 2026]</div>
       <h3>[Dummy Title] Starter Reference Guide: Public Cancer Genomics Repositories</h3>
       <p>Curated directory covering TCGA, ICGC, cBioPortal, and DepMap with practical notes on accessing multi-omics cohorts for computational research.</p>
@@ -421,7 +464,7 @@
             <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-pill">LinkedIn</a>
             <a href="https://orcid.org" target="_blank" rel="noopener" class="social-pill">ORCID</a>
             <a href="https://github.com" target="_blank" rel="noopener" class="social-pill">GitHub</a>
-            <a href="https://google.com" target="_blank" rel="noopener" class="social-pill">Google Scholar</a>
+            <a href="https://scholar.google.com" target="_blank" rel="noopener" class="social-pill">Google Scholar</a>
             <a href="https://x.com" target="_blank" rel="noopener" class="social-pill">X (Twitter)</a>
             <a href="mailto:work.bench@oncobindu.com" class="social-pill">Zoho Mail</a>
           </div>
@@ -438,26 +481,32 @@
         <h3>Direct Contact (Zoho Mail)</h3>
         <div class="contact-row">
           <strong>Research &amp; Dry-Lab Workbench</strong>
-          <a href="mailto:work.bench@oncobindu.com">work.bench@oncobindu.com</a>
+          <div class="email-line">
+            <a href="mailto:work.bench@oncobindu.com">work.bench@oncobindu.com</a>
+            <button type="button" class="copy-btn" onclick="copyEmail('work.bench@oncobindu.com', this)">Copy</button>
+          </div>
         </div>
         <div class="contact-row">
           <strong>General &amp; Editorial Inquiries</strong>
-          <a href="mailto:hello@oncobindu.com">hello@oncobindu.com</a>
+          <div class="email-line">
+            <a href="mailto:hello@oncobindu.com">hello@oncobindu.com</a>
+            <button type="button" class="copy-btn" onclick="copyEmail('hello@oncobindu.com', this)">Copy</button>
+          </div>
         </div>
         <div class="contact-row">
           <strong>Location</strong>
           <span>Hyderabad, Telangana, India</span>
         </div>
-        <div class="contact-row">
+        <div class="contact-row" style="margin-bottom: 0;">
           <strong>Domain &amp; Hosting</strong>
-          <span>oncobindu.com &bull; Powered by GitHub Pages &amp; Zoho</span>
+          <span>oncobindu.com &bull; GitHub Pages &amp; Zoho</span>
         </div>
       </div>
 
       <form action="mailto:work.bench@oncobindu.com" method="post" enctype="text/plain">
         <div class="form-group">
           <label for="name">Your Name</label>
-          <input type="text" id="name" name="Name" placeholder="Dr. / Mr. / Ms. Full Name" required>
+              <input type="text" id="name" name="Name" placeholder="Dr. / Mr. / Ms. Full Name" required>
         </div>
         <div class="form-group">
           <label for="email">Your Email Address</label>
@@ -465,7 +514,7 @@
         </div>
         <div class="form-group">
           <label for="topic">Subject / Inquiry Type</label>
-          <select id="topic" name="Subject">
+          <select id="topic" name="Topic">
             <option value="Research Collaboration">Research / Dry-Lab Collaboration</option>
             <option value="Curated Update Suggestion">Curated Update / Paper Suggestion</option>
             <option value="General Inquiry">General Inquiry</option>
@@ -487,8 +536,27 @@
       Workbench: <a href="mailto:work.bench@oncobindu.com">work.bench@oncobindu.com</a> |
       General: <a href="mailto:hello@oncobindu.com">hello@oncobindu.com</a>
     </p>
+    <p style="margin-top: 0.5rem; font-size: 0.8rem; opacity: 0.8;">
+      Disclaimer: Content on Oncobindu is curated for educational and scientific research purposes only and does not constitute medical advice.
+    </p>
   </footer>
+
+  <script>
+    function filterUpdates(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      document.querySelectorAll('.update-item').forEach(function(item) {
+        item.style.display = (category === 'all' || item.dataset.category === category) ? 'block' : 'none';
+      });
+    }
+
+    function copyEmail(email, btn) {
+      navigator.clipboard.writeText(email);
+      var original = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(function() { btn.textContent = original; }, 1800);
+    }
+  </script>
 
 </body>
 </html>
-
