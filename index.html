@@ -59,11 +59,7 @@
       border-radius: 50%;
       background: var(--accent);
     }
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-    }
+    nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
     nav a {
       text-decoration: none;
       color: var(--text-dark);
@@ -91,7 +87,6 @@
       padding: 0.3rem 0.85rem;
       border-radius: 20px;
       font-size: 0.85rem;
-      letter-spacing: 0.03em;
       margin-bottom: 1rem;
     }
     .hero h1 { font-size: 2.75rem; line-height: 1.2; margin-bottom: 1rem; }
@@ -128,11 +123,7 @@
       padding: 1.5rem;
     }
 
-    section {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 4rem 1.5rem;
-    }
+    section { max-width: 1040px; margin: 0 auto; padding: 4rem 1.5rem; }
     .section-bg {
       background: var(--bg-light);
       max-width: 100%;
@@ -140,16 +131,8 @@
       border-bottom: 1px solid var(--border);
     }
     .section-inner { max-width: 1040px; margin: 0 auto; }
-    h2 {
-      font-size: 1.85rem;
-      color: var(--primary);
-      margin-bottom: 0.6rem;
-    }
-    .section-subtitle {
-      color: var(--text-muted);
-      margin-bottom: 2rem;
-      font-size: 1rem;
-    }
+    h2 { font-size: 1.85rem; color: var(--primary); margin-bottom: 0.6rem; }
+    .section-subtitle { color: var(--text-muted); margin-bottom: 2rem; font-size: 1rem; }
 
     .grid-3 {
       display: grid;
@@ -165,7 +148,7 @@
       flex-direction: column;
     }
     .card-banner {
-      height: 120px;
+      height: 110px;
       background: var(--primary-light);
       color: var(--primary);
       display: flex;
@@ -175,10 +158,7 @@
       font-size: 0.85rem;
       border-bottom: 1px solid var(--border);
     }
-    .card-banner.teal {
-      background: var(--accent-light);
-      color: var(--accent);
-    }
+    .card-banner.teal { background: var(--accent-light); color: var(--accent); }
     .card-body { padding: 1.4rem; flex: 1; }
     .card h3 { color: var(--accent); margin-bottom: 0.5rem; font-size: 1.15rem; }
     .card p { color: var(--text-muted); font-size: 0.95rem; }
@@ -233,18 +213,8 @@
       flex-shrink: 0;
     }
     .bio-details { flex: 1; min-width: 260px; }
-    .bio-role {
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 0.98rem;
-      margin-bottom: 0.75rem;
-    }
-    .social-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-top: 1.25rem;
-    }
+    .bio-role { color: var(--accent); font-weight: 600; font-size: 0.98rem; margin-bottom: 0.75rem; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.25rem; }
     .social-pill {
       display: inline-flex;
       align-items: center;
@@ -259,11 +229,7 @@
     }
     .social-pill:hover { background: var(--primary); color: #ffffff; }
 
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.3fr;
-      gap: 2rem;
-    }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 2rem; }
     .contact-card {
       background: var(--primary-light);
       padding: 1.75rem;
@@ -306,10 +272,7 @@
       font-family: inherit;
       font-size: 0.95rem;
     }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
     .btn-submit {
       background: var(--primary);
       color: #ffffff;
@@ -340,8 +303,7 @@
   </style>
 </head>
 <body>
-
-  <header>
+    <header>
     <div class="nav-container">
       <a href="#" class="logo"><span class="logo-dot"></span> Oncobindu</a>
       <nav>
@@ -359,5 +321,174 @@
       <div>
         <span class="hero-badge">Precision Medicine &bull; Oncogenomics</span>
         <h1>Oncobindu</h1>
-        <p>
-          Dot-level computational precision in cancer genomics—curating dry-lab insights,
+        <p>Dot-level computational precision in cancer genomics—curating dry-lab insights, clinical perspectives, and evidence-based resources in precision cancer biology.</p>
+        <div class="hero-buttons">
+          <a href="#updates" class="btn">Explore Curated Updates</a>
+          <a href="#contact" class="btn btn-outline">Connect with Bindu</a>
+        </div>
+      </div>
+      <div class="hero-visual-placeholder">
+        <strong>[Hero Visual Placeholder]</strong>
+        <span style="font-size: 0.85rem; opacity: 0.9; margin-top: 0.4rem;">Replace with Genomic Data / DNA Graphic</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <h2>About Oncobindu</h2>
+    <p class="section-subtitle">Where dot-level precision meets cancer genomics.</p>
+    <p>
+      Oncobindu is an independent initiative by Bindu, born at the intersection of her name and her scientific focus.
+      In Sanskrit, <strong>"Bindu"</strong> signifies a singular, exact point—symbolizing dot-level computational precision—while
+      <strong>"Onco"</strong> reflects her dedication to oncology. Together, Oncobindu embodies her work in precision medicine and
+      oncogenomics: applying dry-lab bioinformatics, genomic data analysis, and molecular profiling to decode the
+      genetic architecture of cancer. The platform serves as a hub for curated updates, clinical perspectives, and
+      evidence-based resources in precision cancer care.
+    </p>
+  </section>
+
+  <div class="section-bg">
+    <section id="focus" class="section-inner">
+      <h2>Key Focus Areas</h2>
+      <p class="section-subtitle">Core pillars of dry-lab research and curation on Oncobindu.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-banner">[Image Placeholder: Genomics]</div>
+          <div class="card-body">
+            <h3>Computational Oncogenomics</h3>
+            <p>Dry-lab analysis of tumor sequencing data (WES/WGS/RNA-seq), somatic variant calling, and biomarker discovery.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-banner teal">[Image Placeholder: Precision Medicine]</div>
+          <div class="card-body">
+            <h3>Precision Medicine</h3>
+            <p>Translating molecular signatures and actionable mutations into targeted, data-driven therapeutic perspectives.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-banner">[Image Placeholder: Dry-Lab Tools]</div>
+          <div class="card-body">
+            <h3>Curated Updates &amp; Resources</h3>
+            <p>Evidence-based literature syntheses, clinical trial insights, and open-access bioinformatics databases.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section id="updates">
+    <h2>Curated Updates &amp; Evidence-Based Resources</h2>
+    <p class="section-subtitle">[Placeholder Feed: Replace these dummy entries with literature reviews, notes, or publications]</p>
+
+    <div class="update-item">
+      <div class="update-meta">Curated Literature &bull; [Dummy Date: Dec 2026]</div>
+      <h3>[Dummy Title] Benchmarking Somatic Variant Callers in Low-Purity Tumor Samples</h3>
+      <p>A concise dry-lab synthesis comparing sensitivity and precision across Mutect2, Strelka2, and VarScan2 for detecting subclonal driver mutations in clinical sequencing datasets.</p>
+      <a href="#updates">Read Full Summary / DOI &rarr;</a>
+    </div>
+
+    <div class="update-item">
+      <div class="update-meta">Clinical Perspective &bull; [Dummy Date: Nov 2026]</div>
+      <h3>[Dummy Title] Actionable Biomarkers &amp; Molecular Tumor Boards in Precision Cancer Care</h3>
+      <p>Exploring how genomic knowledgebases (OncoKB, CIViC, COSMIC) standardize variant interpretation for targeted therapies and clinical trial matching.</p>
+      <a href="#updates">Explore Clinical Notes &rarr;</a>
+    </div>
+
+    <div class="update-item">
+      <div class="update-meta">Dry-Lab Resource &bull; [Dummy Date: Oct 2026]</div>
+      <h3>[Dummy Title] Starter Reference Guide: Public Cancer Genomics Repositories</h3>
+      <p>Curated directory covering TCGA, ICGC, cBioPortal, and DepMap with practical notes on accessing multi-omics cohorts for computational research.</p>
+      <a href="#updates">View Resource List &rarr;</a>
+    </div>
+  </section>
+
+  <div class="section-bg">
+    <section id="founder" class="section-inner">
+      <h2>About Bindu</h2>
+      <p class="section-subtitle">Curator &amp; Founder of Oncobindu</p>
+      <div class="bio-wrapper">
+        <div class="bio-photo-placeholder">[Bindu Photo Placeholder]</div>
+        <div class="bio-details">
+          <h3>Bindu [Last Name]</h3>
+          <div class="bio-role">[Placeholder Title: Computational Biologist / Oncogenomics Researcher]</div>
+          <p>
+            [Placeholder Bio: Replace this paragraph with 3–4 sentences highlighting Bindu's academic background,
+            training in bioinformatics or cancer biology, technical toolkit (e.g., R, Python, Nextflow, NGS pipelines),
+            and long-term vision for precision cancer research.]
+          </p>
+          <div class="social-links">
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-pill">LinkedIn</a>
+            <a href="https://orcid.org" target="_blank" rel="noopener" class="social-pill">ORCID</a>
+            <a href="https://github.com" target="_blank" rel="noopener" class="social-pill">GitHub</a>
+            <a href="https://google.com" target="_blank" rel="noopener" class="social-pill">Google Scholar</a>
+            <a href="https://x.com" target="_blank" rel="noopener" class="social-pill">X (Twitter)</a>
+            <a href="mailto:work.bench@oncobindu.com" class="social-pill">Zoho Mail</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section id="contact">
+    <h2>Contact &amp; Collaborations</h2>
+    <p class="section-subtitle">Reach out for research discussions, dry-lab collaborations, or feedback on curated resources.</p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>Direct Contact (Zoho Mail)</h3>
+        <div class="contact-row">
+          <strong>Research &amp; Dry-Lab Workbench</strong>
+          <a href="mailto:work.bench@oncobindu.com">work.bench@oncobindu.com</a>
+        </div>
+        <div class="contact-row">
+          <strong>General &amp; Editorial Inquiries</strong>
+          <a href="mailto:hello@oncobindu.com">hello@oncobindu.com</a>
+        </div>
+        <div class="contact-row">
+          <strong>Location</strong>
+          <span>Hyderabad, Telangana, India</span>
+        </div>
+        <div class="contact-row">
+          <strong>Domain &amp; Hosting</strong>
+          <span>oncobindu.com &bull; Powered by GitHub Pages &amp; Zoho</span>
+        </div>
+      </div>
+
+      <form action="mailto:work.bench@oncobindu.com" method="post" enctype="text/plain">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="Name" placeholder="Dr. / Mr. / Ms. Full Name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Your Email Address</label>
+          <input type="email" id="email" name="Email" placeholder="name@institution.org" required>
+        </div>
+        <div class="form-group">
+          <label for="topic">Subject / Inquiry Type</label>
+          <select id="topic" name="Subject">
+            <option value="Research Collaboration">Research / Dry-Lab Collaboration</option>
+            <option value="Curated Update Suggestion">Curated Update / Paper Suggestion</option>
+            <option value="General Inquiry">General Inquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="Message" rows="4" placeholder="Write your message here..." required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send Message to Bindu</button>
+        <p class="form-note">* Opens your default email client addressed to <strong>work.bench@oncobindu.com</strong>.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 <strong>Oncobindu</strong> &bull; Curated by Bindu. All rights reserved.</p>
+    <p style="margin-top: 0.4rem;">
+      Workbench: <a href="mailto:work.bench@oncobindu.com">work.bench@oncobindu.com</a> |
+      General: <a href="mailto:hello@oncobindu.com">hello@oncobindu.com</a>
+    </p>
+  </footer>
+
+</body>
+</html>
+
