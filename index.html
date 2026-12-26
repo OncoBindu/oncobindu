@@ -572,40 +572,91 @@
     </section>
   </div>
 
-  <section id="contact">
+    <section id="contact">
     <h2>Contact &amp; Collaborations</h2>
-    <p class="section-subtitle">Reach out for research discussions, dry-lab collaborations, or feedback on curated resources.</p>
+    <p class="section-subtitle">Reach out for Ph.D. inquiries, dry-lab collaborations, or feedback on curated resources.</p>
+
     <div class="contact-grid">
-      <div class="contact-card">
-        <h3>Direct Contact (Zoho Mail)</h3>
-        <div class="contact-row">
-          <strong>Research &amp; Dry-Lab Workbench</strong>
-          <div class="email-line">
-            <a href="mailto:work.bench@oncobindu.com">work.bench@oncobindu.com</a>
-            <button type="button" class="copy-btn" onclick="copyEmail('work.bench@oncobindu.com', this)">Copy</button>
+      <!-- Crisp Direct Contact Card -->
+      <div class="contact-card" style="padding: 24px; border: 1px solid #cbd5e1; border-radius: 12px; background: #ffffff; color: #0f172a;">
+        <h3 style="margin-top: 0; margin-bottom: 20px; font-size: 1.25rem; font-weight: 700; color: #0f172a;">
+          Direct Contact
+        </h3>
+
+        <!-- Phone & WhatsApp -->
+                <!-- Phone & WhatsApp (Anti-Spam Click-to-Reveal) -->
+        <div style="margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid #f1f5f9;">
+          <strong style="display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: #64748b; margin-bottom: 6px;">
+            Phone &amp; WhatsApp
+          </strong>
+
+          <button type="button" id="reveal-phone-btn" onclick="revealContactNumber(this)"
+                  style="padding: 6px 12px; font-size: 0.85rem; font-weight: 600; color: #0b5394; background: #e8f1fa; border: 1px solid #b6d0ee; border-radius: 6px; cursor: pointer;">
+            Reveal Phone &amp; WhatsApp
+          </button>
+
+          <div id="revealed-phone-box" style="display: none; flex-wrap: wrap; align-items: center; gap: 10px;">
+            <a id="call-link" href="#" style="font-size: 1rem; font-weight: 600; color: #0f172a; text-decoration: none;"></a>
+            <a id="wa-link" href="#" target="_blank" rel="noopener noreferrer"
+               style="display: inline-flex; align-items: center; padding: 4px 10px; font-size: 0.8rem; font-weight: 600; color: #ffffff; background-color: #16a34a; border-radius: 6px; text-decoration: none;">
+              Chat on WhatsApp
+            </a>
+            <button type="button" id="copy-phone-btn"
+                    style="padding: 4px 10px; font-size: 0.8rem; font-weight: 500; color: #334155; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer;">
+              Copy
+            </button>
+          </div>
+
+          <span style="display: block; font-size: 0.8rem; color: #64748b; margin-top: 6px;">
+            Same number for voice calls &amp; WhatsApp &bull; Protected against spam bots
+          </span>
+        </div>
+
+
+        <!-- Research & Ph.D. Workbench Email -->
+        <div style="margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid #f1f5f9;">
+          <strong style="display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: #64748b; margin-bottom: 6px;">
+            Research, Ph.D. Inquiries &amp; Dry-Lab Workbench
+          </strong>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+            <a href="mailto:work.bench@oncobindu.com" style="font-size: 0.95rem; font-weight: 600; color: #0b5394; text-decoration: none;">
+              work.bench@oncobindu.com
+            </a>
+            <button type="button" onclick="copyText('work.bench@oncobindu.com', this)"
+                    style="padding: 4px 10px; font-size: 0.8rem; font-weight: 500; color: #334155; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer;">
+              Copy
+            </button>
           </div>
         </div>
-        <div class="contact-row">
-          <strong>General &amp; Editorial Inquiries</strong>
-          <div class="email-line">
-            <a href="mailto:hello@oncobindu.com">hello@oncobindu.com</a>
-            <button type="button" class="copy-btn" onclick="copyEmail('hello@oncobindu.com', this)">Copy</button>
+
+        <!-- General Inquiries Email -->
+        <div style="margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid #f1f5f9;">
+          <strong style="display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: #64748b; margin-bottom: 6px;">
+            General &amp; Editorial Inquiries
+          </strong>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+            <a href="mailto:hello@oncobindu.com" style="font-size: 0.95rem; font-weight: 600; color: #0b5394; text-decoration: none;">
+              hello@oncobindu.com
+            </a>
+            <button type="button" onclick="copyText('hello@oncobindu.com', this)"
+                    style="padding: 4px 10px; font-size: 0.8rem; font-weight: 500; color: #334155; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer;">
+              Copy
+            </button>
           </div>
         </div>
-        <div class="contact-row">
-          <strong>Location</strong>
-          <span>Hyderabad, Telangana, India</span>
-        </div>
-        <div class="contact-row" style="margin-bottom: 0;">
-          <strong>Domain &amp; Hosting</strong>
-          <span>oncobindu.com &bull; GitHub Pages &amp; Zoho</span>
+
+        <!-- Location & Hosting -->
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 0.85rem; color: #475569;">
+          <div><strong style="color: #0f172a;">Location:</strong> Hyderabad, Telangana, India</div>
+          <div><strong style="color: #0f172a;">Platform:</strong> oncobindu.com &bull; GitHub Pages &amp; Zoho</div>
         </div>
       </div>
 
+      <!-- Message Form -->
       <form action="mailto:work.bench@oncobindu.com" method="post" enctype="text/plain">
         <div class="form-group">
           <label for="name">Your Name</label>
-              <input type="text" id="name" name="Name" placeholder="Dr. / Mr. / Ms. Full Name" required>
+          <input type="text" id="name" name="Name" placeholder="Dr. / Mr. / Ms. Full Name" required>
         </div>
         <div class="form-group">
           <label for="email">Your Email Address</label>
@@ -614,7 +665,7 @@
         <div class="form-group">
           <label for="topic">Subject / Inquiry Type</label>
           <select id="topic" name="Topic">
-            <option value="Research Collaboration">Research / Dry-Lab Collaboration</option>
+            <option value="Ph.D. / Research Collaboration">Ph.D. Inquiry / Dry-Lab Collaboration</option>
             <option value="Curated Update Suggestion">Curated Update / Paper Suggestion</option>
             <option value="General Inquiry">General Inquiry</option>
           </select>
@@ -629,6 +680,7 @@
     </div>
   </section>
 
+
   <footer>
     <p>&copy; 2026 <strong>Oncobindu</strong> &bull; Curated by Bindu. All rights reserved.</p>
     <p style="margin-top: 0.4rem;">
@@ -640,14 +692,7 @@
     </p>
   </footer>
 
-  <script>
-
-      function toggleNote(btn) {
-      var drawer = btn.nextElementSibling;
-      var isOpen = drawer.style.display === 'block';
-      drawer.style.display = isOpen ? 'none' : 'block';
-      btn.textContent = isOpen ? 'Show Key Takeaway' : 'Hide Key Takeaway';
-    }
+    <script>
     function filterUpdates(category, btn) {
       document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
       btn.classList.add('active');
@@ -656,13 +701,47 @@
       });
     }
 
-    function copyEmail(email, btn) {
-      navigator.clipboard.writeText(email);
-      var original = btn.textContent;
-      btn.textContent = 'Copied!';
-      setTimeout(function() { btn.textContent = original; }, 1800);
+    function toggleNote(btn) {
+      var drawer = btn.nextElementSibling;
+      var isOpen = drawer.style.display === 'block';
+      drawer.style.display = isOpen ? 'none' : 'block';
+      btn.textContent = isOpen ? 'Show Key Takeaway' : 'Hide Key Takeaway';
     }
-  </script>
 
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(function() {
+        var originalText = btn.textContent;
+        btn.textContent = 'Copied!';
+        btn.style.backgroundColor = '#dcfce7';
+        btn.style.color = '#166534';
+        btn.style.borderColor = '#86efac';
+        setTimeout(function() {
+          btn.textContent = originalText;
+          btn.style.backgroundColor = '#f1f5f9';
+          btn.style.color = '#334155';
+          btn.style.borderColor = '#cbd5e1';
+        }, 2000);
+      });
+    }
+      function revealContactNumber(btn) {
+      var countryCode = '91';
+      var tenDigitNumber = '8309058155'; // Bindu: Replace XXXXXXXXXX with your 10-digit number
+      var fullIntl = '+' + countryCode + tenDigitNumber;
+      var formattedDisplay = '+91 ' + tenDigitNumber.slice(0, 5) + ' ' + tenDigitNumber.slice(5);
+
+      var callLink = document.getElementById('call-link');
+      callLink.href = 'tel:' + fullIntl;
+      callLink.textContent = formattedDisplay;
+
+      var waLink = document.getElementById('wa-link');
+      waLink.href = 'https://' + 'wa.me/' + countryCode + tenDigitNumber;
+
+      var copyBtn = document.getElementById('copy-phone-btn');
+      copyBtn.onclick = function() { copyText(fullIntl, copyBtn); };
+
+      btn.style.display = 'none';
+      document.getElementById('revealed-phone-box').style.display = 'flex';
+    }
+</script>
 </body>
 </html>
