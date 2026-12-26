@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Oncobindu | Computational Oncogenomics & Precision Medicine</title>
-  <meta name="description" content="Oncobindu by Bindu — Dot-level computational precision in oncogenomics, dry-lab bioinformatics, and precision medicine.">
+  <title>Oncobindu | Computational Oncogenomics &amp; Precision Medicine</title>
   <style>
     :root {
       --primary: #0b5394;
@@ -26,7 +25,6 @@
       background: #ffffff;
     }
 
-    /* Navigation */
     header {
       background: #ffffff;
       border-bottom: 1px solid var(--border);
@@ -73,7 +71,6 @@
     }
     nav a:hover { color: var(--primary); }
 
-    /* Hero Section */
     .hero {
       background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--accent) 100%);
       color: #ffffff;
@@ -137,7 +134,6 @@
       margin-top: 0.5rem;
     }
 
-    /* Sections */
     section {
       max-width: 1040px;
       margin: 0 auto;
@@ -161,7 +157,6 @@
       font-size: 1rem;
     }
 
-    /* Cards Grid */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -185,7 +180,6 @@
     .card h3 { color: var(--accent); margin-bottom: 0.5rem; font-size: 1.15rem; }
     .card p { color: var(--text-muted); font-size: 0.95rem; }
 
-    /* Curated Updates & Publications */
     .update-item {
       background: #ffffff;
       border-left: 4px solid var(--accent);
@@ -209,7 +203,6 @@
     .update-item a { color: var(--primary); font-size: 0.9rem; font-weight: 600; text-decoration: none; }
     .update-item a:hover { text-decoration: underline; }
 
-    /* Bio & Social Links */
     .bio-wrapper {
       background: #ffffff;
       border: 1px solid var(--border);
@@ -257,7 +250,6 @@
     }
     .social-pill:hover { background: var(--primary); color: #ffffff; }
 
-    /* Contact Section & Form */
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr 1.3fr;
@@ -271,7 +263,13 @@
     }
     .contact-card h3 { color: var(--primary); margin-bottom: 1rem; font-size: 1.2rem; }
     .contact-row { margin-bottom: 0.9rem; font-size: 0.95rem; }
-    .contact-row strong { display: block; color: var(--text-dark); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    .contact-row strong {
+      display: block;
+      color: var(--text-dark);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
     .contact-row a { color: var(--primary); font-weight: 600; text-decoration: none; }
     .contact-row a:hover { text-decoration: underline; }
 
@@ -316,7 +314,6 @@
     .btn-submit:hover { background: var(--primary-dark); }
     .form-note { font-size: 0.8rem; color: var(--text-muted); }
 
-    /* Footer */
     footer {
       background: #1e293b;
       color: #cbd5e1;
@@ -335,7 +332,6 @@
 </head>
 <body>
 
-  <!-- Navigation -->
   <header>
     <div class="nav-container">
       <a href="#" class="logo"><span class="logo-dot"></span> Oncobindu</a>
@@ -349,13 +345,16 @@
     </div>
   </header>
 
-  <!-- Hero Banner -->
   <div class="hero">
     <div class="hero-inner">
       <div>
         <span class="hero-badge">Precision Medicine &bull; Oncogenomics</span>
         <h1>Oncobindu</h1>
-        <p>
-          Dot-level computational precision in cancer genomics—curating dry-lab insights,
-          clinical perspectives, and evidence-based resources in precision oncology.
-        </p>
+        <p>Dot-level computational precision in cancer genomics—curating dry-lab insights, clinical perspectives, and evidence-based resources in precision oncology.</p>
+        <div class="hero-buttons">
+          <a href="#updates" class="btn">Explore Curated Updates</a>
+          <a href="#contact" class="btn btn-outline">Connect with Bindu</a>
+        </div>
+      </div>
+      <div class="hero-image-box">
+        <img src="https://placehold.co" alt="Oncogenomics Visual Placeholder">
