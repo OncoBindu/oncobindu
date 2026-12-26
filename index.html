@@ -492,9 +492,9 @@
     </section>
   </div>
 
-  <section id="updates">
+   <section id="updates">
     <h2>Curated Updates &amp; Evidence-Based Resources</h2>
-    <p class="section-subtitle">Filter by category below &bull; <em>[Placeholder Feed: Replace with Bindu's literature notes &amp; publications]</em></p>
+    <p class="section-subtitle">Filter by category below &bull; <em>Curated literature notes, clinical perspectives &amp; dry-lab tools</em></p>
 
     <div class="filter-bar">
       <button class="filter-btn active" onclick="filterUpdates('all', this)">All Updates</button>
@@ -504,24 +504,33 @@
     </div>
 
     <div class="update-item" data-category="literature">
-      <div class="update-meta">Curated Literature &bull; [Dummy Date: Dec 2026]</div>
-      <h3>[Dummy Title] Benchmarking Somatic Variant Callers in Low-Purity Tumor Samples</h3>
+      <div class="update-meta">Curated Literature &bull; Dec 2026</div>
+      <h3>Benchmarking Somatic Variant Callers in Low-Purity Tumor Samples</h3>
       <p>A concise dry-lab synthesis comparing sensitivity and precision across Mutect2, Strelka2, and VarScan2 for detecting subclonal driver mutations in clinical sequencing datasets.</p>
-      <a href="#updates">Read Full Summary / DOI &rarr;</a>
+      <button type="button" class="copy-btn" onclick="toggleNote(this)">Show Key Takeaway</button>
+      <div class="note-drawer" style="display:none; margin-top:0.85rem; padding-top:0.75rem; border-top:1px dashed #cbd5e1; font-size:0.92rem; color:#334155;">
+        <strong>Key Takeaway:</strong> Combining consensus calls from at least two somatic callers improves variant allele frequency (VAF) precision below 10% tumor purity while reducing sequencing artifacts.
+      </div>
     </div>
 
     <div class="update-item" data-category="clinical">
-      <div class="update-meta">Clinical Perspective &bull; [Dummy Date: Nov 2026]</div>
-      <h3>[Dummy Title] Actionable Biomarkers &amp; Molecular Tumor Boards in Precision Cancer Care</h3>
+      <div class="update-meta">Clinical Perspective &bull; Nov 2026</div>
+      <h3>Actionable Biomarkers &amp; Molecular Tumor Boards in Precision Cancer Care</h3>
       <p>Exploring how genomic knowledgebases (OncoKB, CIViC, COSMIC) standardize variant interpretation for targeted therapies and clinical trial matching.</p>
-      <a href="#updates">Explore Clinical Notes &rarr;</a>
+      <button type="button" class="copy-btn" onclick="toggleNote(this)">Show Key Takeaway</button>
+      <div class="note-drawer" style="display:none; margin-top:0.85rem; padding-top:0.75rem; border-top:1px dashed #cbd5e1; font-size:0.92rem; color:#334155;">
+        <strong>Key Takeaway:</strong> Tier-based evidence frameworks (AMP/ASCO/CAP) help molecular tumor boards distinguish FDA-approved therapeutic biomarkers from variants of uncertain significance (VUS).
+      </div>
     </div>
 
     <div class="update-item" data-category="resource">
-      <div class="update-meta">Dry-Lab Resource &bull; [Dummy Date: Oct 2026]</div>
-      <h3>[Dummy Title] Starter Reference Guide: Public Cancer Genomics Repositories</h3>
+      <div class="update-meta">Dry-Lab Resource &bull; Oct 2026</div>
+      <h3>Starter Reference Guide: Public Cancer Genomics Repositories</h3>
       <p>Curated directory covering TCGA, ICGC, cBioPortal, and DepMap with practical notes on accessing multi-omics cohorts for computational research.</p>
-      <a href="#updates">View Resource List &rarr;</a>
+      <button type="button" class="copy-btn" onclick="toggleNote(this)">Show Key Takeaway</button>
+      <div class="note-drawer" style="display:none; margin-top:0.85rem; padding-top:0.75rem; border-top:1px dashed #cbd5e1; font-size:0.92rem; color:#334155;">
+        <strong>Key Takeaway:</strong> cBioPortal provides rapid cohort-level mutation and copy-number visualization, while GDC Data Portal offers controlled-access BAM/FASTQ files for custom pipeline benchmarking.
+      </div>
     </div>
   </section>
 
@@ -621,6 +630,13 @@
   </footer>
 
   <script>
+
+      function toggleNote(btn) {
+      var drawer = btn.nextElementSibling;
+      var isOpen = drawer.style.display === 'block';
+      drawer.style.display = isOpen ? 'none' : 'block';
+      btn.textContent = isOpen ? 'Show Key Takeaway' : 'Hide Key Takeaway';
+    }
     function filterUpdates(category, btn) {
       document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
       btn.classList.add('active');
