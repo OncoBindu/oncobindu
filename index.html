@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Oncobindu | Himabindu Kanumuri — Computational Oncogenomics &amp; Software Engineering</title>
-  <meta name="description" content="Oncobindu by Himabindu Kanumuri — Computational Cancer Biology, Bioinformatics Pipelines, and Full-Stack Genomic Software.">
+  <title>Oncobindu | Hima Bindu Kanumuri — Computational Oncogenomics</title>
   <style>
     :root {
       --primary: #0b5394;
@@ -16,406 +15,286 @@
       --text-muted: #475569;
       --bg-light: #f8fafc;
       --border: #e2e8f0;
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 8px 24px rgba(11, 83, 148, 0.1);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      color: var(--text-dark);
-      line-height: 1.65;
-      background: #ffffff;
-    }
-
-    /* Sticky Navigation */
-    header {
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .nav-container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0.85rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--primary);
-      text-decoration: none;
-      letter-spacing: -0.02em;
-    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: var(--text-dark); line-height: 1.65; background: #fff; }
+    header { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .nav-container { max-width: 1080px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+    .logo { display: flex; align-items: center; gap: 0.5rem; font-size: 1.45rem; font-weight: 800; color: var(--primary); text-decoration: none; }
     .logo span { color: var(--accent); }
-    nav { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; }
-    nav a {
-      text-decoration: none;
-      color: var(--text-dark);
-      font-weight: 500;
-      font-size: 0.92rem;
-    }
+    nav { display: flex; flex-wrap: wrap; gap: 1.15rem; align-items: center; }
+    nav a { text-decoration: none; color: var(--text-dark); font-weight: 500; font-size: 0.92rem; }
     nav a:hover { color: var(--primary); }
-    .nav-cta {
-      background: var(--primary);
-      color: #ffffff !important;
-      padding: 0.45rem 0.95rem;
-      border-radius: 6px;
-      font-weight: 600;
-    }
-    .nav-cta:hover { background: var(--primary-dark); }
-
-    /* Hero Banner */
-    .hero {
-      background: radial-gradient(circle at top right, #0e66b5 0%, var(--primary-dark) 62%, #041e38 100%);
-      color: #ffffff;
-      padding: 4.25rem 1.5rem;
-    }
-    .hero-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: 2.25rem;
-      align-items: center;
-    }
-    .hero-badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 0.35rem 0.9rem;
-      border-radius: 20px;
-      font-size: 0.82rem;
-      letter-spacing: 0.04em;
-      margin-bottom: 1rem;
-    }
-    .hero h1 { font-size: 2.75rem; line-height: 1.15; margin-bottom: 0.9rem; letter-spacing: -0.02em; }
-    .hero p { font-size: 1.08rem; opacity: 0.94; margin-bottom: 1.75rem; max-width: 620px; }
+    .nav-cta { background: var(--primary); color: #fff !important; padding: 0.45rem 1rem; border-radius: 6px; font-weight: 600; }
+    .hero { background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--accent) 100%); color: #fff; padding: 4.25rem 1.5rem; }
+    .hero-inner { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 2rem; align-items: center; }
+    .hero-badge { display: inline-block; background: rgba(255,255,255,0.15); padding: 0.3rem 0.85rem; border-radius: 20px; font-size: 0.83rem; margin-bottom: 1rem; }
+    .hero h1 { font-size: 2.75rem; line-height: 1.15; margin-bottom: 1rem; }
+    .hero p { font-size: 1.08rem; opacity: 0.95; margin-bottom: 1.75rem; }
     .hero-buttons { display: flex; flex-wrap: wrap; gap: 0.85rem; }
-    .btn {
-      display: inline-block;
-      background: #ffffff;
-      color: var(--primary);
-      padding: 0.72rem 1.5rem;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.93rem;
-      border: none;
-      cursor: pointer;
-    }
-    .btn:hover { background: var(--primary-light); }
-    .btn-outline {
-      background: transparent;
-      color: #ffffff;
-      border: 1.5px solid rgba(255, 255, 255, 0.75);
-    }
-    .btn-outline:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
+    .btn { display: inline-block; background: #fff; color: var(--primary); padding: 0.75rem 1.5rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.93rem; }
+    .btn-outline { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.8); }
+    .hero-visual-card { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); border-radius: 12px; padding: 1.5rem; text-align: center; }
+    section { max-width: 1080px; margin: 0 auto; padding: 3.75rem 1.5rem; }
+    .section-bg { background: var(--bg-light); max-width: 100%; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-inner { max-width: 1080px; margin: 0 auto; }
+    h2 { font-size: 1.85rem; color: var(--primary); margin-bottom: 0.45rem; }
+    .section-subtitle { color: var(--text-muted); margin-bottom: 1.85rem; font-size: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
+    .card { background: #fff; border-radius: 10px; border: 1px solid var(--border); padding: 1.5rem; }
+    .card h3 { color: var(--text-dark); margin-bottom: 0.5rem; font-size: 1.15rem; }
+    .card p { color: var(--text-muted); font-size: 0.94rem; }
+    .card-icon { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 8px; background: var(--primary-light); color: var(--primary); font-weight: 800; margin-bottom: 0.85rem; font-size: 0.88rem; }
+    .card-icon.teal { background: var(--accent-light); color: var(--accent); }
+    .tech-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tech-tag { background: #fff; border: 1px solid var(--border); color: var(--text-dark); padding: 0.35rem 0.8rem; border-radius: 6px; font-size: 0.83rem; font-weight: 600; }
+    .social-pill { display: inline-flex; align-items: center; padding: 0.45rem 0.95rem; background: var(--primary-light); color: var(--primary); border-radius: 20px; text-decoration: none; font-size: 0.86rem; font-weight: 600; border: 1px solid #cfe0f5; }
+    .social-pill:hover { background: var(--primary); color: #fff; }
+    .copy-btn { background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; padding: 4px 10px; border-radius: 5px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.35rem; }
+    .filter-btn { background: #fff; border: 1px solid var(--border); color: var(--text-muted); padding: 0.45rem 1rem; border-radius: 20px; font-size: 0.86rem; font-weight: 600; cursor: pointer; }
+    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .update-item { background: #fff; border-left: 4px solid var(--accent); border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 1.35rem 1.5rem; border-radius: 8px; margin-bottom: 1rem; }
+    .update-meta { font-size: 0.78rem; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 0.3rem; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 2rem; }
+    form { background: #fff; padding: 1.75rem; border-radius: 10px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 1rem; }
+    .form-group label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.35rem; }
+    input, select, textarea { width: 100%; padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit; font-size: 0.94rem; }
+    .btn-submit { background: var(--primary); color: #fff; padding: 0.85rem 1.5rem; border: none; border-radius: 6px; font-weight: 600; font-size: 0.96rem; cursor: pointer; }
+    footer { background: #0f172a; color: #cbd5e1; padding: 2.5rem 1.5rem; text-align: center; font-size: 0.88rem; }
+    footer a { color: #93c5fd; text-decoration: none; }
+    @media (max-width: 768px) { .hero-inner, .contact-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 2.15rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">Onco<span>bindu</span></a>
+      <nav>
+        <a href="#about">About Bindu</a>
+        <a href="#explorer">Gene Explorer</a>
+        <a href="#research">Research</a>
+        <a href="#projects">Projects &amp; Builds</a>
+        <a href="#credentials">Lab Foundation</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-    .hero-visual-card {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 14px;
-      padding: 1.5rem 1.25rem;
-      text-align: center;
-    }
-    .hero-visual-caption { font-size: 0.82rem; opacity: 0.9; margin-top: 0.75rem; }
+  <div class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-badge">Precision Medicine &bull; Oncogenomics</span>
+        <h1>Oncobindu</h1>
+        <p>Dot-level computational precision in cancer genomics—curating dry-lab insights, clinical perspectives, and evidence-based resources in precision cancer biology.</p>
+        <div class="hero-buttons">
+          <a href="#explorer" class="btn">Explore Gene Widget</a>
+          <a href="#projects" class="btn btn-outline">View Apps &amp; Pipelines</a>
+        </div>
+      </div>
+      <div class="hero-visual-card">
+        <svg width="140" height="140" viewBox="0 0 160 160" fill="none">
+          <circle cx="80" cy="80" r="68" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <circle cx="80" cy="80" r="44" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+          <circle cx="80" cy="80" r="22" stroke="#5eead4" stroke-width="2"/>
+          <circle cx="80" cy="80" r="8" fill="#ffffff"/>
+        </svg>
+        <div style="font-size: 0.82rem; margin-top: 0.6rem;"><strong>The Bindu Principle:</strong> Pinpoint Genomic Resolution</div>
+      </div>
+    </div>
+  </div>
 
-    /* Sections */
-    section { max-width: 1100px; margin: 0 auto; padding: 3.75rem 1.5rem; }
-    .section-bg {
-      background: var(--bg-light);
-      max-width: 100%;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-    .section-inner { max-width: 1100px; margin: 0 auto; }
-    h2 { font-size: 1.85rem; color: var(--primary); margin-bottom: 0.45rem; letter-spacing: -0.01em; }
-    .section-subtitle { color: var(--text-muted); margin-bottom: 2rem; font-size: 1rem; }
+  <!-- Single Consolidated About Bindu Section (BK Monogram) -->
+  <section id="about">
+    <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 2rem;">
+      <div style="width: 105px; height: 105px; border-radius: 50%; background: #e8f1fa; border: 3px solid #0b5394; color: #0b5394; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; flex-shrink: 0;">
+        BK
+      </div>
+      <div style="flex: 1; min-width: 260px;">
+        <h2 style="margin-bottom: 0.2rem;">Hima Bindu Kanumuri</h2>
+        <div style="font-weight: 600; color: #008080; font-size: 0.96rem; margin-bottom: 1rem;">
+          B.Tech. Bioinformatics Candidate &bull; Computational Oncogenomics &amp; Software Builder
+        </div>
+        <p style="color: #334155; font-size: 0.95rem; margin-bottom: 0.9rem;">
+          Oncobindu is an independent initiative by Bindu—combining <strong>"Onco"</strong> (oncology) and <strong>"Bindu"</strong> (her name and the Sanskrit concept of dot-level precision). She investigates the molecular architecture of tumors through sequencing analysis, somatic variant benchmarking, and multi-omics data mining.
+        </p>
+        <p style="color: #334155; font-size: 0.95rem; margin-bottom: 1.2rem;">
+          Alongside building dry-lab pipelines in Python, R, and Biopython, she develops web and mobile applications that make biomedical knowledgebases easier to explore. She is actively seeking <strong>Fall 2028 direct-entry Ph.D. opportunities in the U.S.</strong>
+        </p>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem;">
+          <a href="Bindu_Kanumuri_Resume.pdf" target="_blank" rel="noopener" style="background: #0b5394; color: #fff; padding: 0.5rem 1.1rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.86rem;">Download Academic CV (PDF)</a>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-pill">GitHub</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-pill">LinkedIn</a>
+          <a href="https://orcid.org" target="_blank" rel="noopener noreferrer" class="social-pill">ORCID</a>
+          <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="social-pill">Google Scholar</a>
+          <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-pill">X (Twitter)</a>
+          <a href="mailto:work.bench@oncobindu.com" class="social-pill">Zoho Mail</a>
+          <a href="mailto:bindukanumuri@gmail.com" class="social-pill">Google Mail</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    /* Consolidated About Card */
-    .about-card {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2rem;
-      align-items: flex-start;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2rem;
-      box-shadow: var(--shadow-sm);
-    }
-    .monogram-badge {
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      background: var(--primary-light);
-      border: 3px solid var(--primary);
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      flex-shrink: 0;
-    }
-    .about-content { flex: 1; min-width: 260px; }
-    .role-line { font-weight: 600; color: var(--accent); font-size: 0.98rem; margin-bottom: 1rem; }
-    .research-box {
-      background: var(--bg-light);
-      border-left: 3px solid var(--accent);
-      padding: 0.95rem 1.2rem;
-      border-radius: 6px;
-      margin: 1.25rem 0;
-    }
-    .research-box strong {
-      display: block;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-dark);
-      margin-bottom: 0.4rem;
-    }
-    .research-box ul { margin: 0; padding-left: 1.25rem; color: #334155; font-size: 0.93rem; }
-    .social-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1.25rem; }
-    .social-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.42rem 0.92rem;
-      background: var(--primary-light);
-      color: var(--primary);
-      border-radius: 20px;
-      text-decoration: none;
-      font-size: 0.86rem;
-      font-weight: 600;
-      border: 1px solid #cfe0f5;
-    }
-    .social-pill:hover { background: var(--primary); color: #ffffff; }
+  <!-- Interactive OncoKB-Style Gene Explorer -->
+  <div class="section-bg">
+    <section id="explorer" class="section-inner">
+      <h2>Actionable Oncogenomics Explorer</h2>
+      <p class="section-subtitle">Interactive biomarker query demo (modeled after OncoKB / CIViC schemas).</p>
+      <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.85rem;">
+        <input type="text" id="gene-search" onkeyup="filterGenes()" placeholder="Search gene, alteration, or cancer type (e.g., BRAF, EGFR, Lung)..." style="flex: 1; min-width: 220px;">
+        <select id="tier-filter" onchange="filterGenes()" style="width: auto; min-width: 185px;">
+          <option value="all">All Evidence Levels</option>
+          <option value="Level 1">Level 1 (FDA-Approved)</option>
+          <option value="Level 2">Level 2 (Standard Care)</option>
+          <option value="Level 3">Level 3 (Clinical Evidence)</option>
+        </select>
+      </div>
+      <div style="overflow-x: auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+          <thead>
+            <tr style="background: #f1f5f9; border-bottom: 2px solid #e2e8f0;">
+              <th style="padding: 0.8rem 1rem;">Gene</th>
+              <th style="padding: 0.8rem 1rem;">Alteration</th>
+              <th style="padding: 0.8rem 1rem;">Tumor Type</th>
+              <th style="padding: 0.8rem 1rem;">Evidence</th>
+              <th style="padding: 0.8rem 1rem;">Targeted Therapy</th>
+              <th style="padding: 0.8rem 1rem;">Sample VAF</th>
+            </tr>
+          </thead>
+          <tbody id="gene-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <!-- Ongoing Faculty-Mentored Research -->
+  <section id="research">
+    <h2>Ongoing Faculty-Mentored Research</h2>
+    <p class="section-subtitle">Collaborative deep learning and graph theory investigations in biomedical signal analysis.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.5rem;">
+      <div class="card" style="border-top: 4px solid #0b5394;">
+        <div style="font-size: 0.78rem; font-weight: 700; color: #0b5394; margin-bottom: 0.4rem;">APR 2026 &ndash; PRESENT &bull; AMITY UNIVERSITY &times; IIIT KOTTAYAM</div>
+        <h3>Recurrent Neural Networks for Biomedical Signal Analysis</h3>
+        <p style="margin-bottom: 0.85rem;">Investigating LSTM/GRU deep learning architectures to capture temporal dependencies in high-resolution biomedical time-series data with faculty mentors from Amity University and IIIT Kottayam.</p>
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem;"><strong>Stack:</strong> RNN (LSTM/GRU) &bull; Time-Series Windowing &bull; Python</div>
+      </div>
 
-    /* Interactive OncoKB-Style Biomarker Knowledge Base Widget */
-    .kb-panel {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.75rem;
-      box-shadow: var(--shadow-sm);
-    }
-    .kb-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-      margin-bottom: 1.25rem;
-    }
-    .kb-search {
-      flex: 1;
-      min-width: 220px;
-      padding: 0.7rem 1rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      font-size: 0.95rem;
-    }
-    .kb-select {
-      padding: 0.7rem 1rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      font-size: 0.92rem;
-      background: #ffffff;
-    }
-    .kb-table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-    th {
-      text-align: left;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      padding: 0.75rem 0.9rem;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-    td { padding: 0.8rem 0.9rem; border-bottom: 1px solid var(--border); color: var(--text-dark); }
-    tr:hover td { background: #f8fafc; }
-    .tier-badge {
-      display: inline-block;
-      padding: 0.2rem 0.6rem;
-      border-radius: 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: var(--accent-light);
-      color: #005959;
-    }
+      <div class="card" style="border-top: 4px solid #008080;">
+        <div style="font-size: 0.78rem; font-weight: 700; color: #008080; margin-bottom: 0.4rem;">FEB 2026 &ndash; PRESENT &bull; COMPLEX NETWORKS &amp; ML</div>
+        <h3>EEG-Based Biomarkers in Major Depressive Disorder via Visibility Graphs</h3>
+        <p style="margin-bottom: 0.85rem;">Mapping non-linear EEG signals into complex network topologies using Visibility Graph algorithms to extract topological biomarkers for objective ML classification of MDD.</p>
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem;"><strong>Stack:</strong> Visibility Graph Networks &bull; Feature Selection &bull; Scikit-Learn</div>
+      </div>
+    </div>
+  </section>
 
-    /* Interactive VAF & Tumor Purity Visualizer */
-    .viz-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 2rem; align-items: center; }
-    .viz-controls {
-      background: var(--bg-light);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.5rem;
-    }
-    .slider-row { margin-bottom: 1.25rem; }
-    .slider-row label { display: flex; justify-content: space-between; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.4rem; }
-    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
-    .caller-verdict {
-      background: #ffffff;
-      border-left: 4px solid var(--primary);
-      padding: 0.9rem 1rem;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      color: var(--text-dark);
-    }
-    .bar-chart { display: flex; flex-direction: column; gap: 0.9rem; }
-    .bar-row { display: flex; flex-direction: column; gap: 0.3rem; }
-    .bar-label { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 600; }
-    .bar-track { width: 100%; height: 14px; background: #e2e8f0; border-radius: 8px; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 8px; transition: width 0.25s ease; }
+  <!-- Computational Projects & Dual Stack -->
+  <div class="section-bg">
+    <section id="projects" class="section-inner">
+      <h2>Computational Projects &amp; Software Builds</h2>
+      <p class="section-subtitle">End-to-end bioinformatics tools, web apps, and mobile interfaces.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div style="font-size: 0.75rem; font-weight: 700; color: #0b5394; margin-bottom: 0.4rem;">BIOINFORMATICS TOOL</div>
+          <h3>DNA Sequence Analysis Suite</h3>
+          <p style="margin-bottom: 0.85rem;">Automates FASTA parsing, GC-content sliding window profiling, motif discovery, and six-frame ORF translation.</p>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" style="color: #0b5394; font-weight: 700; font-size: 0.86rem; text-decoration: none;">GitHub Repo &rarr;</a>
+        </div>
+        <div class="card">
+          <div style="font-size: 0.75rem; font-weight: 700; color: #008080; margin-bottom: 0.4rem;">WEB APPLICATION</div>
+          <h3>Oncobindu Clinical Variant Explorer</h3>
+          <p style="margin-bottom: 0.85rem;">Interactive browser interface enabling researchers to filter somatic driver alterations and therapeutic evidence tiers.</p>
+          <a href="#explorer" style="color: #008080; font-weight: 700; font-size: 0.86rem; text-decoration: none;">Try Live Demo &uarr;</a>
+        </div>
+        <div class="card">
+          <div style="font-size: 0.75rem; font-weight: 700; color: #92400e; margin-bottom: 0.4rem;">MOBILE &amp; ML COMPANION</div>
+          <h3>Pocket Biomedical &amp; Omics App</h3>
+          <p style="margin-bottom: 0.85rem;">Mobile-first companion UI for biomedical signal classifications, sequencing QC checklists, and biomarker quick-lookup.</p>
+          <span style="font-size: 0.82rem; color: #64748b; font-weight: 600;">Python &bull; Mobile SDK &bull; REST JSON</span>
+        </div>
+      </div>
 
-    /* Computational Projects & Builds (GenomOncology Architecture Style) */
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
-    .project-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.6rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: var(--shadow-sm);
-    }
-    .project-type {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 0.4rem;
-    }
-    .project-card h3 { font-size: 1.18rem; color: var(--text-dark); margin-bottom: 0.55rem; }
-    .project-card p { font-size: 0.93rem; color: var(--text-muted); margin-bottom: 1rem; }
-    .arch-specs {
-      background: var(--bg-light);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-padding: 0.75rem 0.9rem;
-font-size: 0.82rem;
-margin-bottom: 1.1rem;
-color: #334155;
-}
-.arch-specs div { margin-bottom: 0.25rem; }
-.arch-specs div:last-child { margin-bottom: 0; }
-.project-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
-.btn-sm {
-display: inline-block;
-padding: 0.42rem 0.85rem;
-border-radius: 5px;
-font-size: 0.82rem;
-font-weight: 600;
-text-decoration: none;
-border: 1px solid var(--primary);
-color: var(--primary);
-background: #ffffff;
-cursor: pointer;
-}
-.btn-sm.primary { background: var(--primary); color: #ffffff; }
-.btn-sm:hover { opacity: 0.9; }
-/* Dual Engineering & Dry-Lab Stack */
-.stack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
-.stack-box {
-background: #ffffff;
-border: 1px solid var(--border);
-border-radius: 10px;
-padding: 1.5rem;
-}
-.stack-box h3 { font-size: 1.1rem; color: var(--primary); margin-bottom: 0.85rem; }
-.tech-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.tech-tag {
-background: var(--primary-light);
-color: var(--primary-dark);
-padding: 0.35rem 0.8rem;
-border-radius: 6px;
-font-size: 0.83rem;
-font-weight: 600;
-}
-.tech-tag.teal { background: var(--accent-light); color: #005959; }
-/* Contact Grid */
-.contact-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 2rem; }
-.contact-card {
-background: #ffffff;
-padding: 1.75rem;
-border-radius: 12px;
-border: 1px solid #cbd5e1;
-}
-.contact-row { margin-bottom: 0.95rem; padding-bottom: 0.85rem; border-bottom: 1px solid #f1f5f9; }
-.contact-row strong {
-display: block;
-font-size: 0.78rem;
-text-transform: uppercase;
-letter-spacing: 0.04em;
-color: #64748b;
-margin-bottom: 0.25rem;
-}
-.email-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
-.email-line a { font-size: 0.93rem; font-weight: 600; color: var(--primary); text-decoration: none; }
-.copy-btn {
-padding: 3px 9px;
-font-size: 0.78rem;
-color: #334155;
-background: #f1f5f9;
-border: 1px solid #cbd5e1;
-border-radius: 5px;
-cursor: pointer;
-}
-form {
-background: #ffffff;
-padding: 1.75rem;
-border-radius: 12px;
-border: 1px solid var(--border);
-display: flex;
-flex-direction: column;
-gap: 0.95rem;
-}
-.form-group label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.3rem; }
-input[type="text"], input[type="email"], select, textarea {
-width: 100%;
-padding: 0.72rem;
-border: 1px solid #cbd5e1;
-border-radius: 6px;
-font-family: inherit;
-font-size: 0.94rem;
-}
-.btn-submit {
-background: var(--primary);
-color: #ffffff;
-padding: 0.85rem 1.5rem;
-border: none;
-border-radius: 6px;
-font-weight: 600;
-font-size: 0.96rem;
-cursor: pointer;
-}
-.btn-submit:hover { background: var(--primary-dark); }
-.form-note { font-size: 0.8rem; color: var(--text-muted); }
-footer {
-background: #0f172a;
-color: #cbd5e1;
-padding: 2.5rem 1.5rem;
-text-align: center;
-font-size: 0.9rem;
-}
-footer a { color: #93c5fd; text-decoration: none; }
-@media (max-width: 820px) {
-.hero-inner, .viz-grid, .contact-grid { grid-template-columns: 1fr; }
-.hero h1 { font-size: 2.2rem; }
-}
-      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+        <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.25rem;">
+          <h3 style="font-size: 0.95rem; color: #0b5394; margin-bottom: 0.65rem;">DRY-LAB &amp; GENOMICS STACK</h3>
+          <div class="tech-tags">
+            <span class="tech-tag">Python &amp; Biopython</span>
+            <span class="tech-tag">R / Bioconductor</span>
+            <span class="tech-tag">NGS &amp; Variant Calling</span>
+            <span class="tech-tag">TCGA &amp; cBioPortal</span>
+            <span class="tech-tag">PyMOL</span>
+          </div>
+        </div>
+        <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.25rem;">
+          <h3 style="font-size: 0.95rem; color: #008080; margin-bottom: 0.65rem;">WEB, MOBILE &amp; ML STACK</h3>
+          <div class="tech-tags">
+            <span class="tech-tag">HTML5 / CSS3 / JS</span>
+            <span class="tech-tag">Mobile App UI</span>
+            <span class="tech-tag">SQL &amp; Python ML</span>
+            <span class="tech-tag">Tableau &amp; Power BI</span>
+            <span class="tech-tag">Git &amp; Cloud</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PI Evaluation Highlights: Wet-Lab, Reproducibility & Timeline -->
+  <section id="credentials">
+    <h2>Research Readiness &amp; Lab Foundation</h2>
+    <p class="section-subtitle">Bridging wet-lab molecular biology literacy with reproducible computational pipelines.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon teal">LAB</div>
+        <h3>Wet-Lab &amp; Molecular R&amp;D</h3>
+        <p>Completed R&amp;D internship at <strong>Revelations Biotech Pvt. Ltd.</strong> with hands-on exposure to molecular biology workflows and Sanger sequencing—grounding dry-lab modeling in real experimental assay mechanics.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">GIT</div>
+        <h3>Reproducible Bioinformatics</h3>
+        <p>Committed to documented codebases in Python and R, statistical validation (cross-validation, feature selection, FDR awareness), and open-access tool building on GitHub.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon teal">2028</div>
+        <h3>U.S. Direct-Ph.D. Timeline</h3>
+        <p><strong>B.Tech. Bioinformatics (2024–2028)</strong> at Amity University. Seeking Fall 2028 Ph.D. rotations in cancer genomics, tumor evolution, and translational bioinformatics.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Collaborations -->
+  <div class="section-bg">
+    <section id="contact" class="section-inner">
+      <h2>Contact &amp; Collaborations</h2>
+      <p class="section-subtitle">Reach out for Ph.D. inquiries, dry-lab pipelines, paper suggestions, or general discussions.</p>
+      <div class="contact-grid">
+        <div style="padding: 1.75rem; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff;">
+          <h3 style="margin-bottom: 1rem; font-size: 1.2rem;">Direct Contact</h3>
+
+          <div style="margin-bottom: 1rem; padding-bottom: 0.9rem; border-bottom: 1px solid #f1f5f9;">
+            <strong style="display: block; font-size: 0.76rem; text-transform: uppercase; color: #64748b; margin-bottom: 5px;">Phone &amp; WhatsApp</strong>
+            <button type="button" id="reveal-phone-btn" onclick="revealContactNumber(this)" style="padding: 5px 11px; font-size: 0.84rem; font-weight: 600; color: #0b5394; background: #e8f1fa; border: 1px solid #b6d0ee; border-radius: 6px; cursor: pointer;">Reveal Phone &amp; WhatsApp</button>
+            <div id="revealed-phone-box" style="display: none; flex-wrap: wrap; align-items: center; gap: 8px;">
+              <a id="call-link" href="#" style="font-weight: 600; color: #0f172a; text-decoration: none;"></a>
+              <a id="wa-link" href="#" target="_blank" rel="noopener noreferrer" style="padding: 3px 9px; font-size: 0.78rem; font-weight: 600; color: #fff; background: #16a34a; border-radius: 5px; text-decoration: none;">WhatsApp</a>
+              <button type="button" id="copy-phone-btn" class="copy-btn">Copy</button>
+            </div>
+            <span style="display: block; font-size: 0.76rem; color: #64748b; margin-top: 4px;">Available for calls &amp; WhatsApp</span>
+          </div>
+
+          <div style="margin-bottom: 0.85rem;">
+            <strong style="display: block; font-size: 0.76rem; text-transform: uppercase; color: #64748b;">Dry-Lab Workbench</strong>
+            <a href="mailto:work.bench@oncobindu.com" style="font-weight: 600; color: #0b5394; text-decoration: none;">work.bench@oncobindu.com</a>
+            <button type="button" class="copy-btn" onclick="copyText('work.bench@oncobindu.com', this)">Copy</button>
+          </div>
+          <div style="margin-bottom: 0.85rem;">
+            <strong style="display: block; font-size: 0.76rem; text-transform: uppercase; color: #64748b;">Ph.D. &amp; Academic Collaborations</strong>
+            <a href="mailto:associate@oncobindu.com" style="font-weight: 600; color: #0b5394; text-decoration: none;">associate@oncobindu.com</a>
+            <button type="button" class="copy-btn" onclick="copyText('associate@oncobindu.com', this)">Copy</button>
+          </div>
+          <div style="margin-bottom: 0.85rem;">
+            <strong style="display: block; font-size: 0.76rem; text-transform: uppercase; color: #64748b;">Literature &amp; Papers</strong>
+            <a href="mailto:papers@oncobindu.com" style="font-weight: 600; color: #0b5394; text-decoration: none;">papers@oncobindu.com</a>
+            <button type="button" class="copy-btn" onclick="copyText('papers@oncobindu.com', this)">Copy</button>
+          </div>
+          <div style="margin-bottom: 0.85rem;">
