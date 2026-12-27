@@ -124,16 +124,22 @@
           Alongside building dry-lab pipelines in Python, R, and Biopython, she develops web and mobile applications that make biomedical knowledgebases easier to explore. She is actively seeking <strong>Fall 2028 direct-entry Ph.D. opportunities in the U.S.</strong>
         </p>
 
-        <!-- Primary Links (Twitter & Zoho Mail Removed) -->
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 1.2rem;">
+        <!-- Single-Line Action & Profile Bar -->
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1.1rem;">
           <a href="Bindu_Kanumuri_Resume.pdf" target="_blank" rel="noopener" style="background: #0b5394; color: #fff; padding: 0.5rem 1.1rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.86rem;">Download Academic CV (PDF)</a>
           <a href="https://github.com/bindukanumuri" target="_blank" rel="noopener noreferrer" class="social-pill">GitHub</a>
           <a href="https://www.linkedin.com/in/hima-bindu-kanumuri-985660374/" target="_blank" rel="noopener noreferrer" class="social-pill">LinkedIn</a>
-          <a href="https://orcid.org" target="_blank" rel="noopener noreferrer" class="social-pill">ORCID</a>
-          <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="social-pill">Google Scholar</a>
-          <a href="mailto:bindukanumuri@gmail.com" class="social-pill">Google Mail</a>
+          <a href="https://orcid.org" target="_blank" rel="noopener noreferrer" class="social-pill" style="padding: 0.38rem 0.8rem; font-size: 0.82rem;">ORCID</a>
+          <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="social-pill" style="padding: 0.38rem 0.8rem; font-size: 0.82rem;">Scholar</a>
+          <a href="mailto:bindu.kanumoori@gmail.com" class="social-pill" style="padding: 0.38rem 0.8rem; font-size: 0.82rem;">Gmail</a>
+          <button type="button" id="reveal-phone-btn" onclick="Contact(this)" style="padding: 0.38rem 0.8rem; font-size: 0.82rem; font-weight: 600; color: #008080; background: #e6f4f4; border: 1px solid #99d5d5; border-radius: 20px; cursor: pointer;">Contact</button>
+          <span id="revealed-phone-box" style="display: none; align-items: center; gap: 0.4rem;">
+            <a id="call-link" href="#" style="font-size: 0.84rem; font-weight: 700; color: #0f172a; text-decoration: none;"></a>
+            <a id="wa-link" href="#" target="_blank" rel="noopener noreferrer" style="padding: 3px 8px; font-size: 0.76rem; font-weight: 600; color: #fff; background: #16a34a; border-radius: 12px; text-decoration: none;">WhatsApp</a>
+            <button type="button" id="copy-phone-btn" class="copy-btn" style="padding: 2px 7px; font-size: 0.75rem;">Copy</button>
+          </span>
         </div>
-
+        
        </div>
     </div>
   </section>
@@ -324,19 +330,8 @@
       <h2>Contact &amp; Collaborations</h2>
       <p class="section-subtitle">Reach out for Ph.D. inquiries, dry-lab pipelines, paper suggestions, or general discussions.</p>
       <div class="contact-grid">
-        <div style="padding: 1.75rem; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff;">
-          <h3 style="margin-bottom: 1rem; font-size: 1.2rem;">Direct Contact</h3> 
-
-          <div style="margin-bottom: 1rem; padding-bottom: 0.9rem; border-bottom: 1px solid #f1f5f9;">
-            <strong style="display: block; font-size: 0.76rem; text-transform: uppercase; color: #64748b; margin-bottom: 5px;">Phone &amp; WhatsApp</strong>
-            <button type="button" id="reveal-phone-btn" onclick="revealContactNumber(this)" style="padding: 5px 11px; font-size: 0.84rem; font-weight: 600; color: #0b5394; background: #e8f1fa; border: 1px solid #b6d0ee; border-radius: 6px; cursor: pointer;">Reveal Phone &amp; WhatsApp</button>
-            <div id="revealed-phone-box" style="display: none; flex-wrap: wrap; align-items: center; gap: 8px;">
-              <a id="call-link" href="#" style="font-weight: 600; color: #0f172a; text-decoration: none;"></a>
-              <a id="wa-link" href="#" target="_blank" rel="noopener noreferrer" style="padding: 3px 9px; font-size: 0.78rem; font-weight: 600; color: #fff; background: #16a34a; border-radius: 5px; text-decoration: none;">WhatsApp</a>
-              <button type="button" id="copy-phone-btn" class="copy-btn">Copy</button>
-            </div>
-            <span style="display: block; font-size: 0.76rem; color: #64748b; margin-top: 4px;">Available for calls &amp; WhatsApp</span>
-          </div>
+                <div style="padding: 1.75rem; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff;">
+          <h3 style="margin-bottom: 1rem; font-size: 1.2rem;">Direct Contact</h3>
 
           <div style="margin-bottom: 0.85rem;">
             <strong style="display: block; font-size: 0.76rem; text-transform: uppercase; color: #64748b;">Dry-Lab Workbench</strong>
@@ -354,7 +349,7 @@
             <button type="button" class="copy-btn" onclick="copyText('papers@oncobindu.com', this)">Copy</button>
           </div>
           <div style="margin-bottom: 0.85rem;">
-                        <strong style="display: block; font-size: 0.76rem; text-transform: uppercase; color: #64748b;">Omics Pipelines</strong>
+            <strong style="display: block; font-size: 0.76rem; text-transform: uppercase; color: #64748b;">Omics Pipelines</strong>
             <a href="mailto:omicsflow@oncobindu.com" style="font-weight: 600; color: #0b5394; text-decoration: none;">omicsflow@oncobindu.com</a>
             <button type="button" class="copy-btn" onclick="copyText('omicsflow@oncobindu.com', this)">Copy</button>
           </div>
@@ -448,7 +443,7 @@
     }
     renderGeneTable(oncogeneData);
 
-   function revealContactNumber(btn) {
+   function Contact(btn) {
       var num = '8309058155';
       var full = '+91' + num;
       var call = document.getElementById('call-link');
