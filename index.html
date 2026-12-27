@@ -194,18 +194,71 @@
       <h2>Computational Projects &amp; Software Builds</h2>
       <p class="section-subtitle">End-to-end bioinformatics tools, web apps, and mobile interfaces.</p>
       <div class="grid-3">
-        <div class="card">
-          <div style="font-size: 0.75rem; font-weight: 700; color: #0b5394; margin-bottom: 0.4rem;">BIOINFORMATICS TOOL</div>
-          <h3>DNA Sequence Analysis Suite</h3>
-          <p style="margin-bottom: 0.85rem;">Automates FASTA parsing, GC-content sliding window profiling, motif discovery, and six-frame ORF translation.</p>
-          <a href="https://github.com" target="_blank" rel="noopener noreferrer" style="color: #0b5394; font-weight: 700; font-size: 0.86rem; text-decoration: none;">GitHub Repo &rarr;</a>
+        <!-- Project 1: Bioinformatics Tool -->
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="font-size:0.75rem; font-weight:700; color:#0b5394; margin-bottom:0.4rem;">BIOINFORMATICS TOOL</div>
+            <h3>DNA Sequence Analysis Suite</h3>
+            <p style="margin-bottom:0.85rem;">Automates FASTA parsing, GC-content sliding window profiling, motif discovery, and six-frame ORF translation for rapid sequence QC.</p>
+          </div>
+          <div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:0.55rem 0.75rem; font-size:0.8rem; color:#334155; margin-bottom:0.85rem;">
+              <strong>Architecture:</strong> Python 3 &bull; Biopython &bull; NumPy &bull; CLI
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" style="padding:0.4rem 0.85rem; background:#0b5394; color:#fff; border-radius:5px; font-size:0.82rem; font-weight:600; text-decoration:none;">GitHub Repo &rarr;</a>
+              <button type="button" class="copy-btn" onclick="toggleSpec(this)">Arch Specs</button>
+              <div style="display:none; width:100%; margin-top:0.4rem; padding-top:0.5rem; border-top:1px dashed #cbd5e1; font-size:0.82rem; color:#475569;">
+                <strong>Flow:</strong> FASTA Input &rarr; Validation &rarr; GC/Motif &amp; Codon Translation &rarr; Summary Report.
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="card">
-          <div style="font-size: 0.75rem; font-weight: 700; color: #008080; margin-bottom: 0.4rem;">WEB APPLICATION</div>
-          <h3>Oncobindu Clinical Variant Explorer</h3>
-          <p style="margin-bottom: 0.85rem;">Interactive browser interface enabling researchers to filter somatic driver alterations and therapeutic evidence tiers.</p>
-          <a href="#explorer" style="color: #008080; font-weight: 700; font-size: 0.86rem; text-decoration: none;">Try Live Demo &uarr;</a>
+
+        <!-- Project 2: Web Application -->
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="font-size:0.75rem; font-weight:700; color:#008080; margin-bottom:0.4rem;">WEB APPLICATION</div>
+            <h3>Oncobindu Clinical Variant Explorer</h3>
+            <p style="margin-bottom:0.85rem;">Translates somatic driver tables into an interactive browser UI enabling instant filtering across targeted therapies and evidence tiers.</p>
+          </div>
+          <div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:0.55rem 0.75rem; font-size:0.8rem; color:#334155; margin-bottom:0.85rem;">
+              <strong>Architecture:</strong> HTML5/CSS3 &bull; Vanilla JS &bull; GitHub Pages
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+              <a href="#explorer" style="padding:0.4rem 0.85rem; background:#008080; color:#fff; border-radius:5px; font-size:0.82rem; font-weight:600; text-decoration:none;">Live Demo &uarr;</a>
+              <button type="button" class="copy-btn" onclick="toggleSpec(this)">Arch Specs</button>
+              <div style="display:none; width:100%; margin-top:0.4rem; padding-top:0.5rem; border-top:1px dashed #cbd5e1; font-size:0.82rem; color:#475569;">
+                <strong>Schema:</strong> Client-side JSON biomarker index modeled after OncoKB / CIViC evidence tiers.
+              </div>
+            </div>
+          </div>
         </div>
+
+        <!-- Project 3: Mobile & ML Companion -->
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="font-size:0.75rem; font-weight:700; color:#92400e; margin-bottom:0.4rem;">MOBILE &amp; ML COMPANION</div>
+            <h3>Pocket Biomedical &amp; Omics App</h3>
+            <p style="margin-bottom:0.85rem;">Pairs graph-theoretic &amp; RNN biomedical signal classification with a mobile-first UI for on-the-go sequencing QC and biomarker reference.</p>
+          </div>
+          <div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:0.55rem 0.75rem; font-size:0.8rem; color:#334155; margin-bottom:0.85rem;">
+              <strong>Architecture:</strong> Python ML &bull; Mobile SDK &bull; REST JSON
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" style="padding:0.4rem 0.85rem; background:#0f172a; color:#fff; border-radius:5px; font-size:0.82rem; font-weight:600; text-decoration:none;">GitHub &rarr;</a>
+              <button type="button" class="copy-btn" onclick="toggleSpec(this)">Arch Specs</button>
+              <div style="display:none; width:100%; margin-top:0.4rem; padding-top:0.5rem; border-top:1px dashed #cbd5e1; font-size:0.82rem; color:#475569;">
+                <strong>Pipeline:</strong> Time-Series / Sequence Feature Extraction &rarr; ML Classifier &rarr; Mobile UI Cards.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
         <div class="card">
           <div style="font-size: 0.75rem; font-weight: 700; color: #92400e; margin-bottom: 0.4rem;">MOBILE &amp; ML COMPANION</div>
           <h3>Pocket Biomedical &amp; Omics App</h3>
@@ -425,6 +478,13 @@
       var body = encodeURIComponent('Name: ' + document.getElementById('name').value + '\nEmail: ' + document.getElementById('email').value + '\n\n' + document.getElementById('message').value);
       window.location.href = 'mailto:' + sel.value + '?subject=' + subj + '&body=' + body;
     }
+        function toggleSpec(btn) {
+      var box = btn.nextElementSibling;
+      var open = box.style.display === 'block';
+      box.style.display = open ? 'none' : 'block';
+      btn.textContent = open ? 'Arch Specs' : 'Hide Specs';
+    }
+
   </script>
 
 </body>
