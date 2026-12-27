@@ -626,7 +626,6 @@
       Educational &amp; scientific research portfolio. Content does not constitute medical advice.
     </p>
   </footer>
-
   <script>
     /* 1. Custom OncoBindu Browser Tab Favicon */
     (function() {
@@ -644,7 +643,7 @@
       document.head.appendChild(link);
     })();
 
-    /* 2. Actionable Oncogenomics Explorer Engine & Live VAF Plot */
+    /* 2. Gene Explorer Table & Interactive VAF Plot */
     var oncogeneData = [
       { gene: 'EGFR', alt: 'L858R / Exon 19 del', tumor: 'Non-Small Cell Lung Cancer', tier: 'Level 1', drug: 'Osimertinib', vaf: 42 },
       { gene: 'BRAF', alt: 'V600E', tumor: 'Melanoma / Colorectal', tier: 'Level 1', drug: 'Dabrafenib + Trametinib', vaf: 34 },
@@ -734,7 +733,7 @@
       document.getElementById('seq-rc').textContent = rc;
     }
 
-    /* 4. Expandable Architecture Specs & Research Toggles */
+    /* 4. Expandable Architecture Specs & Contact Tools */
     function toggleSpec(btn) {
       var box = btn.nextElementSibling;
       var open = box.style.display === 'block';
@@ -743,13 +742,10 @@
     }
     var toggleNote = toggleSpec;
 
-    /* 5. Profile Contact Reveal, Gmail Compose & Clipboard Copy */
     function showContact(btn) {
       var box = btn.nextElementSibling;
       var wa = document.getElementById('wa-direct-btn');
-      if (wa) {
-        wa.href = 'https://' + 'wa' + '.me/918309058155';
-      }
+      if (wa) { wa.href = 'https://' + 'wa' + '.me/918309058155'; }
       btn.style.display = 'none';
       box.style.display = 'inline-flex';
     }
@@ -768,7 +764,6 @@
       });
     }
 
-    /* 6. Routed Contact Form */
     function updateRecipientHint() {
       var r = document.getElementById('topic').value;
       document.getElementById('recipient-hint').innerHTML = '* Routes directly to <strong>' + r + '</strong> via your email app.';
@@ -782,58 +777,7 @@
       window.location.href = 'mailto:' + sel.value + '?subject=' + subj + '&body=' + body;
     }
   </script>
-      <script>
-    (function initVafPlot() {
-      var data = [
-        { gene: 'EGFR', alt: 'L858R / Exon 19 del', tumor: 'Non-Small Cell Lung Cancer', tier: 'Level 1', vaf: 42 },
-        { gene: 'BRAF', alt: 'V600E', tumor: 'Melanoma / Colorectal', tier: 'Level 1', vaf: 34 },
-        { gene: 'KRAS', alt: 'G12C', tumor: 'Non-Small Cell Lung Cancer', tier: 'Level 1', vaf: 28 },
-        { gene: 'BRCA1/2', alt: 'Loss-of-Function', tumor: 'Breast / Ovarian Cancer', tier: 'Level 1', vaf: 51 },
-        { gene: 'PIK3CA', alt: 'H1047R / E545K', tumor: 'HR+ Breast Cancer', tier: 'Level 1', vaf: 22 },
-        { gene: 'IDH1', alt: 'R132H', tumor: 'Glioma / AML', tier: 'Level 2', vaf: 38 },
-        { gene: 'TP53', alt: 'R175H / R248Q', tumor: 'Pan-Cancer Driver', tier: 'Level 3', vaf: 47 }
-      ];
-
-      function drawPlot() {
-        var box = document.getElementById('vaf-visual-bars');
-        if (!box) return;
-        var searchEl = document.getElementById('gene-search');
-        var tierEl = document.getElementById('tier-filter');
-        var q = searchEl ? searchEl.value.toLowerCase() : '';
-        var t = tierEl ? tierEl.value : 'all';
-
-        var filtered = data.filter(function(item) {
-          var matchText = item.gene.toLowerCase().indexOf(q) !== -1 ||
-                          item.alt.toLowerCase().indexOf(q) !== -1 ||
-                          item.tumor.toLowerCase().indexOf(q) !== -1;
-          var matchTier = (t === 'all' || item.tier === t);
-          return matchText && matchTier;
-        });
-
-        if (filtered.length === 0) {
-          box.innerHTML = '<div style="font-size:0.85rem;color:#64748b;text-align:center;padding:0.5rem;">No matching genes for current filter.</div>';
-          return;
-        }
-
-        box.innerHTML = filtered.map(function(r) {
-          return '<div style="display:flex;align-items:center;gap:0.75rem;font-size:0.84rem;margin-bottom:6px;">' +
-            '<span style="width:90px;font-weight:700;color:#0b5394;">' + r.gene + '</span>' +
-            '<div style="flex:1;height:12px;background:#e2e8f0;border-radius:6px;overflow:hidden;">' +
-              '<div style="width:' + r.vaf + '%;height:100%;background:linear-gradient(90deg,#0b5394,#008080);transition:width 0.3s ease;"></div>' +
-            '</div>' +
-            '<span style="width:42px;text-align:right;font-weight:700;color:#0f172a;">' + r.vaf + '%</span>' +
-          '</div>';
-        }).join('');
-      }
-
-      var sInput = document.getElementById('gene-search');
-      var tSelect = document.getElementById('tier-filter');
-      if (sInput) sInput.addEventListener('input', drawPlot);
-      if (tSelect) tSelect.addEventListener('change', drawPlot);
-
-      drawPlot();
-    })();
-  </script>
-  </body>
+</body>
 </html>
 
+  
