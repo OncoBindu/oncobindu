@@ -116,39 +116,42 @@
           <a href="#research" class="btn btn-outline">View Research &amp; Builds</a>
         </div>
       </div>
-          <div class="hero-visual-card" style="background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 14px; padding: 1.5rem 1.25rem; text-align: center;">
-        <svg width="210" height="165" viewBox="0 0 220 170" fill="none" aria-label="The Bindu Principle: Tumor Cell and Genomic Driver Resolution">
-          <!-- Precision Crosshairs -->
-          <line x1="110" y1="8" x2="110" y2="162" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-dasharray="3 3"/>
-          <line x1="25" y1="85" x2="195" y2="85" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-dasharray="3 3"/>
+        <div class="hero-visual-card" style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 14px; padding: 1.5rem 1.25rem; text-align: center;">
+        <svg width="220" height="155" viewBox="0 0 240 165" fill="none" aria-label="NGS Somatic Variant Alignment Graphic">
+          <!-- Vertical Precision Locus Guide ('Bindu' Coordinate) -->
+          <line x1="120" y1="14" x2="120" y2="148" stroke="#5eead4" stroke-width="1.5" stroke-dasharray="4 3"/>
 
-          <!-- Stylized Tumor / Onco Cell Cluster (Irregular Lobed Membrane) -->
-          <path d="M110 26C134 24 162 39 166 65C170 91 157 125 131 136C105 147 67 137 56 111C45 85 57 47 82 34C91 29 100 27 110 26Z"
-                fill="rgba(94, 234, 212, 0.12)" stroke="#5eead4" stroke-width="1.8"/>
-          <!-- Surrounding Microenvironment / Clonal Sub-nodes -->
-          <circle cx="66" cy="52" r="10" fill="rgba(147, 197, 253, 0.16)" stroke="#93c5fd" stroke-width="1.2"/>
-          <circle cx="154" cy="112" r="12" fill="rgba(147, 197, 253, 0.16)" stroke="#93c5fd" stroke-width="1.2"/>
+          <!-- Reference Genome Track (Top Bar) -->
+          <rect x="28" y="24" width="184" height="10" rx="5" fill="rgba(255,255,255,0.2)"/>
+          <circle cx="120" cy="29" r="5" fill="#ffffff"/>
 
-          <!-- DNA Double Helix Curve Passing Through Tumor Nucleus -->
-          <path d="M42 128C72 115 88 55 110 85C132 115 148 55 178 42" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
-          <path d="M42 112C72 125 88 65 110 85C132 105 148 45 178 58" stroke="#93c5fd" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 2"/>
+          <!-- Aligned Sequencing Read 1 -->
+          <rect x="36" y="48" width="156" height="8" rx="4" fill="rgba(147,197,253,0.35)"/>
+          <circle cx="120" cy="52" r="4.5" fill="#5eead4"/>
 
-          <!-- Central 'Bindu' Precision Target Ring & Core Dot (Somatic Driver Locus) -->
-          <circle cx="110" cy="85" r="20" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <circle cx="110" cy="85" r="7" fill="#5eead4"/>
-          <circle cx="110" cy="85" r="3" fill="#073763"/>
+          <!-- Aligned Sequencing Read 2 -->
+          <rect x="48" y="68" width="164" height="8" rx="4" fill="rgba(147,197,253,0.35)"/>
+          <circle cx="120" cy="72" r="4.5" fill="#5eead4"/>
 
-          <!-- Subtle Scientific Labels -->
-          <text x="150" y="34" fill="#93c5fd" font-size="9" font-family="monospace">DNA / NGS</text>
-          <text x="26" y="75" fill="#5eead4" font-size="9" font-family="monospace">ONCO CELL</text>
-          <text x="122" y="102" fill="#ffffff" font-size="9.5" font-weight="bold" font-family="sans-serif">BINDU (SNV)</text>
+          <!-- Aligned Sequencing Read 3 (Wild-Type Reference Read) -->
+          <rect x="32" y="88" width="168" height="8" rx="4" fill="rgba(255,255,255,0.16)"/>
+
+          <!-- Aligned Sequencing Read 4 -->
+          <rect x="44" y="108" width="158" height="8" rx="4" fill="rgba(147,197,253,0.35)"/>
+          <circle cx="120" cy="112" r="4.5" fill="#5eead4"/>
+
+          <!-- Central Pinpoint Target Ring Around Focal Variant -->
+          <circle cx="120" cy="72" r="18" stroke="#5eead4" stroke-width="1.6" stroke-dasharray="3 2"/>
+
+          <!-- Clean Bottom Axis Labels (Zero Overlap) -->
+          <text x="120" y="142" text-anchor="middle" fill="#5eead4" font-size="9.5" font-weight="bold" font-family="monospace">DRIVER LOCUS (SNV)</text>
         </svg>
 
-        <div style="font-size: 0.84rem; margin-top: 0.45rem; color: #ffffff;">
+        <div style="font-size: 0.85rem; margin-top: 0.35rem; color: #ffffff;">
           <strong>The Bindu Principle:</strong> Pinpoint Oncogenomic Resolution
         </div>
         <div style="font-size: 0.74rem; opacity: 0.85; margin-top: 0.2rem; color: #e0f2fe;">
-          Targeting somatic driver mutations within tumor architecture
+          Isolating actionable somatic mutations from sequencing data
         </div>
       </div>
     </div>
