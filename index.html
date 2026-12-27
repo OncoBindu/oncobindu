@@ -69,6 +69,7 @@
     footer { background: #0f172a; color: #cbd5e1; padding: 2.5rem 1.5rem; text-align: center; font-size: 0.88rem; }
     footer a { color: #93c5fd; text-decoration: none; }
     @media (max-width: 768px) { .hero-inner, .contact-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 2.15rem; } }
+    @media print { header, .hero-buttons, form, .copy-btn, #reveal-phone-btn { display: none !important; } body { font-size: 11pt; } .section-bg { background: #fff !important; border: none !important; } }
   </style>
 </head>
 <body>
@@ -329,7 +330,29 @@
             </div>
           </div>
         </div>
+    
+        <!-- Live Interactive Mini-FASTA Sequence Analyzer (Tied to her Python Repo) -->
+      <div style="margin-top: 2.25rem; background: #ffffff; border: 1px solid #cbd5e1; border-left: 4px solid #0b5394; border-radius: 10px; padding: 1.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.85rem;">
+          <div>
+            <span style="font-size: 0.74rem; font-weight: 700; color: #008080; text-transform: uppercase; letter-spacing: 0.04em;">Live Bioinformatics Sandbox</span>
+            <h3 style="margin: 0.15rem 0 0; font-size: 1.15rem; color: #0f172a;">Interactive DNA Sequence QC &amp; Reverse-Complement Tool</h3>
+          </div>
+          <button type="button" onclick="loadSampleFasta()" class="copy-btn" style="background: #e8f1fa; color: #0b5394; border-color: #b6d0ee;">Load Sample TP53 Sequence</button>
+        </div>
 
+        <textarea id="fasta-input" rows="3" oninput="analyzeFasta()" placeholder="Paste raw DNA sequence or >FASTA header here (e.g., ATGCGATCGATCG...)..."
+                  style="width: 100%; font-family: monospace; font-size: 0.85rem; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 0.85rem;"></textarea>
+
+        <div id="fasta-output" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.85rem; font-size: 0.84rem;">
+          <div><strong style="color: #64748b; display: block; font-size: 0.74rem;">LENGTH</strong><span id="seq-len" style="font-weight: 700; color: #0f172a;">0 bp</span></div>
+          <div><strong style="color: #64748b; display: block; font-size: 0.74rem;">GC CONTENT</strong><span id="seq-gc" style="font-weight: 700; color: #008080;">0.0%</span></div>
+          <div><strong style="color: #64748b; display: block; font-size: 0.74rem;">BASE COUNTS</strong><span id="seq-bases" style="font-family: monospace; font-weight: 600;">A:0 T:0 G:0 C:0</span></div>
+          <div style="grid-column: 1 / -1;"><strong style="color: #64748b; display: block; font-size: 0.74rem;">REVERSE COMPLEMENT (5' &rarr; 3')</strong><span id="seq-rc" style="font-family: monospace; word-break: break-all; color: #0b5394;">&mdash;</span></div>
+        </div>
+      </div>
+
+        
         <!-- Project 2: Web Application -->
         <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
           <div>
@@ -432,6 +455,38 @@
     </div>
   </section>
 
+    <!-- Manuscripts, Posters & Quantitative Coursework -->
+  <section id="manuscripts">
+    <h2>Manuscripts, Posters &amp; Quantitative Foundation</h2>
+    <p class="section-subtitle">Forthcoming research outputs and core computational coursework &bull; <em>[Placeholders ready for Bindu's updates]</em></p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.5rem;">
+      <!-- Manuscripts & Posters Card -->
+      <div class="card">
+        <div style="font-size: 0.76rem; font-weight: 700; color: #0b5394; text-transform: uppercase; margin-bottom: 0.5rem;">Manuscripts &amp; Posters</div>
+        <div style="margin-bottom: 0.85rem; padding-bottom: 0.85rem; border-bottom: 1px solid #f1f5f9;">
+          <strong style="color: #0f172a; font-size: 0.94rem; display: block;">[In Preparation &bull; 2026–2027]</strong>
+          <span style="font-size: 0.88rem; color: #475569;"><em>EEG-Based Topological Biomarkers in Major Depressive Disorder Using Visibility Graph Analysis</em> &mdash; Kanumuri, H. B., et al.</span>
+        </div>
+        <div>
+          <strong style="color: #0f172a; font-size: 0.94rem; display: block;">[Ongoing Study &bull; 2026–2027]</strong>
+          <span style="font-size: 0.88rem; color: #475569;"><em>Recurrent Neural Network Architectures for Multi-Channel Biomedical Signal Modeling</em> &mdash; Amity University &times; IIIT Kottayam.</span>
+        </div>
+      </div>
+
+      <!-- Quantitative & Core Coursework Card -->
+      <div class="card">
+        <div style="font-size: 0.76rem; font-weight: 700; color: #008080; text-transform: uppercase; margin-bottom: 0.5rem;">Core &amp; Quantitative Coursework</div>
+        <ul style="margin: 0; padding-left: 1.15rem; color: #334155; font-size: 0.9rem; line-height: 1.75;">
+          <li><strong>Algorithms &amp; Programming:</strong> Data Structures, Python, R, Java, C, Relational Databases (SQL)</li>
+          <li><strong>Bioinformatics &amp; Genomics:</strong> Sequence Alignment, Molecular Phylogenetics, Structural Biology, NGS Analysis</li>
+          <li><strong>Quantitative &amp; ML Methods:</strong> Biostatistics, Probability, Linear Algebra, Machine Learning &amp; PCA</li>
+          <li><em>[Placeholder: Add GPA / Honors / Online Certifications upon return]</em></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  
   <!-- Contact & Collaborations -->
   <div class="section-bg">
     <section id="contact" class="section-inner">
@@ -631,6 +686,34 @@
           '<span style="width:45px;text-align:right;font-weight:700;color:#0f172a;">' + r.vaf + '%</span>' +
         '</div>';
       }).join('');
+              function loadSampleFasta() {
+      document.getElementById('fasta-input').value = '>TP53_Exon7_Sample\nATGTGTAACAGTTCCTGCATGGGCGGCATGAACCGGAGGCCCATCCTCACCATCATCACACTGGAAGACTCC';
+      analyzeFasta();
+    }
+
+    function analyzeFasta() {
+      var raw = document.getElementById('fasta-input').value;
+      var seq = raw.replace(/^>.*$/gm, '').replace(/[^ATGCatgc]/g, '').toUpperCase();
+      var len = seq.length;
+      document.getElementById('seq-len').textContent = len + ' bp';
+      if (len === 0) {
+        document.getElementById('seq-gc').textContent = '0.0%';
+        document.getElementById('seq-bases').textContent = 'A:0 T:0 G:0 C:0';
+        document.getElementById('seq-rc').textContent = '—';
+        return;
+      }
+      var a = (seq.match(/A/g) || []).length;
+      var t = (seq.match(/T/g) || []).length;
+      var g = (seq.match(/G/g) || []).length;
+      var c = (seq.match(/C/g) || []).length;
+      var gc = (((g + c) / len) * 100).toFixed(1);
+      var comp = { A: 'T', T: 'A', G: 'C', C: 'G' };
+      var rc = seq.split('').reverse().map(function(b) { return comp[b]; }).join('');
+      document.getElementById('seq-gc').textContent = gc + '%';
+      document.getElementById('seq-bases').textContent = 'A:' + a + ' T:' + t + ' G:' + g + ' C:' + c;
+      document.getElementById('seq-rc').textContent = rc;
+    }
+
     }
   </script>
     </script>
