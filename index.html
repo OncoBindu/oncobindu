@@ -295,7 +295,9 @@
             <strong style="color: #0b5394; font-size: 0.98rem;">Cohort Mutation Frequency &amp; Sample VAF Distribution</strong>
             <span style="display: block; font-size: 0.8rem; color: #64748b;">Auto-updates with your gene/tier filter above &bull; <em>[Placeholder Cohort Demo]</em></span>
           </div>
-          <span style="font-size: 0.78rem; font-weight: 600; color: #008080; background: #e6f4f4; padding: 3px 10px; border-radius: 12px;">Interactive Plot</span>
+               <button type="button" id="sort-vaf-btn" onclick="toggleVafSort()" style="font-size: 0.78rem; font-weight: 700; color: #008080; background: #e6f4f4; border: 1px solid #99d5d5; padding: 4px 12px; border-radius: 14px; cursor: pointer;">
+         Sort by VAF &darr;
+       </button>
         </div>
           <div id="vaf-visual-bars" style="display: flex; flex-direction: column; gap: 0.65rem;">
           <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.84rem;"><span style="width:95px;font-weight:700;color:#0b5394;">EGFR</span><div style="flex:1;height:12px;background:#f1f5f9;border-radius:6px;overflow:hidden;"><div style="width:42%;height:100%;background:linear-gradient(90deg,#0b5394,#008080);"></div></div><span style="width:45px;text-align:right;font-weight:700;color:#0f172a;">42%</span></div>
@@ -653,6 +655,21 @@
       { gene: 'IDH1', alt: 'R132H', tumor: 'Glioma / AML', tier: 'Level 2', drug: 'Ivosidenib', vaf: 38 },
       { gene: 'TP53', alt: 'R175H / R248Q', tumor: 'Pan-Cancer Driver', tier: 'Level 3', drug: 'Clinical Trial / Wee1 Pathways', vaf: 47 }
     ];
+    var vafSorted = false;
+
+    function toggleVafSort() {
+      vafSorted = !vafSorted;
+      var btn = document.getElementById('sort-vaf-btn');
+      if (btn) btn.innerHTML = vafSorted ? 'Reset Order &#8634;' : 'Sort by VAF &darr;';
+      filterGenes();
+    }
+
+    function selectGeneFromPlot(geneName) {
+      var searchBox = document.getElementById('gene-search');
+      if (!searchBox) return;
+      searchBox.value = (searchBox.value.toLowerCase() === geneName.toLowerCase()) ? '' : geneName;
+      filterGenes();
+    }
 
     function renderVafChart(rows) {
       var box = document.getElementById('vaf-visual-bars');
@@ -661,8 +678,9 @@
         box.innerHTML = '<div style="font-size:0.85rem;color:#64748b;text-align:center;padding:0.5rem;">No bars to display for current filter.</div>';
         return;
       }
-      box.innerHTML = rows.map(function(r) {
-        return '<div style="display:flex;align-items:center;gap:0.75rem;font-size:0.84rem;">' +
+      var list = vafSorted ? rows.slice().sort(function(a, b) { return b.vaf - a.vaf; }) : rows;
+      box.innerHTML = list.map(function(r) {
+        return '<div onclick="selectGeneFromPlot(\'' + r.gene + '\')" title="Click to filter table by ' + r.gene + '" style="display:flex;align-items:center;gap:0.75rem;font-size:0.84rem;cursor:pointer;padding:3px 4px;border-radius:6px;">' +
           '<span style="width:95px;font-weight:700;color:#0b5394;">' + r.gene + '</span>' +
           '<div style="flex:1;height:12px;background:#f1f5f9;border-radius:6px;overflow:hidden;">' +
             '<div style="width:' + r.vaf + '%;height:100%;background:linear-gradient(90deg,#0b5394,#008080);transition:width 0.3s ease;"></div>' +
@@ -671,7 +689,6 @@
         '</div>';
       }).join('');
     }
-
     function renderGeneTable(rows) {
       var tbody = document.getElementById('gene-table-body');
       if (!tbody) return;
