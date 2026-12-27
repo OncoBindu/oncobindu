@@ -106,6 +106,7 @@
   </div>
 
   <!-- Single Consolidated About Bindu Section (BK Monogram) -->
+    <!-- Single Consolidated About Bindu Section -->
   <section id="about">
     <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 2rem;">
       <div style="width: 105px; height: 105px; border-radius: 50%; background: #e8f1fa; border: 3px solid #0b5394; color: #0b5394; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; flex-shrink: 0;">
@@ -122,19 +123,35 @@
         <p style="color: #334155; font-size: 0.95rem; margin-bottom: 1.2rem;">
           Alongside building dry-lab pipelines in Python, R, and Biopython, she develops web and mobile applications that make biomedical knowledgebases easier to explore. She is actively seeking <strong>Fall 2028 direct-entry Ph.D. opportunities in the U.S.</strong>
         </p>
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem;">
+
+        <!-- Primary Links (Twitter & Zoho Mail Removed) -->
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 1.2rem;">
           <a href="Bindu_Kanumuri_Resume.pdf" target="_blank" rel="noopener" style="background: #0b5394; color: #fff; padding: 0.5rem 1.1rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.86rem;">Download Academic CV (PDF)</a>
-          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-pill">GitHub</a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-pill">LinkedIn</a>
+          <a href="https://github.com/bindukanumuri" target="_blank" rel="noopener noreferrer" class="social-pill">GitHub</a>
+          <a href="https://www.linkedin.com/in/hima-bindu-kanumuri-985660374/" target="_blank" rel="noopener noreferrer" class="social-pill">LinkedIn</a>
           <a href="https://orcid.org" target="_blank" rel="noopener noreferrer" class="social-pill">ORCID</a>
           <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="social-pill">Google Scholar</a>
-          <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-pill">X (Twitter)</a>
-          <a href="mailto:work.bench@oncobindu.com" class="social-pill">Zoho Mail</a>
           <a href="mailto:bindukanumuri@gmail.com" class="social-pill">Google Mail</a>
+        </div>
+
+        <!-- Phone & WhatsApp Moved Here (Anti-Spam Click-to-Reveal) -->
+        <div style="padding-top: 1rem; border-top: 1px solid #f1f5f9;">
+          <button type="button" id="reveal-phone-btn" onclick="revealContactNumber(this)" style="padding: 6px 12px; font-size: 0.84rem; font-weight: 600; color: #0b5394; background: #e8f1fa; border: 1px solid #b6d0ee; border-radius: 6px; cursor: pointer;">
+            Reveal Phone &amp; WhatsApp
+          </button>
+          <div id="revealed-phone-box" style="display: none; flex-wrap: wrap; align-items: center; gap: 10px;">
+            <a id="call-link" href="#" style="font-weight: 600; color: #0f172a; text-decoration: none;"></a>
+            <a id="wa-link" href="#" target="_blank" rel="noopener noreferrer" style="padding: 4px 10px; font-size: 0.8rem; font-weight: 600; color: #fff; background: #16a34a; border-radius: 5px; text-decoration: none;">WhatsApp</a>
+            <button type="button" id="copy-phone-btn" class="copy-btn">Copy</button>
+          </div>
+          <span style="display: block; font-size: 0.78rem; color: #64748b; margin-top: 4px;">
+            Available for calls &amp; WhatsApp
+          </span>
         </div>
       </div>
     </div>
   </section>
+
 
   <!-- Interactive OncoKB-Style Gene Explorer -->
   <div class="section-bg">
@@ -206,7 +223,7 @@
               <strong>Architecture:</strong> Python 3 &bull; Biopython &bull; NumPy &bull; CLI
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" style="padding:0.4rem 0.85rem; background:#0b5394; color:#fff; border-radius:5px; font-size:0.82rem; font-weight:600; text-decoration:none;">GitHub Repo &rarr;</a>
+              <a href="https://github.com/bindukanumuri" target="_blank" rel="noopener noreferrer" style="padding:0.4rem 0.85rem; background:#0b5394; color:#fff; border-radius:5px; font-size:0.82rem; font-weight:600; text-decoration:none;">GitHub Repo &rarr;</a>
               <button type="button" class="copy-btn" onclick="toggleSpec(this)">Arch Specs</button>
               <div style="display:none; width:100%; margin-top:0.4rem; padding-top:0.5rem; border-top:1px dashed #cbd5e1; font-size:0.82rem; color:#475569;">
                 <strong>Flow:</strong> FASTA Input &rarr; Validation &rarr; GC/Motif &amp; Codon Translation &rarr; Summary Report.
@@ -323,6 +340,9 @@
       <div class="contact-grid">
         <div style="padding: 1.75rem; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff;">
           <h3 style="margin-bottom: 1rem; font-size: 1.2rem;">Direct Contact</h3>
+
+
+          
 
           <div style="margin-bottom: 1rem; padding-bottom: 0.9rem; border-bottom: 1px solid #f1f5f9;">
             <strong style="display: block; font-size: 0.76rem; text-transform: uppercase; color: #64748b; margin-bottom: 5px;">Phone &amp; WhatsApp</strong>
@@ -445,8 +465,8 @@
     }
     renderGeneTable(oncogeneData);
 
-    function revealContactNumber(btn) {
-      var num = 'XXXXXXXXXX'; // Bindu: Replace XXXXXXXXXX with 10-digit number
+   function revealContactNumber(btn) {
+      var num = '8309058155';
       var full = '+91' + num;
       var call = document.getElementById('call-link');
       call.href = 'tel:' + full;
