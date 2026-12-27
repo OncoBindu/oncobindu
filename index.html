@@ -70,6 +70,11 @@
     footer a { color: #93c5fd; text-decoration: none; }
     @media (max-width: 768px) { .hero-inner, .contact-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 2.15rem; } }
     @media print { header, .hero-buttons, form, .copy-btn, #reveal-phone-btn { display: none !important; } body { font-size: 11pt; } .section-bg { background: #fff !important; border: none !important; } }
+    section, .section-inner { width: 100%; max-width: 1080px !important; margin-left: auto !important; margin-right: auto !important; padding: 3.5rem 1.5rem !important; box-sizing: border-box !important; }
+    .section-bg { width: 100% !important; max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+    .card { height: 100%; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; }
+    img, svg { max-width: 100%; }
+    body { overflow-x: hidden; }
   </style>
 </head>
 <body>
