@@ -243,37 +243,63 @@
     </section>
   </div>
 
-  <!-- Faculty-Mentored Research Section -->
-  <section id="research" style="display: block !important; visibility: visible !important; opacity: 1 !important; max-width: 1080px; margin: 0 auto; padding: 3.75rem 1.5rem; background: #ffffff;">
-    <div style="margin-bottom: 1.75rem;">
-      <span style="display: inline-block; background: #e8f1fa; color: #0b5394; font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.45rem;">
-        Active Academic Research
-      </span>
-      <h2 style="display: block !important; visibility: visible !important; font-size: 1.85rem; font-weight: 700; color: #0b5394; margin: 0 0 0.45rem 0;">
-        Ongoing Faculty-Mentored Research
-      </h2>
-      <p style="display: block !important; visibility: visible !important; font-size: 1rem; color: #475569; margin: 0;">
-        Collaborative deep learning and graph theory investigations in biomedical signal analysis.
-      </p>
-    </div>
+  <!-- Faculty-Mentored Research with Quantitative Placeholders & Output Previews -->
+  <section id="research">
+    <h2>Faculty-Mentored Research</h2>
+    <p class="section-subtitle">Deep learning and graph-theoretic investigations in biomedical signal analysis.</p>
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.5rem;">
- 
-    
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.5rem;">
-      <div class="card" style="border-top: 4px solid #0b5394;">
-        <div style="font-size: 0.78rem; font-weight: 700; color: #0b5394; margin-bottom: 0.4rem;">APR 2026 &ndash; PRESENT &bull; AMITY UNIVERSITY &times; IIIT KOTTAYAM</div>
-        <h3>Recurrent Neural Networks for Biomedical Signal Analysis</h3>
-        <p style="margin-bottom: 0.85rem;">Investigating LSTM/GRU deep learning architectures to capture temporal dependencies in high-resolution biomedical time-series data with faculty mentors from Amity University and IIIT Kottayam.</p>
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem;"><strong>Stack:</strong> RNN (LSTM/GRU) &bull; Time-Series Windowing &bull; Python</div>
+
+      <!-- Study 1: Sequential Deep Learning -->
+      <div class="card" style="border-top: 4px solid #0b5394; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <div style="font-size: 0.78rem; font-weight: 700; color: #0b5394; margin-bottom: 0.4rem;">APR 2026 &ndash; PRESENT &bull; AMITY &times; IIIT KOTTAYAM</div>
+          <h3>Recurrent Neural Networks for Biomedical Signals</h3>
+          <p style="margin-bottom: 0.85rem;">Modeling temporal dependencies across multi-channel physiological time-series using LSTM and GRU sequence architectures.</p>
+
+          <!-- Output Plot Placeholder -->
+          <div style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 0.75rem; margin-bottom: 0.85rem; text-align: center;">
+            <svg width="100%" height="58" viewBox="0 0 240 58" fill="none" aria-label="Sample Time-Series Waveform Placeholder">
+              <polyline points="5,42 35,18 65,46 95,12 125,38 155,15 185,44 215,20 235,32" stroke="#0b5394" stroke-width="2.2" fill="none"/>
+              <line x1="0" y1="52" x2="240" y2="52" stroke="#cbd5e1" stroke-width="1"/>
+            </svg>
+            <span style="font-size: 0.75rem; color: #64748b;">[Plot Placeholder: Replace with Training Loss / ROC Curve PNG]</span>
+          </div>
+        </div>
+
+        <div style="background: #f1f5f9; border-radius: 6px; padding: 0.65rem 0.8rem; font-size: 0.8rem; color: #334155;">
+          <strong>Validation Metrics:</strong> [Placeholder: Cohort N = XX &bull; F1 = 0.XX &bull; AUC = 0.XX]
+        </div>
       </div>
 
-      <div class="card" style="border-top: 4px solid #008080;">
-        <div style="font-size: 0.78rem; font-weight: 700; color: #008080; margin-bottom: 0.4rem;">FEB 2026 &ndash; PRESENT &bull; COMPLEX NETWORKS &amp; ML</div>
-        <h3>EEG-Based Biomarkers in Major Depressive Disorder via Visibility Graphs</h3>
-        <p style="margin-bottom: 0.85rem;">Mapping non-linear EEG signals into complex network topologies using Visibility Graph algorithms to extract topological biomarkers for objective ML classification of MDD.</p>
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem;"><strong>Stack:</strong> Visibility Graph Networks &bull; Feature Selection &bull; Scikit-Learn</div>
+      <!-- Study 2: Complex Network Biomarkers -->
+      <div class="card" style="border-top: 4px solid #008080; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <div style="font-size: 0.78rem; font-weight: 700; color: #008080; margin-bottom: 0.4rem;">FEB 2026 &ndash; PRESENT &bull; COMPLEX NETWORKS &amp; ML</div>
+          <h3>EEG Biomarkers via Visibility Graph Analysis</h3>
+          <p style="margin-bottom: 0.85rem;">Converting non-linear EEG recordings into complex network topologies to extract graph biomarkers for objective MDD classification.</p>
+
+          <!-- Graph Topology Placeholder -->
+          <div style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 0.75rem; margin-bottom: 0.85rem; text-align: center;">
+            <svg width="100%" height="58" viewBox="0 0 240 58" fill="none" aria-label="Visibility Graph Topology Placeholder">
+              <line x1="40" y1="30" x2="95" y2="14" stroke="#008080" stroke-width="1.5"/>
+              <line x1="40" y1="30" x2="105" y2="44" stroke="#008080" stroke-width="1.5"/>
+              <line x1="95" y1="14" x2="160" y2="28" stroke="#008080" stroke-width="1.5"/>
+              <line x1="105" y1="44" x2="160" y2="28" stroke="#008080" stroke-width="1.5"/>
+              <line x1="160" y1="28" x2="205" y2="18" stroke="#008080" stroke-width="1.5"/>
+              <circle cx="40" cy="30" r="5" fill="#0b5394"/><circle cx="95" cy="14" r="5" fill="#008080"/>
+              <circle cx="105" cy="44" r="5" fill="#008080"/><circle cx="160" cy="28" r="6" fill="#0b5394"/>
+              <circle cx="205" cy="18" r="4.5" fill="#008080"/>
+            </svg>
+            <span style="font-size: 0.75rem; color: #64748b;">[Plot Placeholder: Replace with Visibility Graph Topology Figure]</span>
+          </div>
+        </div>
+
+        <div style="background: #f1f5f9; border-radius: 6px; padding: 0.65rem 0.8rem; font-size: 0.8rem; color: #334155;">
+          <strong>Validation Metrics:</strong> [Placeholder: Cross-Val Accuracy = XX% &bull; Top Graph Features]
+        </div>
       </div>
+
     </div>
   </section>
 
@@ -593,6 +619,19 @@
       link.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
       document.head.appendChild(link);
     })();
+        function renderVafChart(rows) {
+      var box = document.getElementById('vaf-visual-bars');
+      if (!box) return;
+      box.innerHTML = rows.map(function(r) {
+        return '<div style="display:flex;align-items:center;gap:0.75rem;font-size:0.84rem;">' +
+          '<span style="width:95px;font-weight:700;color:#0b5394;">' + r.gene + '</span>' +
+          '<div style="flex:1;height:12px;background:#f1f5f9;border-radius:6px;overflow:hidden;">' +
+            '<div style="width:' + r.vaf + '%;height:100%;background:linear-gradient(90deg,#0b5394,#008080);"></div>' +
+          '</div>' +
+          '<span style="width:45px;text-align:right;font-weight:700;color:#0f172a;">' + r.vaf + '%</span>' +
+        '</div>';
+      }).join('');
+    }
   </script>
     </script>
 
