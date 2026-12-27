@@ -369,34 +369,108 @@
     </div>
   </section>
 
-  <!-- Computational Projects & Dual Stack -->
+   <!-- Computational Projects & Dual Stack -->
   <div class="section-bg">
     <section id="projects" class="section-inner">
-      <h2>Computational Projects &amp; Software Builds</h2>
-      <p class="section-subtitle">End-to-end bioinformatics tools, web apps, and mobile interfaces.</p>
-      <div class="grid-3">
+      <h2>Computational Tools &amp; Full-Stack Builds</h2>
+      <p class="section-subtitle">Reproducible bioinformatics pipelines, browser-based variant explorers, and mobile companions.</p>
+
+      <!-- Equal-Height 3-Card Project Grid (Duplicates Removed) -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; align-items: stretch;">
+
         <!-- Project 1: Bioinformatics Tool -->
-        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
           <div>
-            <div style="font-size:0.75rem; font-weight:700; color:#0b5394; margin-bottom:0.4rem;">BIOINFORMATICS TOOL</div>
+            <div style="font-size: 0.75rem; font-weight: 700; color: #0b5394; margin-bottom: 0.4rem;">BIOINFORMATICS TOOL</div>
             <h3>DNA Sequence Analysis Suite</h3>
-            <p style="margin-bottom:0.85rem;">Automates FASTA parsing, GC-content sliding window profiling, motif discovery, and six-frame ORF translation for rapid sequence QC.</p>
+            <p style="margin-bottom: 1rem;">Automates FASTA parsing, GC-content sliding window profiling, motif discovery, and six-frame ORF translation for rapid sequence QC.</p>
           </div>
           <div>
-            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:0.55rem 0.75rem; font-size:0.8rem; color:#334155; margin-bottom:0.85rem;">
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.55rem 0.75rem; font-size: 0.8rem; color: #334155; margin-bottom: 0.85rem;">
               <strong>Architecture:</strong> Python 3 &bull; Biopython &bull; NumPy &bull; CLI
             </div>
-            <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-              <a href="https://github.com/bindukanumuri" target="_blank" rel="noopener noreferrer" style="padding:0.4rem 0.85rem; background:#0b5394; color:#fff; border-radius:5px; font-size:0.82rem; font-weight:600; text-decoration:none;">GitHub Repo &rarr;</a>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" style="padding: 0.4rem 0.85rem; background: #0b5394; color: #fff; border-radius: 5px; font-size: 0.82rem; font-weight: 600; text-decoration: none;">GitHub Repo &rarr;</a>
               <button type="button" class="copy-btn" onclick="toggleSpec(this)">Arch Specs</button>
-              <div style="display:none; width:100%; margin-top:0.4rem; padding-top:0.5rem; border-top:1px dashed #cbd5e1; font-size:0.82rem; color:#475569;">
+              <div style="display: none; width: 100%; margin-top: 0.4rem; padding-top: 0.5rem; border-top: 1px dashed #cbd5e1; font-size: 0.82rem; color: #475569;">
                 <strong>Flow:</strong> FASTA Input &rarr; Validation &rarr; GC/Motif &amp; Codon Translation &rarr; Summary Report.
               </div>
             </div>
           </div>
         </div>
-    
-        <!-- Live Interactive Mini-FASTA Sequence Analyzer (Tied to her Python Repo) -->
+
+        <!-- Project 2: Web Application -->
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="font-size: 0.75rem; font-weight: 700; color: #008080; margin-bottom: 0.4rem;">WEB APPLICATION</div>
+            <h3>OncoBindu Clinical Variant Explorer</h3>
+            <p style="margin-bottom: 1rem;">Translates somatic driver tables into an interactive browser UI enabling instant filtering across targeted therapies and evidence tiers.</p>
+          </div>
+          <div>
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.55rem 0.75rem; font-size: 0.8rem; color: #334155; margin-bottom: 0.85rem;">
+              <strong>Architecture:</strong> HTML5/CSS3 &bull; Vanilla JS &bull; GitHub Pages
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <a href="#explorer" style="padding: 0.4rem 0.85rem; background: #008080; color: #fff; border-radius: 5px; font-size: 0.82rem; font-weight: 600; text-decoration: none;">Live Demo &uarr;</a>
+              <button type="button" class="copy-btn" onclick="toggleSpec(this)">Arch Specs</button>
+              <div style="display: none; width: 100%; margin-top: 0.4rem; padding-top: 0.5rem; border-top: 1px dashed #cbd5e1; font-size: 0.82rem; color: #475569;">
+                <strong>Schema:</strong> Client-side JSON biomarker index modeled after OncoKB / CIViC evidence tiers.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3: Mobile & ML Companion -->
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="font-size: 0.75rem; font-weight: 700; color: #92400e; margin-bottom: 0.4rem;">MOBILE &amp; ML COMPANION</div>
+            <h3>Pocket Biomedical &amp; Omics App</h3>
+            <p style="margin-bottom: 1rem;">Pairs graph-theoretic &amp; RNN biomedical signal classification with a mobile-first UI for on-the-go sequencing QC and biomarker reference.</p>
+          </div>
+          <div>
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.55rem 0.75rem; font-size: 0.8rem; color: #334155; margin-bottom: 0.85rem;">
+              <strong>Architecture:</strong> Python ML &bull; Mobile SDK &bull; REST JSON
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" style="padding: 0.4rem 0.85rem; background: #0f172a; color: #fff; border-radius: 5px; font-size: 0.82rem; font-weight: 600; text-decoration: none;">GitHub &rarr;</a>
+              <button type="button" class="copy-btn" onclick="toggleSpec(this)">Arch Specs</button>
+              <div style="display: none; width: 100%; margin-top: 0.4rem; padding-top: 0.5rem; border-top: 1px dashed #cbd5e1; font-size: 0.82rem; color: #475569;">
+                <strong>Pipeline:</strong> Time-Series / Sequence Feature Extraction &rarr; ML Classifier &rarr; Mobile UI Cards.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Synchronized Dual Technical Stack -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 2.25rem; align-items: stretch;">
+        <div style="background: #ffffff; border: 1px solid #cbd5e1; border-top: 3px solid #0b5394; border-radius: 10px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
+          <h3 style="font-size: 0.92rem; font-weight: 800; color: #0b5394; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 1rem;">Dry-Lab &amp; Genomics Stack</h3>
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.55rem;">
+            <span class="tech-tag" style="text-align: center;">Python &amp; Biopython</span>
+            <span class="tech-tag" style="text-align: center;">R / Bioconductor</span>
+            <span class="tech-tag" style="text-align: center;">NGS Variant Calling</span>
+            <span class="tech-tag" style="text-align: center;">TCGA &amp; cBioPortal</span>
+            <span class="tech-tag" style="text-align: center;">BLAST &amp; Sequence QC</span>
+            <span class="tech-tag" style="text-align: center;">PyMOL &amp; Structural Bio</span>
+          </div>
+        </div>
+
+        <div style="background: #ffffff; border: 1px solid #cbd5e1; border-top: 3px solid #008080; border-radius: 10px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
+          <h3 style="font-size: 0.92rem; font-weight: 800; color: #008080; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 1rem;">Web, Mobile &amp; ML Stack</h3>
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.55rem;">
+            <span class="tech-tag" style="text-align: center;">HTML5 / CSS3 / JS</span>
+            <span class="tech-tag" style="text-align: center;">Mobile App UI</span>
+            <span class="tech-tag" style="text-align: center;">Scikit-Learn &amp; RNNs</span>
+            <span class="tech-tag" style="text-align: center;">SQL &amp; REST JSON</span>
+            <span class="tech-tag" style="text-align: center;">Tableau &amp; Power BI</span>
+            <span class="tech-tag" style="text-align: center;">Git &amp; Cloud Pages</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Interactive Mini-FASTA Sequence Analyzer -->
       <div style="margin-top: 2.25rem; background: #ffffff; border: 1px solid #cbd5e1; border-left: 4px solid #0b5394; border-radius: 10px; padding: 1.5rem;">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.85rem;">
           <div>
@@ -413,89 +487,6 @@
           <div><strong style="color: #64748b; display: block; font-size: 0.74rem;">LENGTH</strong><span id="seq-len" style="font-weight: 700; color: #0f172a;">0 bp</span></div>
           <div><strong style="color: #64748b; display: block; font-size: 0.74rem;">GC CONTENT</strong><span id="seq-gc" style="font-weight: 700; color: #008080;">0.0%</span></div>
           <div><strong style="color: #64748b; display: block; font-size: 0.74rem;">BASE COUNTS</strong><span id="seq-bases" style="font-family: monospace; font-weight: 600;">A:0 T:0 G:0 C:0</span></div>
-          <div style="grid-column: 1 / -1;"><strong style="color: #64748b; display: block; font-size: 0.74rem;">REVERSE COMPLEMENT (5' &rarr; 3')</strong><span id="seq-rc" style="font-family: monospace; word-break: break-all; color: #0b5394;">&mdash;</span></div>
-        </div>
-      </div>
-
-        
-        <!-- Project 2: Web Application -->
-        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
-          <div>
-            <div style="font-size:0.75rem; font-weight:700; color:#008080; margin-bottom:0.4rem;">WEB APPLICATION</div>
-            <h3>Oncobindu Clinical Variant Explorer</h3>
-            <p style="margin-bottom:0.85rem;">Translates somatic driver tables into an interactive browser UI enabling instant filtering across targeted therapies and evidence tiers.</p>
-          </div>
-          <div>
-            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:0.55rem 0.75rem; font-size:0.8rem; color:#334155; margin-bottom:0.85rem;">
-              <strong>Architecture:</strong> HTML5/CSS3 &bull; Vanilla JS &bull; GitHub Pages
-            </div>
-            <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-              <a href="#explorer" style="padding:0.4rem 0.85rem; background:#008080; color:#fff; border-radius:5px; font-size:0.82rem; font-weight:600; text-decoration:none;">Live Demo &uarr;</a>
-              <button type="button" class="copy-btn" onclick="toggleSpec(this)">Arch Specs</button>
-              <div style="display:none; width:100%; margin-top:0.4rem; padding-top:0.5rem; border-top:1px dashed #cbd5e1; font-size:0.82rem; color:#475569;">
-                <strong>Schema:</strong> Client-side JSON biomarker index modeled after OncoKB / CIViC evidence tiers.
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 3: Mobile & ML Companion -->
-        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
-          <div>
-            <div style="font-size:0.75rem; font-weight:700; color:#92400e; margin-bottom:0.4rem;">MOBILE &amp; ML COMPANION</div>
-            <h3>Pocket Biomedical &amp; Omics App</h3>
-            <p style="margin-bottom:0.85rem;">Pairs graph-theoretic &amp; RNN biomedical signal classification with a mobile-first UI for on-the-go sequencing QC and biomarker reference.</p>
-          </div>
-          <div>
-            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:0.55rem 0.75rem; font-size:0.8rem; color:#334155; margin-bottom:0.85rem;">
-              <strong>Architecture:</strong> Python ML &bull; Mobile SDK &bull; REST JSON
-            </div>
-            <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" style="padding:0.4rem 0.85rem; background:#0f172a; color:#fff; border-radius:5px; font-size:0.82rem; font-weight:600; text-decoration:none;">GitHub &rarr;</a>
-              <button type="button" class="copy-btn" onclick="toggleSpec(this)">Arch Specs</button>
-              <div style="display:none; width:100%; margin-top:0.4rem; padding-top:0.5rem; border-top:1px dashed #cbd5e1; font-size:0.82rem; color:#475569;">
-                <strong>Pipeline:</strong> Time-Series / Sequence Feature Extraction &rarr; ML Classifier &rarr; Mobile UI Cards.
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-                  
-        <!-- Left Card: Dry-Lab & Genomics -->
-        <div style="background: #ffffff; border: 1px solid #cbd5e1; border-top: 3px solid #0b5394; border-radius: 10px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
-          <h3 style="font-size: 0.92rem; font-weight: 800; color: #0b5394; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 1rem;">
-            Dry-Lab &amp; Genomics Stack
-          </h3>
-          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.55rem;">
-            <span class="tech-tag" style="text-align: center;">Python &amp; Biopython</span>
-            <span class="tech-tag" style="text-align: center;">R / Bioconductor</span>
-            <span class="tech-tag" style="text-align: center;">NGS Variant Calling</span>
-            <span class="tech-tag" style="text-align: center;">TCGA &amp; cBioPortal</span>
-            <span class="tech-tag" style="text-align: center;">BLAST &amp; Sequence QC</span>
-            <span class="tech-tag" style="text-align: center;">PyMOL &amp; Structural Bio</span>
-          </div>
-        </div>
-
-        <!-- Right Card: Web, Mobile & ML -->
-        <div style="background: #ffffff; border: 1px solid #cbd5e1; border-top: 3px solid #008080; border-radius: 10px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
-          <h3 style="font-size: 0.92rem; font-weight: 800; color: #008080; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 1rem;">
-            Web, Mobile &amp; ML Stack
-          </h3>
-          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.55rem;">
-            <span class="tech-tag" style="text-align: center;">HTML5 / CSS3 / JS</span>
-            <span class="tech-tag" style="text-align: center;">Mobile App UI</span>
-            <span class="tech-tag" style="text-align: center;">Scikit-Learn &amp; RNNs</span>
-            <span class="tech-tag" style="text-align: center;">SQL &amp; REST JSON</span>
-            <span class="tech-tag" style="text-align: center;">Tableau &amp; Power BI</span>
-            <span class="tech-tag" style="text-align: center;">Git &amp; Cloud Pages</span>
-          </div>
-        </div>
-
-      </div>
-      </div>
-    </section>
-  </div>
 
   <!-- PI Evaluation Highlights: Wet-Lab, Reproducibility & Timeline -->
  
