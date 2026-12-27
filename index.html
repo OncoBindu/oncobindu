@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Oncobindu | Hima Bindu Kanumuri — Computational Oncogenomics</title>
+ <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='none' stroke='%230b5394' stroke-width='2.5' stroke-dasharray='3 3'/%3E%3Ccircle cx='12' cy='12' r='5' fill='%23008080'/%3E%3C/svg%3E">
+  <meta property="og:title" content="Oncobindu | Hima Bindu Kanumuri — Computational Oncogenomics">
+  <meta property="og:description" content="Computational cancer biology, dry-lab bioinformatics pipelines, and interactive oncogenomics tools by Hima Bindu Kanumuri.">
+  <meta property="og:type" content="website">
   <style>
     :root {
       --primary: #0b5394;
@@ -222,10 +226,20 @@
           <tbody id="gene-table-body"></tbody>
         </table>
         </div>
+       <!-- Interactive TCGA Cohort Frequency & VAF Visual Plot -->
+      <div style="margin-top: 1.5rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.35rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+          <div>
+            <strong style="color: #0b5394; font-size: 0.98rem;">Cohort Mutation Frequency &amp; Sample VAF Distribution</strong>
+            <span style="display: block; font-size: 0.8rem; color: #64748b;">Auto-updates with your gene/tier filter above &bull; <em>[Placeholder Cohort Demo]</em></span>
+          </div>
+          <span style="font-size: 0.78rem; font-weight: 600; color: #008080; background: #e6f4f4; padding: 3px 10px; border-radius: 12px;">Interactive Plot</span>
+        </div>
+        <div id="vaf-visual-bars" style="display: flex; flex-direction: column; gap: 0.65rem;"></div>
+      </div>
     </section>
   </div>
-  
-        </div>
+          </div>
     </section>
   </div>
 
