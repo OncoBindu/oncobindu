@@ -519,6 +519,66 @@
     </div>
     </section>
   </div>
+
+  <!-- Interactive Cross-Departmental Lab Workflow Simulator -->
+  <div class="section-bg">
+    <section id="workflow" class="section-inner">
+      <div style="margin-bottom: 1.5rem;">
+        <span style="display: inline-block; background: #e6f4f4; color: #008080; font-size: 0.76rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.4rem;">
+          End-to-End Lab Coordination
+        </span>
+        <h2>Translational Oncology Research Pipeline</h2>
+        <p class="section-subtitle" style="margin-bottom: 0;">
+          Click any department stage below to inspect cross-functional handoffs, quality-control gates, and computational deliverables.
+        </p>
+      </div>
+
+      <!-- 4 Interactive Stage Selector Tabs -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem;">
+        <button type="button" class="wf-tab active" onclick="showStage(0, this)" style="text-align: left; padding: 0.9rem 1rem; border-radius: 8px; border: 2px solid #0b5394; background: #0b5394; color: #ffffff; cursor: pointer;">
+          <div style="font-size: 0.72rem; font-weight: 700; opacity: 0.85; text-transform: uppercase;">Stage 01 &bull; Wet-Lab</div>
+          <div style="font-size: 0.95rem; font-weight: 700; margin-top: 2px;">Sample Prep &amp; Sequencing</div>
+        </button>
+
+        <button type="button" class="wf-tab" onclick="showStage(1, this)" style="text-align: left; padding: 0.9rem 1rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; cursor: pointer;">
+          <div style="font-size: 0.72rem; font-weight: 700; color: #008080; text-transform: uppercase;">Stage 02 &bull; Dry-Lab Core</div>
+          <div style="font-size: 0.95rem; font-weight: 700; margin-top: 2px;">NGS Alignment &amp; Calling</div>
+        </button>
+
+        <button type="button" class="wf-tab" onclick="showStage(2, this)" style="text-align: left; padding: 0.9rem 1rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; cursor: pointer;">
+          <div style="font-size: 0.72rem; font-weight: 700; color: #008080; text-transform: uppercase;">Stage 03 &bull; Data Science</div>
+          <div style="font-size: 0.95rem; font-weight: 700; margin-top: 2px;">Biomarker &amp; ML Modeling</div>
+        </button>
+
+        <button type="button" class="wf-tab" onclick="showStage(3, this)" style="text-align: left; padding: 0.9rem 1rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; cursor: pointer;">
+          <div style="font-size: 0.72rem; font-weight: 700; color: #008080; text-transform: uppercase;">Stage 04 &bull; Translational</div>
+          <div style="font-size: 0.95rem; font-weight: 700; margin-top: 2px;">Clinical &amp; App Delivery</div>
+        </button>
+      </div>
+
+      <!-- Dynamic Stage Detail Card -->
+      <div id="wf-detail-card" style="background: #ffffff; border: 1px solid #cbd5e1; border-left: 5px solid #0b5394; border-radius: 10px; padding: 1.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;">
+          <h3 id="wf-title" style="margin: 0; font-size: 1.18rem; color: #0b5394;">01. Wet-Lab &amp; Sequencing Core Coordination</h3>
+          <span id="wf-stakeholders" style="font-size: 0.78rem; font-weight: 700; background: #e8f1fa; color: #0b5394; padding: 3px 10px; border-radius: 12px;">Collaborators: Molecular Biologists &bull; Sequencing Core</span>
+        </div>
+        <p id="wf-desc" style="color: #334155; font-size: 0.95rem; margin-bottom: 1rem;">
+          Bridging bench-side assay mechanics with downstream computational expectations—accounting for FFPE DNA degradation, PCR duplicate rates, tumor purity thresholds, and Sanger/NGS library quality metrics before analysis begins.
+        </p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; font-size: 0.85rem;">
+          <div>
+            <strong style="display: block; font-size: 0.74rem; color: #64748b; text-transform: uppercase; margin-bottom: 3px;">Key QC Gate</strong>
+            <span id="wf-qc" style="color: #0f172a; font-weight: 600;">Phred Q30 &ge; 85%, RIN/DIN check, &amp; sample metadata validation</span>
+          </div>
+          <div>
+            <strong style="display: block; font-size: 0.74rem; color: #64748b; text-transform: uppercase; margin-bottom: 3px;">Handoff Deliverable</strong>
+            <span id="wf-output" style="color: #008080; font-weight: 600;">Validated FASTQ / AB1 traces + structured sample manifest</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+    
     <!-- Manuscripts, Posters & Quantitative Coursework -->
   <section id="manuscripts">
     <h2>Manuscripts, Posters &amp; Quantitative Foundation</h2>
@@ -792,6 +852,57 @@
       var subj = encodeURIComponent('[Oncobindu] ' + sel.options[sel.selectedIndex].text + ' — ' + document.getElementById('name').value);
       var body = encodeURIComponent('Name: ' + document.getElementById('name').value + '\nEmail: ' + document.getElementById('email').value + '\n\n' + document.getElementById('message').value);
       window.location.href = 'mailto:' + sel.value + '?subject=' + subj + '&body=' + body;
+    }
+        var workflowStages = [
+      {
+        title: '01. Wet-Lab & Sequencing Core Coordination',
+        stakeholders: 'Collaborators: Molecular Biologists • Sequencing Core',
+        desc: 'Bridging bench-side assay mechanics with downstream computational expectations—accounting for FFPE DNA degradation, PCR duplicate rates, tumor purity thresholds, and Sanger/NGS library quality metrics before analysis begins.',
+        qc: 'Phred Q30 ≥ 85%, coverage depth check, & sample metadata validation',
+        output: 'Validated FASTQ / AB1 traces + structured cohort manifest'
+      },
+      {
+        title: '02. Dry-Lab Alignment & Somatic Variant Calling',
+        stakeholders: 'Collaborators: Bioinformatics Engineers • HPC Cluster Admin',
+        desc: 'Executing reproducible sequence preprocessing, read alignment, and multi-caller somatic variant benchmarking (filtering low-VAF sequencing artifacts vs. true clonal drivers) with version-controlled Python and R scripts.',
+        qc: 'Base recalibration, duplicate marking, & cross-caller concordance',
+        output: 'Annotated VCF / MAF variant tables & reproducible Git logs'
+      },
+      {
+        title: '03. Quantitative Biomarker & ML Modeling',
+        stakeholders: 'Collaborators: Biostatisticians • Faculty PIs',
+        desc: 'Applying statistical feature selection, complex network topology (Visibility Graphs), and deep learning (RNNs) to uncover predictive molecular and physiological signatures across multi-modal cohorts like TCGA.',
+        qc: 'FDR multiple-testing correction, cross-validation, & leakage prevention',
+        output: 'Validated biomarker panels, ROC/AUC metrics, & publication figures'
+      },
+      {
+        title: '04. Clinical Interpretation & Software Delivery',
+        stakeholders: 'Collaborators: Translational Oncologists • Molecular Tumor Boards',
+        desc: 'Mapping genomic alterations to evidence-tiered targeted therapies (OncoKB / CIViC standards) and packaging findings into intuitive web and mobile tools so clinicians and researchers can query insights effortlessly.',
+        qc: 'Evidence tier verification (Level 1–3) & clean UI/API usability',
+        output: 'Interactive web/mobile dashboards & structured translational briefs'
+      }
+    ];
+
+    function showStage(idx, btn) {
+      var tabs = document.querySelectorAll('.wf-tab');
+      tabs.forEach(function(t) {
+        t.style.background = '#ffffff';
+        t.style.color = '#0f172a';
+        t.style.border = '1px solid #cbd5e1';
+        t.firstElementChild.style.color = '#008080';
+      });
+      btn.style.background = '#0b5394';
+      btn.style.color = '#ffffff';
+      btn.style.border = '2px solid #0b5394';
+      btn.firstElementChild.style.color = '#93c5fd';
+
+      var s = workflowStages[idx];
+      document.getElementById('wf-title').textContent = s.title;
+      document.getElementById('wf-stakeholders').textContent = s.stakeholders;
+      document.getElementById('wf-desc').textContent = s.desc;
+      document.getElementById('wf-qc').textContent = s.qc;
+      document.getElementById('wf-output').textContent = s.output;
     }
   </script>
 </body>
