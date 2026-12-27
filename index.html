@@ -298,3 +298,135 @@
             <button type="button" class="copy-btn" onclick="copyText('papers@oncobindu.com', this)">Copy</button>
           </div>
           <div style="margin-bottom: 0.85rem;">
+                        <strong style="display: block; font-size: 0.76rem; text-transform: uppercase; color: #64748b;">Omics Pipelines</strong>
+            <a href="mailto:omicsflow@oncobindu.com" style="font-weight: 600; color: #0b5394; text-decoration: none;">omicsflow@oncobindu.com</a>
+            <button type="button" class="copy-btn" onclick="copyText('omicsflow@oncobindu.com', this)">Copy</button>
+          </div>
+          <div style="margin-bottom: 1rem;">
+            <strong style="display: block; font-size: 0.76rem; text-transform: uppercase; color: #64748b;">General Inquiries</strong>
+            <a href="mailto:hello@oncobindu.com" style="font-weight: 600; color: #0b5394; text-decoration: none;">hello@oncobindu.com</a>
+            <button type="button" class="copy-btn" onclick="copyText('hello@oncobindu.com', this)">Copy</button>
+          </div>
+          <div style="font-size: 0.83rem; color: #475569;">
+            <strong>Location:</strong> Hyderabad, Telangana, India
+          </div>
+        </div>
+
+        <form id="oncobindu-contact-form" onsubmit="routeContactForm(event)">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="Name" placeholder="Dr. / Mr. / Ms. Full Name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Your Email Address</label>
+            <input type="email" id="email" name="Email" placeholder="name@institution.org" required>
+          </div>
+          <div class="form-group">
+            <label for="topic">Subject / Inquiry Type</label>
+            <select id="topic" name="Topic" onchange="updateRecipientHint()">
+              <option value="associate@oncobindu.com">Ph.D. Lab / PI Recruitment &amp; Research</option>
+              <option value="papers@oncobindu.com">Curated Update / Paper Suggestion</option>
+              <option value="omicsflow@oncobindu.com">Omics Pipelines / Technical Query</option>
+              <option value="work.bench@oncobindu.com">Dry-Lab Workbench Discussion</option>
+              <option value="hello@oncobindu.com">General Inquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="Message" rows="4" placeholder="Write your message here..." required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Send Message to Bindu</button>
+          <p id="recipient-hint" style="font-size: 0.8rem; color: #64748b;">
+            * Routes directly to <strong>associate@oncobindu.com</strong> via your email app.
+          </p>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 <strong>Oncobindu</strong> &bull; Hima Bindu Kanumuri. All rights reserved.</p>
+    <p style="margin-top: 0.4rem; font-size: 0.8rem; opacity: 0.85;">
+      Educational &amp; scientific research portfolio. Content does not constitute medical advice.
+    </p>
+  </footer>
+
+  <script>
+    var oncogeneData = [
+      { gene: 'EGFR', alt: 'L858R / Exon 19 del', tumor: 'Non-Small Cell Lung Cancer', tier: 'Level 1', drug: 'Osimertinib', vaf: 42 },
+      { gene: 'BRAF', alt: 'V600E', tumor: 'Melanoma / Colorectal', tier: 'Level 1', drug: 'Dabrafenib + Trametinib', vaf: 34 },
+      { gene: 'KRAS', alt: 'G12C', tumor: 'Non-Small Cell Lung Cancer', tier: 'Level 1', drug: 'Sotorasib / Adagrasib', vaf: 28 },
+      { gene: 'BRCA1/2', alt: 'Loss-of-Function', tumor: 'Breast / Ovarian Cancer', tier: 'Level 1', drug: 'Olaparib (PARP Inhibitor)', vaf: 51 },
+      { gene: 'PIK3CA', alt: 'H1047R / E545K', tumor: 'HR+ Breast Cancer', tier: 'Level 1', drug: 'Alpelisib + Fulvestrant', vaf: 22 },
+      { gene: 'IDH1', alt: 'R132H', tumor: 'Glioma / AML', tier: 'Level 2', drug: 'Ivosidenib', vaf: 38 },
+      { gene: 'TP53', alt: 'R175H / R248Q', tumor: 'Pan-Cancer Driver', tier: 'Level 3', drug: 'Clinical Trial / Wee1 Pathways', vaf: 47 }
+    ];
+
+    function renderGeneTable(rows) {
+      var tbody = document.getElementById('gene-table-body');
+      if (!tbody) return;
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="padding:1rem;text-align:center;color:#64748b;">No matching alterations found.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map(function(r) {
+        var bg = r.tier === 'Level 1' ? '#dcfce7' : (r.tier === 'Level 2' ? '#e0f2fe' : '#fef3c7');
+        var col = r.tier === 'Level 1' ? '#166534' : (r.tier === 'Level 2' ? '#075985' : '#92400e');
+        return '<tr style="border-bottom:1px solid #e2e8f0;">' +
+          '<td style="padding:0.8rem 1rem;font-weight:700;color:#0b5394;">' + r.gene + '</td>' +
+          '<td style="padding:0.8rem 1rem;font-family:monospace;">' + r.alt + '</td>' +
+          '<td style="padding:0.8rem 1rem;">' + r.tumor + '</td>' +
+          '<td style="padding:0.8rem 1rem;"><span style="background:' + bg + ';color:' + col + ';padding:0.2rem 0.6rem;border-radius:12px;font-size:0.78rem;font-weight:700;">' + r.tier + '</span></td>' +
+          '<td style="padding:0.8rem 1rem;font-weight:500;">' + r.drug + '</td>' +
+          '<td style="padding:0.8rem 1rem;font-weight:600;color:#008080;">' + r.vaf + '%</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    function filterGenes() {
+      var q = document.getElementById('gene-search').value.toLowerCase();
+      var t = document.getElementById('tier-filter').value;
+      renderGeneTable(oncogeneData.filter(function(i) {
+        return (i.gene.toLowerCase().includes(q) || i.alt.toLowerCase().includes(q) || i.tumor.toLowerCase().includes(q)) && (t === 'all' || i.tier === t);
+      }));
+    }
+    renderGeneTable(oncogeneData);
+
+    function revealContactNumber(btn) {
+      var num = 'XXXXXXXXXX'; // Bindu: Replace XXXXXXXXXX with 10-digit number
+      var full = '+91' + num;
+      var call = document.getElementById('call-link');
+      call.href = 'tel:' + full;
+      call.textContent = '+91 ' + num.slice(0,5) + ' ' + num.slice(5);
+      document.getElementById('wa-link').href = 'https://' + 'wa.me/91' + num;
+      var cBtn = document.getElementById('copy-phone-btn');
+      cBtn.onclick = function() { copyText(full, cBtn); };
+      btn.style.display = 'none';
+      document.getElementById('revealed-phone-box').style.display = 'flex';
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(function() {
+        var orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(function() { btn.textContent = orig; }, 1800);
+      });
+    }
+
+    function updateRecipientHint() {
+      var r = document.getElementById('topic').value;
+      document.getElementById('recipient-hint').innerHTML = '* Routes directly to <strong>' + r + '</strong> via your email app.';
+    }
+
+    function routeContactForm(e) {
+      e.preventDefault();
+      var sel = document.getElementById('topic');
+      var subj = encodeURIComponent('[Oncobindu] ' + sel.options[sel.selectedIndex].text + ' — ' + document.getElementById('name').value);
+      var body = encodeURIComponent('Name: ' + document.getElementById('name').value + '\nEmail: ' + document.getElementById('email').value + '\n\n' + document.getElementById('message').value);
+      window.location.href = 'mailto:' + sel.value + '?subject=' + subj + '&body=' + body;
+    }
+  </script>
+
+</body>
+</html>
+
