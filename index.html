@@ -214,18 +214,18 @@
       </div>
       <div style="overflow-x: auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px;">
         <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
-          <thead>
-            <tr style="background: #f1f5f9; border-bottom: 2px solid #e2e8f0;">
-              <th style="padding: 0.8rem 1rem;">Gene</th>
-              <th style="padding: 0.8rem 1rem;">Alteration</th>
-              <th style="padding: 0.8rem 1rem;">Tumor Type</th>
-              <th style="padding: 0.8rem 1rem;">Evidence</th>
-              <th style="padding: 0.8rem 1rem;">Targeted Therapy</th>
-              <th style="padding: 0.8rem 1rem;">Sample VAF</th>
-            </tr>
           </thead>
-          <tbody id="gene-table-body"></tbody>
+          <tbody id="gene-table-body">
+            <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:0.8rem 1rem;font-weight:700;color:#0b5394;">EGFR</td><td style="padding:0.8rem 1rem;font-family:monospace;">L858R / Exon 19 del</td><td style="padding:0.8rem 1rem;">Non-Small Cell Lung Cancer</td><td style="padding:0.8rem 1rem;"><span style="background:#dcfce7;color:#166534;padding:0.2rem 0.6rem;border-radius:12px;font-size:0.78rem;font-weight:700;">Level 1</span></td><td style="padding:0.8rem 1rem;font-weight:500;">Osimertinib</td><td style="padding:0.8rem 1rem;font-weight:600;color:#008080;">42%</td></tr>
+            <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:0.8rem 1rem;font-weight:700;color:#0b5394;">BRAF</td><td style="padding:0.8rem 1rem;font-family:monospace;">V600E</td><td style="padding:0.8rem 1rem;">Melanoma / Colorectal</td><td style="padding:0.8rem 1rem;"><span style="background:#dcfce7;color:#166534;padding:0.2rem 0.6rem;border-radius:12px;font-size:0.78rem;font-weight:700;">Level 1</span></td><td style="padding:0.8rem 1rem;font-weight:500;">Dabrafenib + Trametinib</td><td style="padding:0.8rem 1rem;font-weight:600;color:#008080;">34%</td></tr>
+            <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:0.8rem 1rem;font-weight:700;color:#0b5394;">KRAS</td><td style="padding:0.8rem 1rem;font-family:monospace;">G12C</td><td style="padding:0.8rem 1rem;">Non-Small Cell Lung Cancer</td><td style="padding:0.8rem 1rem;"><span style="background:#dcfce7;color:#166534;padding:0.2rem 0.6rem;border-radius:12px;font-size:0.78rem;font-weight:700;">Level 1</span></td><td style="padding:0.8rem 1rem;font-weight:500;">Sotorasib / Adagrasib</td><td style="padding:0.8rem 1rem;font-weight:600;color:#008080;">28%</td></tr>
+            <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:0.8rem 1rem;font-weight:700;color:#0b5394;">BRCA1/2</td><td style="padding:0.8rem 1rem;font-family:monospace;">Loss-of-Function</td><td style="padding:0.8rem 1rem;">Breast / Ovarian Cancer</td><td style="padding:0.8rem 1rem;"><span style="background:#dcfce7;color:#166534;padding:0.2rem 0.6rem;border-radius:12px;font-size:0.78rem;font-weight:700;">Level 1</span></td><td style="padding:0.8rem 1rem;font-weight:500;">Olaparib (PARP Inhibitor)</td><td style="padding:0.8rem 1rem;font-weight:600;color:#008080;">51%</td></tr>
+            <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:0.8rem 1rem;font-weight:700;color:#0b5394;">PIK3CA</td><td style="padding:0.8rem 1rem;font-family:monospace;">H1047R / E545K</td><td style="padding:0.8rem 1rem;">HR+ Breast Cancer</td><td style="padding:0.8rem 1rem;"><span style="background:#dcfce7;color:#166534;padding:0.2rem 0.6rem;border-radius:12px;font-size:0.78rem;font-weight:700;">Level 1</span></td><td style="padding:0.8rem 1rem;font-weight:500;">Alpelisib + Fulvestrant</td><td style="padding:0.8rem 1rem;font-weight:600;color:#008080;">22%</td></tr>
+            <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:0.8rem 1rem;font-weight:700;color:#0b5394;">IDH1</td><td style="padding:0.8rem 1rem;font-family:monospace;">R132H</td><td style="padding:0.8rem 1rem;">Glioma / AML</td><td style="padding:0.8rem 1rem;"><span style="background:#e0f2fe;color:#075985;padding:0.2rem 0.6rem;border-radius:12px;font-size:0.78rem;font-weight:700;">Level 2</span></td><td style="padding:0.8rem 1rem;font-weight:500;">Ivosidenib</td><td style="padding:0.8rem 1rem;font-weight:600;color:#008080;">38%</td></tr>
+            <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:0.8rem 1rem;font-weight:700;color:#0b5394;">TP53</td><td style="padding:0.8rem 1rem;font-family:monospace;">R175H / R248Q</td><td style="padding:0.8rem 1rem;">Pan-Cancer Driver</td><td style="padding:0.8rem 1rem;"><span style="background:#fef3c7;color:#92400e;padding:0.2rem 0.6rem;border-radius:12px;font-size:0.78rem;font-weight:700;">Level 3</span></td><td style="padding:0.8rem 1rem;font-weight:500;">Clinical Trial / Wee1 Pathways</td><td style="padding:0.8rem 1rem;font-weight:600;color:#008080;">47%</td></tr>
+          </tbody>
         </table>
+      
         </div>
        <!-- Interactive TCGA Cohort Frequency & VAF Visual Plot -->
       <div style="margin-top: 1.5rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.35rem;">
@@ -720,9 +720,6 @@
       window.location.href = 'mailto:' + sel.value + '?subject=' + subj + '&body=' + body;
     }
   </script>
-
-    </script>
-
-</body>
+  </body>
 </html>
 
