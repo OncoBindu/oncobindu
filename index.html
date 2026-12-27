@@ -98,12 +98,17 @@
   <div class="hero">
     <div class="hero-inner">
       <div>
-        <span class="hero-badge">Precision Medicine &bull; Oncogenomics</span>
-        <h1>Oncobindu</h1>
-        <p>Dot-level computational precision in cancer genomics—curating dry-lab insights, clinical perspectives, and evidence-based resources in precision cancer biology.</p>
+       
+           
+        <span class="hero-badge">Computational Oncogenomics &bull; Precision Cancer Biology</span>
+        <h1>OncoBindu</h1>
+        <p>
+          Decoding tumor complexity with single-nucleotide precision—bridging dry-lab cancer genomics,
+          machine learning, and interactive bioinformatics software built for translational discovery.
+        </p>
         <div class="hero-buttons">
-          <a href="#explorer" class="btn">Explore Gene Widget</a>
-          <a href="#projects" class="btn btn-outline">View Apps &amp; Pipelines</a>
+          <a href="#explorer" class="btn">Launch Gene Explorer</a>
+          <a href="#research" class="btn btn-outline">View Research &amp; Builds</a>
         </div>
       </div>
           <div class="hero-visual-card" style="background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 14px; padding: 1.5rem 1.25rem; text-align: center;">
@@ -143,8 +148,7 @@
       </div>
     </div>
 
-  <!-- Single Consolidated About Bindu Section (BK Monogram) -->
-    <!-- Single Consolidated About Bindu Section -->
+     <!-- Single Consolidated About Bindu Section -->
   <section id="about">
     <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 2rem;">
       <div style="width: 105px; height: 105px; border-radius: 50%; background: #e8f1fa; border: 3px solid #0b5394; color: #0b5394; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; flex-shrink: 0;">
@@ -155,13 +159,12 @@
         <div style="font-weight: 600; color: #008080; font-size: 0.96rem; margin-bottom: 1rem;">
           B.Tech. Bioinformatics Candidate &bull; Computational Oncogenomics &amp; Software Builder
         </div>
-        <p style="color: #334155; font-size: 0.95rem; margin-bottom: 0.9rem;">
-          Oncobindu is an independent initiative by Bindu—combining <strong>"Onco"</strong> (oncology) and <strong>"Bindu"</strong> (her name and the Sanskrit concept of dot-level precision). She investigates the molecular architecture of tumors through sequencing analysis, somatic variant benchmarking, and multi-omics data mining.
+        <p style="color: #334155; font-size: 0.96rem; line-height: 1.68; margin-bottom: 0.9rem;">
+          <strong>OncoBindu</strong> unites <strong>"Onco"</strong> (cancer biology) with <strong>"Bindu"</strong>—both her name and the Sanskrit concept of a singular, exact focal point. Through this lens of dot-level analytical precision, Hima Bindu Kanumuri investigates the somatic architecture of tumors using next-generation sequencing (NGS) analysis, variant benchmarking, and multi-omics data mining.
         </p>
-        <p style="color: #334155; font-size: 0.95rem; margin-bottom: 1.2rem;">
-          Alongside building dry-lab pipelines in Python, R, and Biopython, she develops web and mobile applications that make biomedical knowledgebases easier to explore. She is actively seeking <strong>Fall 2028 direct-entry Ph.D. opportunities in the U.S.</strong>
+        <p style="color: #334155; font-size: 0.96rem; line-height: 1.68; margin-bottom: 1.2rem;">
+          Grounded in both wet-lab molecular biology and full-stack software engineering, she builds reproducible pipelines in Python and R alongside web and mobile tools that turn complex biomedical datasets into actionable insights. She is actively seeking <strong>Fall 2028 direct-entry Ph.D. opportunities in the U.S.</strong> in computational oncology and translational genomics.
         </p>
-
         <!-- Single-Line Action & Profile Bar -->
         <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1.1rem;">
             <a href="Bindu_Kanumuri_Resume.pdf" target="_blank" rel="noopener"
@@ -530,7 +533,19 @@
       var gmailUrl = 'https://' + 'mail.google' + '.com/mail/?view=cm&fs=1&to=bindu.kanumoori@gmail.com';
       window.open(gmailUrl, '_blank', 'noopener,noreferrer');
     }
-   
+       (function setOncobinduFavicon() {
+      var ns = 'http://' + 'www.w3' + '.org/2000/svg';
+      var svg = '<svg xmlns="' + ns + '" viewBox="0 0 40 40">' +
+        '<circle cx="20" cy="20" r="17" fill="none" stroke="#0b5394" stroke-width="2.5" stroke-dasharray="4 3"/>' +
+        '<path d="M20 7C25.5 7 31 11.2 31.5 17C32 22.8 28.5 29.5 22.5 31.2C16.5 32.9 9.5 29 8.5 22.5C7.5 16 14.5 7 20 7Z" fill="#e6f4f4" stroke="#008080" stroke-width="2"/>' +
+        '<circle cx="20" cy="20" r="4.5" fill="#0b5394"/>' +
+        '</svg>';
+      var link = document.createElement('link');
+      link.rel = 'icon';
+      link.type = 'image/svg+xml';
+      link.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
+      document.head.appendChild(link);
+    })();
   </script>
 
 </body>
