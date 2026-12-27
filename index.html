@@ -198,11 +198,13 @@
   </section>
 
 
-  <!-- Interactive OncoKB-Style Gene Explorer -->
+    <!-- Interactive OncoKB-Style Actionable Biomarker Explorer -->
   <div class="section-bg">
     <section id="explorer" class="section-inner">
       <h2>Actionable Oncogenomics Explorer</h2>
       <p class="section-subtitle">Interactive biomarker query demo (modeled after OncoKB / CIViC schemas).</p>
+
+      <!-- Search & Tier Filter Controls -->
       <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.85rem;">
         <input type="text" id="gene-search" onkeyup="filterGenes()" placeholder="Search gene, alteration, or cancer type (e.g., BRAF, EGFR, Lung)..." style="flex: 1; min-width: 220px;">
         <select id="tier-filter" onchange="filterGenes()" style="width: auto; min-width: 185px;">
@@ -212,8 +214,19 @@
           <option value="Level 3">Level 3 (Clinical Evidence)</option>
         </select>
       </div>
+
+      <!-- Responsive Data Table with Complete Header & Pre-Filled Rows -->
       <div style="overflow-x: auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px;">
         <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+          <thead>
+            <tr style="background: #f1f5f9; border-bottom: 2px solid #e2e8f0; color: #0f172a;">
+              <th style="padding: 0.85rem 1rem;">Gene</th>
+              <th style="padding: 0.85rem 1rem;">Alteration</th>
+              <th style="padding: 0.85rem 1rem;">Tumor Type</th>
+              <th style="padding: 0.85rem 1rem;">Evidence</th>
+              <th style="padding: 0.85rem 1rem;">Targeted Therapy</th>
+              <th style="padding: 0.85rem 1rem;">Sample VAF</th>
+            </tr>
           </thead>
           <tbody id="gene-table-body">
             <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:0.8rem 1rem;font-weight:700;color:#0b5394;">EGFR</td><td style="padding:0.8rem 1rem;font-family:monospace;">L858R / Exon 19 del</td><td style="padding:0.8rem 1rem;">Non-Small Cell Lung Cancer</td><td style="padding:0.8rem 1rem;"><span style="background:#dcfce7;color:#166534;padding:0.2rem 0.6rem;border-radius:12px;font-size:0.78rem;font-weight:700;">Level 1</span></td><td style="padding:0.8rem 1rem;font-weight:500;">Osimertinib</td><td style="padding:0.8rem 1rem;font-weight:600;color:#008080;">42%</td></tr>
@@ -225,9 +238,9 @@
             <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:0.8rem 1rem;font-weight:700;color:#0b5394;">TP53</td><td style="padding:0.8rem 1rem;font-family:monospace;">R175H / R248Q</td><td style="padding:0.8rem 1rem;">Pan-Cancer Driver</td><td style="padding:0.8rem 1rem;"><span style="background:#fef3c7;color:#92400e;padding:0.2rem 0.6rem;border-radius:12px;font-size:0.78rem;font-weight:700;">Level 3</span></td><td style="padding:0.8rem 1rem;font-weight:500;">Clinical Trial / Wee1 Pathways</td><td style="padding:0.8rem 1rem;font-weight:600;color:#008080;">47%</td></tr>
           </tbody>
         </table>
-      
-        </div>
-       <!-- Interactive TCGA Cohort Frequency & VAF Visual Plot -->
+      </div>
+
+      <!-- Interactive TCGA Cohort Frequency & VAF Visual Plot -->
       <div style="margin-top: 1.5rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.35rem;">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
           <div>
@@ -240,9 +253,7 @@
       </div>
     </section>
   </div>
-          </div>
-    </section>
-  </div>
+ 
 
   <!-- Faculty-Mentored Research with Quantitative Placeholders & Output Previews -->
   <section id="research">
