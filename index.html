@@ -131,18 +131,15 @@
           <a href="https://www.linkedin.com/in/hima-bindu-kanumuri-985660374/" target="_blank" rel="noopener noreferrer" class="social-pill">LinkedIn</a>
           <a href="https://orcid.org" target="_blank" rel="noopener noreferrer" class="social-pill" style="padding: 0.38rem 0.8rem; font-size: 0.82rem;">ORCID</a>
           <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="social-pill" style="padding: 0.38rem 0.8rem; font-size: 0.82rem;">Scholar</a>
-          <span style="display: inline-flex; align-items: center; gap: 4px;">
-  <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="social-pill" style="padding: 0.38rem 0.8rem; font-size: 0.82rem;">Gmail</a>
-  <button type="button" onclick="copyText('bindu.kanumoori@gmail.com', this)" class="copy-btn" style="padding: 0.35rem 0.6rem; font-size: 0.76rem; border-radius: 14px;" title="Copy Gmail address">Copy</button>
-</span>
-          <button type="button" id="reveal-phone-btn" onclick="Contact(this)" style="padding: 0.38rem 0.8rem; font-size: 0.82rem; font-weight: 600; color: #008080; background: #e6f4f4; border: 1px solid #99d5d5; border-radius: 20px; cursor: pointer;">Contact</button>
+          <a href="#" onclick="openGmail(event)" class="social-pill" style="padding: 0.38rem 0.8rem; font-size: 0.82rem;">Gmail</a>
+          <button type="button" id="reveal-phone-btn" onclick="revealContactNumber(this)" style="padding: 0.38rem 0.8rem; font-size: 0.82rem; font-weight: 600; color: #008080; background: #e6f4f4; border: 1px solid #99d5d5; border-radius: 20px; cursor: pointer;">Contact</button>
           <span id="revealed-phone-box" style="display: none; align-items: center; gap: 0.4rem;">
             <a id="call-link" href="#" style="font-size: 0.84rem; font-weight: 700; color: #0f172a; text-decoration: none;"></a>
             <a id="wa-link" href="#" target="_blank" rel="noopener noreferrer" style="padding: 3px 8px; font-size: 0.76rem; font-weight: 600; color: #fff; background: #16a34a; border-radius: 12px; text-decoration: none;">WhatsApp</a>
             <button type="button" id="copy-phone-btn" class="copy-btn" style="padding: 2px 7px; font-size: 0.75rem;">Copy</button>
           </span>
         </div>
-        
+      
        </div>
     </div>
   </section>
@@ -485,7 +482,12 @@
       box.style.display = open ? 'none' : 'block';
       btn.textContent = open ? 'Arch Specs' : 'Hide Specs';
     }
-
+    function openGmail(e) {
+      e.preventDefault();
+      var gmailUrl = 'https://' + 'mail.google' + '.com/mail/?view=cm&fs=1&to=bindu.kanumoori@gmail.com';
+      window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+    }
+   
   </script>
 
 </body>
