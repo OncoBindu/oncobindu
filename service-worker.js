@@ -1,5 +1,10 @@
 var CACHE_NAME = 'oncobindu-shell-v1';
-var SHELL_URLS = ['/', '/manifest.json', '/icons/oncobindu.svg'];
+var APP_ROOT = new URL('./', self.registration.scope);
+var SHELL_URLS = [
+  APP_ROOT.href,
+  new URL('manifest.json', APP_ROOT).href,
+  new URL('icons/oncobindu.svg', APP_ROOT).href
+];
 
 self.addEventListener('install', function(event) {
   event.waitUntil(
@@ -37,7 +42,7 @@ self.addEventListener('fetch', function(event) {
         return response;
       }).catch(function() {
         return caches.match(request).then(function(cached) {
-          return cached || caches.match('/');
+          return cached || caches.match(APP_ROOT.href);
         });
       })
     );

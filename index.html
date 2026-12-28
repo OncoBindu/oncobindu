@@ -8,7 +8,7 @@
   <meta property="og:title" content="Oncobindu | Hima Bindu Kanumuri — Computational Oncogenomics">
   <meta property="og:description" content="Computational cancer biology, dry-lab bioinformatics pipelines, and interactive oncogenomics tools by Hima Bindu Kanumuri.">
   <meta property="og:type" content="website">
-  <link rel="manifest" href="/manifest.json">
+  <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#0b5394">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
@@ -1863,7 +1863,7 @@ dependencies:
 
     if ('serviceWorker' in navigator && window.isSecureContext) {
       window.addEventListener('load', function() {
-        navigator.serviceWorker.register('/service-worker.js').catch(function(error) {
+        navigator.serviceWorker.register('./service-worker.js').catch(function(error) {
           console.error('Unable to register the OncoBindu service worker:', error);
         });
       });
