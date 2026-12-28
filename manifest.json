@@ -1,19 +1,16 @@
 {
-  "id": "./",
-  "name": "OncoBindu",
+  "name": "OncoBindu | Computational Oncogenomics",
   "short_name": "OncoBindu",
-  "description": "OncoBindu gene exploration and FASTA quality-control tools.",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#0b5394",
+  "description": "Computational cancer biology, dry-lab pipelines, and interactive oncogenomics tools by Hima Bindu Kanumuri.",
   "icons": [
     {
-      "src": "./icons/oncobindu.svg",
+     "src": "./icons/oncobindu.svg",
       "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "type": "image/svg+xml"
     }
   ]
 }
