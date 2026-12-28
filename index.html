@@ -115,57 +115,62 @@
   </header>
 
   <div class="hero">
-    <div class="hero-inner">
-      <div>
-       
-           
-        <span class="hero-badge">Computational Oncogenomics &bull; Precision Cancer Biology</span>
-        <h1>OncoBindu</h1>
-        <p>
-          Decoding tumor complexity with single-nucleotide precision—bridging dry-lab cancer genomics,
-          machine learning, and interactive bioinformatics software built for translational discovery.
+    <div class="hero-inner" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; box-sizing: border-box;">
+      
+      <!-- Left Text Column (Free-Flowing & Overflow-Safe) -->
+      <div style="flex: 1 1 340px; min-width: 0; max-width: 100%;">
+        <span class="hero-badge" style="display: inline-block; max-width: 100%; white-space: normal;">
+          Computational Oncogenomics &bull; Translational Cancer Biology
+        </span>
+        <h1 style="margin: 0.65rem 0; word-wrap: break-word;">OncoBindu <span style="font-weight: 400; opacity: 0.85;">|</span> <span style="font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 600; color: #5eead4;">Know-How</span></h1>
+        <p style="margin: 0 0 1.35rem 0; line-height: 1.65; max-width: 58ch;">
+          Decoding tumor evolution with single-nucleotide precision—uniting dry-lab somatic genomics, statistical machine learning, and interactive bioinformatics software built for translational cancer research.
         </p>
-        <div class="hero-buttons">
+        <div class="hero-buttons" style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
           <a href="#explorer" class="btn">Launch Gene Explorer</a>
-          <a href="#research" class="btn btn-outline">View Research &amp; Builds</a>
+          <a href="#omics-workbenches" class="btn btn-outline">Explore Single-Cell &amp; Spatial</a>
         </div>
       </div>
-        <div class="hero-visual-card" style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 14px; padding: 1.5rem 1.25rem; text-align: center;">
-        <svg width="220" height="155" viewBox="0 0 240 165" fill="none" aria-label="NGS Somatic Variant Alignment Graphic">
-          <!-- Vertical Precision Locus Guide ('Bindu' Coordinate) -->
-          <line x1="120" y1="14" x2="120" y2="148" stroke="#5eead4" stroke-width="1.5" stroke-dasharray="4 3"/>
 
-          <!-- Reference Genome Track (Top Bar) -->
-          <rect x="28" y="24" width="184" height="10" rx="5" fill="rgba(255,255,255,0.2)"/>
-          <circle cx="120" cy="29" r="5" fill="#ffffff"/>
+      <!-- Right Visual Card (Constrained & Responsive) -->
+      <div class="hero-visual-card" style="flex: 0 1 285px; width: 100%; max-width: 100%; box-sizing: border-box; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 14px; padding: 1.25rem 1rem; text-align: center; overflow: hidden;">
+        <svg viewBox="0 0 240 178" fill="none" style="width: 100%; max-width: 215px; height: auto; display: block; margin: 0 auto;" aria-label="The Bindu Principle: Concentric Double-Circle and Vertical DNA Helix">
+          <!-- Outer Dotted Sequencing Ring -->
+          <circle cx="120" cy="80" r="68" stroke="#5eead4" stroke-width="1.8" stroke-dasharray="4 4" opacity="0.85"/>
+          <!-- Inner Solid Concentric Ring -->
+          <circle cx="120" cy="80" r="56" stroke="rgba(255, 255, 255, 0.28)" stroke-width="1.4"/>
 
-          <!-- Aligned Sequencing Read 1 -->
-          <rect x="36" y="48" width="156" height="8" rx="4" fill="rgba(147,197,253,0.35)"/>
-          <circle cx="120" cy="52" r="4.5" fill="#5eead4"/>
+          <!-- Vertical DNA Double-Helix Spine -->
+          <path d="M112 22 C128 36, 112 50, 120 80 C128 110, 112 124, 128 138" stroke="#5eead4" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+          <path d="M128 22 C112 36, 128 50, 120 80 C112 110, 128 124, 112 138" stroke="#93c5fd" stroke-width="1.4" stroke-dasharray="3 2" stroke-linecap="round" opacity="0.85"/>
 
-          <!-- Aligned Sequencing Read 2 -->
-          <rect x="48" y="68" width="164" height="8" rx="4" fill="rgba(147,197,253,0.35)"/>
-          <circle cx="120" cy="72" r="4.5" fill="#5eead4"/>
+          <!-- Horizontal NGS Sequencing Reads -->
+          <rect x="74" y="42" width="92" height="6.5" rx="3.25" fill="rgba(255,255,255,0.24)"/>
+          <rect x="68" y="59" width="104" height="6.5" rx="3.25" fill="rgba(147,197,253,0.35)"/>
+          <rect x="64" y="76.75" width="112" height="6.5" rx="3.25" fill="rgba(147,197,253,0.35)"/>
+          <rect x="70" y="94" width="100" height="6.5" rx="3.25" fill="rgba(255,255,255,0.16)"/>
+          <rect x="76" y="111" width="88" height="6.5" rx="3.25" fill="rgba(147,197,253,0.35)"/>
 
-          <!-- Aligned Sequencing Read 3 (Wild-Type Reference Read) -->
-          <rect x="32" y="88" width="168" height="8" rx="4" fill="rgba(255,255,255,0.16)"/>
+          <!-- Central Pinpoint 'Bindu' Focal Target -->
+          <circle cx="120" cy="80" r="12" stroke="#ffffff" stroke-width="1.4" stroke-dasharray="3 2"/>
+          <circle cx="120" cy="80" r="5" fill="#5eead4"/>
+          <circle cx="120" cy="80" r="2" fill="#073763"/>
 
-          <!-- Aligned Sequencing Read 4 -->
-          <rect x="44" y="108" width="158" height="8" rx="4" fill="rgba(147,197,253,0.35)"/>
-          <circle cx="120" cy="112" r="4.5" fill="#5eead4"/>
-
-          <!-- Central Pinpoint Target Ring Around Focal Variant -->
-          <circle cx="120" cy="72" r="18" stroke="#5eead4" stroke-width="1.6" stroke-dasharray="3 2"/>
-
-          <!-- Clean Bottom Axis Labels (Zero Overlap) -->
-          <text x="120" y="142" text-anchor="middle" fill="#5eead4" font-size="9.5" font-weight="bold" font-family="monospace">DRIVER LOCUS (SNV)</text>
+          <!-- Clean Bottom Axis Label -->
+          <text x="120" y="168" text-anchor="middle" fill="#5eead4" font-size="9.5" font-weight="bold" font-family="monospace">DRIVER LOCUS (SNV)</text>
         </svg>
 
-        <div style="font-size: 0.85rem; margin-top: 0.35rem; color: #ffffff;">
-          <strong>The Bindu Principle:</strong> Pinpoint Oncogenomic Resolution
-        </div>
-        <div style="font-size: 0.74rem; opacity: 0.85; margin-top: 0.2rem; color: #e0f2fe;">
-          Isolating actionable somatic mutations from sequencing data
+        <!-- Balanced 3-Tier Editorial Caption -->
+        <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(255, 255, 255, 0.16); text-align: center;">
+          <div style="font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.11em; color: #5eead4; margin-bottom: 0.25rem;">
+            The Bindu Principle
+          </div>
+          <div style="font-size: 0.92rem; font-weight: 700; color: #ffffff; letter-spacing: -0.01em; line-height: 1.3;">
+            Pinpoint Oncogenomic Resolution
+          </div>
+          <p style="margin: 0.35rem auto 0; font-size: 0.75rem; color: #bae6fd; line-height: 1.45; max-width: 26ch;">
+            Isolating actionable somatic mutations from sequencing data
+          </p>
         </div>
       </div>
     </div>
