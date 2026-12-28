@@ -588,6 +588,404 @@
       </div>
     </section>
   </div>
+
+  <!-- PI Showcase: Interactive TCGA Survival & Hypothesis Explorer -->
+  <section id="pi-sandbox">
+    <div style="margin-bottom: 1.5rem;">
+      <span style="display: inline-block; background: #e8f1fa; color: #0b5394; font-size: 0.76rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.4rem;">
+        Hypothesis-Driven Genomics
+      </span>
+      <h2>TCGA Cohort Survival &amp; Biomarker Stratifier</h2>
+      <p class="section-subtitle" style="margin-bottom: 0;">
+        Select a somatic driver gene to inspect simulated Kaplan-Meier survival stratification, hazard ratios, and translational interpretation.
+      </p>
+    </div>
+
+    <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.5rem;">
+      <!-- Gene Selector Pills -->
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem;">
+        <button type="button" class="km-btn" onclick="updateSurvival('TP53', this)" style="padding: 0.45rem 1rem; border-radius: 20px; border: 1.5px solid #0b5394; background: #0b5394; color: #fff; font-weight: 700; font-size: 0.84rem; cursor: pointer;">TP53 (Pan-Cancer)</button>
+        <button type="button" class="km-btn" onclick="updateSurvival('EGFR', this)" style="padding: 0.45rem 1rem; border-radius: 20px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-weight: 600; font-size: 0.84rem; cursor: pointer;">EGFR (Lung LUAD)</button>
+        <button type="button" class="km-btn" onclick="updateSurvival('BRCA', this)" style="padding: 0.45rem 1rem; border-radius: 20px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-weight: 600; font-size: 0.84rem; cursor: pointer;">BRCA1/2 (Ovarian)</button>
+        <button type="button" class="km-btn" onclick="updateSurvival('KRAS', this)" style="padding: 0.45rem 1rem; border-radius: 20px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-weight: 600; font-size: 0.84rem; cursor: pointer;">KRAS G12C (NSCLC)</button>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; align-items: center;">
+        <!-- Dynamic SVG Kaplan-Meier Step Plot -->
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem;">
+          <svg id="km-svg" width="100%" height="170" viewBox="0 0 320 170" fill="none" aria-label="Kaplan-Meier Survival Curve">
+            <!-- Axes -->
+            <line x1="35" y1="15" x2="35" y2="140" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="35" y1="140" x2="305" y2="140" stroke="#94a3b8" stroke-width="1.5"/>
+            <!-- Wild-Type Curve (Navy) -->
+            <polyline id="km-wt" points="35,25 90,25 90,42 155,42 155,58 225,58 225,74 295,74" stroke="#0b5394" stroke-width="2.5" fill="none"/>
+            <!-- Mutant Curve (Teal) -->
+            <polyline id="km-mut" points="35,25 75,25 75,56 130,56 130,88 195,88 195,118 295,118" stroke="#008080" stroke-width="2.5" stroke-dasharray="5 3" fill="none"/>
+            <text x="170" y="160" text-anchor="middle" fill="#64748b" font-size="10" font-family="sans-serif">Overall Survival Time (Months)</text>
+            <text x="12" y="80" transform="rotate(-90 12,80)" text-anchor="middle" fill="#64748b" font-size="10" font-family="sans-serif">Survival Prob.</text>
+          </svg>
+          <div style="display: flex; justify-content: center; gap: 1.25rem; font-size: 0.78rem; margin-top: 0.4rem;">
+            <span style="color: #0b5394; font-weight: 700;">&#9473; Wild-Type Cohort</span>
+            <span style="color: #008080; font-weight: 700;">&#9476; Altered / Mutant Cohort</span>
+          </div>
+        </div>
+
+        <!-- Statistical & Biological Interpretation Panel -->
+        <div>
+          <div style="display: flex; gap: 0.75rem; margin-bottom: 0.85rem; flex-wrap: wrap;">
+            <span id="km-pval" style="background: #dcfce7; color: #166534; font-size: 0.8rem; font-weight: 700; padding: 3px 10px; border-radius: 6px;">Log-Rank p = 1.4e-6</span>
+            <span id="km-hr" style="background: #e8f1fa; color: #0b5394; font-size: 0.8rem; font-weight: 700; padding: 3px 10px; border-radius: 6px;">HR = 1.68 (95% CI)</span>
+          </div>
+          <h3 id="km-heading" style="font-size: 1.1rem; color: #0f172a; margin-bottom: 0.45rem;">TP53 Loss-of-Function &amp; Genomic Instability</h3>
+          <p id="km-insight" style="font-size: 0.92rem; color: #475569; margin-bottom: 0.85rem;">
+            Biallelic TP53 inactivation impairs DNA damage checkpoints, driving chromosomal instability and significantly poorer overall survival across solid tumors.
+          </p>
+          <div style="font-size: 0.78rem; color: #64748b; background: #f8fafc; padding: 0.55rem 0.75rem; border-radius: 6px; border: 1px solid #e2e8f0;">
+            <strong>Analytical Note:</strong> Modeled on TCGA pan-cancer survival stratification workflows (R <code>survival</code> / <code>survminer</code> &amp; Python <code>lifelines</code>).
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+      <!-- Interactive Bioinformatics Self-Audit & Pipeline QC Checklist -->
+  <div class="section-bg">
+    <section id="self-audit" class="section-inner">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+        <div>
+          <span style="display: inline-block; background: #e6f4f4; color: #008080; font-size: 0.76rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.4rem;">
+            Automated Error Prevention
+          </span>
+          <h2 style="margin-bottom: 0.25rem;">Bioinformatics Pre-Flight Self-Audit</h2>
+          <p class="section-subtitle" style="margin-bottom: 0;">
+            Interactive quality-control protocol used to self-verify genomic coordinates, statistical validity, and code reproducibility before lab review.
+          </p>
+        </div>
+
+        <!-- Live Readiness Score Pill -->
+        <div style="background: #ffffff; border: 1.5px solid #0b5394; border-radius: 10px; padding: 0.65rem 1.1rem; text-align: right; min-width: 175px;">
+          <div style="font-size: 0.72rem; font-weight: 700; color: #64748b; text-transform: uppercase;">Pipeline Readiness</div>
+          <div id="audit-score" style="font-size: 1.25rem; font-weight: 800; color: #0b5394;">100% Verified</div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem;">
+        <!-- Check 1 -->
+        <label style="display: flex; align-items: flex-start; gap: 0.75rem; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1rem; cursor: pointer;">
+          <input type="checkbox" class="audit-chk" checked onchange="updateAuditScore()" style="width: 18px; height: 18px; margin-top: 3px; accent-color: #008080;">
+          <div>
+            <strong style="display: block; color: #0f172a; font-size: 0.92rem;">1. Reference Build &amp; Strand Lock</strong>
+            <span style="font-size: 0.83rem; color: #475569;">Verified uniform GRCh38/hg38 coordinates and 0-based vs. 1-based indexing across BED, VCF, and FASTA inputs.</span>
+          </div>
+        </label>
+
+        <!-- Check 2 -->
+        <label style="display: flex; align-items: flex-start; gap: 0.75rem; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1rem; cursor: pointer;">
+          <input type="checkbox" class="audit-chk" checked onchange="updateAuditScore()" style="width: 18px; height: 18px; margin-top: 3px; accent-color: #008080;">
+          <div>
+            <strong style="display: block; color: #0f172a; font-size: 0.92rem;">2. Zero Data Leakage in ML Splits</strong>
+            <span style="font-size: 0.83rem; color: #475569;">Performed normalization, scaling, and feature selection strictly inside cross-validation folds—never on full cohorts.</span>
+          </div>
+        </label>
+
+        <!-- Check 3 -->
+        <label style="display: flex; align-items: flex-start; gap: 0.75rem; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1rem; cursor: pointer;">
+          <input type="checkbox" class="audit-chk" checked onchange="updateAuditScore()" style="width: 18px; height: 18px; margin-top: 3px; accent-color: #008080;">
+          <div>
+            <strong style="display: block; color: #0f172a; font-size: 0.92rem;">3. Multiple-Testing &amp; Batch Check</strong>
+            <span style="font-size: 0.83rem; color: #475569;">Applied Benjamini-Hochberg FDR correction for genome-wide scans and inspected PCA plots for batch effects.</span>
+          </div>
+        </label>
+
+        <!-- Check 4 -->
+        <label style="display: flex; align-items: flex-start; gap: 0.75rem; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1rem; cursor: pointer;">
+          <input type="checkbox" class="audit-chk" checked onchange="updateAuditScore()" style="width: 18px; height: 18px; margin-top: 3px; accent-color: #008080;">
+          <div>
+            <strong style="display: block; color: #0f172a; font-size: 0.92rem;">4. Clean-Environment Re-Run</strong>
+            <span style="font-size: 0.83rem; color: #475569;">Pinned random seeds and tested scripts end-to-end from raw input to final figure in a fresh environment.</span>
+          </div>
+        </label>
+      </div>
+    </section>
+  </div>
+  <!-- Top 2% PI Differentiator: Interactive Paper-to-Pipeline Critical Review -->
+  <section id="journal-club">
+    <div style="margin-bottom: 1.5rem;">
+      <span style="display: inline-block; background: #e8f1fa; color: #0b5394; font-size: 0.76rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.4rem;">
+        Independent Research Thinking
+      </span>
+      <h2>Paper-to-Pipeline: Critical Literature Deconstruction</h2>
+      <p class="section-subtitle" style="margin-bottom: 0;">
+        Demonstrating how landmark oncogenomics studies translate into reproducible dry-lab analytical workflows.
+      </p>
+    </div>
+
+    <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.5rem;">
+      <!-- Study Header -->
+      <div style="border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem; margin-bottom: 1.1rem; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem;">
+        <div>
+          <span style="font-size: 0.75rem; font-weight: 700; color: #008080; text-transform: uppercase;">Featured Methodological Deconstruction</span>
+          <h3 style="margin: 0.2rem 0 0; font-size: 1.15rem; color: #0f172a;">
+            Somatic Mutation Calling in Low-Purity &amp; Heterogeneous Tumor Samples
+          </h3>
+        </div>
+        <span style="font-size: 0.78rem; font-weight: 600; background: #f1f5f9; color: #334155; padding: 4px 10px; border-radius: 6px;">
+          Focus: Clonal VAF &amp; Artifact Filtering
+        </span>
+      </div>
+
+      <!-- 3 Interactive Perspective Tabs -->
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.1rem;">
+        <button type="button" class="jc-tab" onclick="switchJcTab(0, this)" style="padding: 0.45rem 0.95rem; border-radius: 6px; border: 1.5px solid #0b5394; background: #0b5394; color: #ffffff; font-weight: 700; font-size: 0.84rem; cursor: pointer;">
+          1. Biological Bottleneck
+        </button>
+        <button type="button" class="jc-tab" onclick="switchJcTab(1, this)" style="padding: 0.45rem 0.95rem; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-weight: 600; font-size: 0.84rem; cursor: pointer;">
+          2. Statistical &amp; Pipeline Fix
+        </button>
+        <button type="button" class="jc-tab" onclick="switchJcTab(2, this)" style="padding: 0.45rem 0.95rem; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-weight: 600; font-size: 0.84rem; cursor: pointer;">
+          3. Reproducible Logic
+        </button>
+      </div>
+
+      <!-- Tab Content Panels -->
+      <div id="jc-panel-0" class="jc-panel" style="font-size: 0.94rem; color: #334155; line-height: 1.65;">
+        <strong>The Challenge:</strong> Clinical tumor biopsies frequently suffer from high stromal/immune infiltration (tumor purity &lt; 25%) and FFPE cytosine deamination artifacts. Single variant callers either miss true subclonal driver mutations (false negatives) or flood downstream annotations with sequencing noise (false positives).
+      </div>
+
+      <div id="jc-panel-1" class="jc-panel" style="display: none; font-size: 0.94rem; color: #334155; line-height: 1.65;">
+        <strong>The Analytical Solution:</strong> Combining ensemble consensus calling (intersecting haplotype-based and pileup-based callers) with strand-bias filtering (SOR &gt; 3), Panel-of-Normals (PoN) artifact subtraction, and purity-adjusted Variant Allele Frequency (VAF) thresholding rescues true subclonal drivers while cutting false positives by &gt;60%.
+      </div>
+
+      <div id="jc-panel-2" class="jc-panel" style="display: none;">
+        <pre style="background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 8px; font-family: monospace; font-size: 0.82rem; overflow-x: auto; margin: 0;"># Reproducible Consensus &amp; Purity-Adjusted Variant Filter (Python / pysam logic)
+def filter_somatic_variants(variants, tumor_purity=0.30, min_alt_reads=5):
+    expected_clonal_vaf = 0.5 * tumor_purity
+    high_conf = []
+    for v in variants:
+        if v.caller_consensus &gt;= 2 and v.alt_depth &gt;= min_alt_reads and v.sor &lt;= 3.0:
+            if v.vaf &gt;= (0.25 * expected_clonal_vaf) and not v.in_panel_of_normals:
+                high_conf.append(v)
+    return high_conf</pre>
+      </div>
+    </div>
+  </section>
+  <!-- Top 1% PI Closer: Diagnostic Troubleshooting & First-100-Days Rotation Plan -->
+  <div class="section-bg">
+    <section id="rotation-plan" class="section-inner">
+      <div style="margin-bottom: 1.5rem;">
+        <span style="display: inline-block; background: #e8f1fa; color: #0b5394; font-size: 0.76rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.4rem;">
+          Day-1 Lab Readiness &amp; Diagnostic Judgment
+        </span>
+        <h2>Troubleshooting Playbook &amp; First-100-Days Ph.D. Roadmap</h2>
+        <p class="section-subtitle" style="margin-bottom: 0;">
+          How I diagnose silent computational anomalies today—and how I onboard into a new research group tomorrow.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.5rem;">
+
+        <!-- Left Card: Interactive Diagnostic Troubleshooting Selector -->
+        <div style="background: #ffffff; border: 1px solid #cbd5e1; border-top: 4px solid #0b5394; border-radius: 10px; padding: 1.5rem;">
+          <div style="font-size: 0.75rem; font-weight: 700; color: #0b5394; text-transform: uppercase; margin-bottom: 0.35rem;">
+            Diagnostic Judgment &bull; What I Do Today
+          </div>
+          <h3 style="font-size: 1.12rem; color: #0f172a; margin-bottom: 0.75rem;">
+            Interactive Bioinformatics Failure-Mode Solver
+          </h3>
+
+          <label for="anomaly-select" style="display: block; font-size: 0.82rem; font-weight: 600; color: #475569; margin-bottom: 0.4rem;">
+            Select a real-world lab anomaly to inspect my root-cause protocol:
+          </label>
+          <select id="anomaly-select" onchange="solveAnomaly()" style="width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.88rem; margin-bottom: 1rem; background: #f8fafc;">
+            <option value="0">Anomaly A: ML classifier hits 0.99 AUC on training cohort</option>
+            <option value="1">Anomaly B: PCA clusters tumor samples by hospital, not subtype</option>
+            <option value="2">Anomaly C: Zero differentially expressed genes pass FDR &lt; 0.05</option>
+            <option value="3">Anomaly D: High-confidence somatic call has 4% VAF in 80% pure tumor</option>
+          </select>
+
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.95rem; font-size: 0.88rem;">
+            <div style="margin-bottom: 0.55rem;">
+              <strong style="color: #b45309; font-size: 0.76rem; text-transform: uppercase; display: block;">Likely Root Cause</strong>
+              <span id="anom-cause" style="color: #0f172a; font-weight: 600;">Target leakage or patient-level overlap across train/test splits.</span>
+            </div>
+            <div>
+              <strong style="color: #008080; font-size: 0.76rem; text-transform: uppercase; display: block;">Immediate Self-Correction</strong>
+              <span id="anom-fix" style="color: #334155;">Enforce subject-grouped cross-validation (GroupKFold) and move scaling/feature selection strictly inside each fold.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Card: First-100-Days Ph.D. Lab Rotation Execution Plan -->
+        <div style="background: #ffffff; border: 1px solid #cbd5e1; border-top: 4px solid #008080; border-radius: 10px; padding: 1.5rem;">
+          <div style="font-size: 0.75rem; font-weight: 700; color: #008080; text-transform: uppercase; margin-bottom: 0.35rem;">
+            Execution Vision &bull; What I Will Do Tomorrow
+          </div>
+          <h3 style="font-size: 1.12rem; color: #0f172a; margin-bottom: 0.85rem;">
+            First-100-Days Ph.D. Rotation Blueprint
+          </h3>
+
+          <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.88rem;">
+            <div style="padding-left: 0.85rem; border-left: 3px solid #0b5394;">
+              <strong style="color: #0b5394; display: block; font-size: 0.8rem;">DAYS 1–30 &bull; REPRODUCE &amp; AUDIT</strong>
+              <span style="color: #334155;">Clone existing lab pipelines, containerize environments, reproduce a published lab figure, and map wet-lab/clinical data schemas.</span>
+            </div>
+
+            <div style="padding-left: 0.85rem; border-left: 3px solid #008080;">
+              <strong style="color: #008080; display: block; font-size: 0.8rem;">DAYS 31–65 &bull; PILOT HYPOTHESIS &amp; BENCHMARK</strong>
+              <span style="color: #334155;">Formulate a testable rotation question, run multi-cohort validation (e.g., TCGA/CPTAC), and present weekly QC &amp; error bars at lab meeting.</span>
+            </div>
+
+            <div style="padding-left: 0.85rem; border-left: 3px solid #0f172a;">
+              <strong style="color: #0f172a; display: block; font-size: 0.8rem;">DAYS 66–100 &bull; PACKAGE &amp; DELIVER</strong>
+              <span style="color: #334155;">Deliver a documented Git repository, clean summary figures for grant/manuscript drafts, and an interactive dashboard for wet-lab collaborators.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- Beyond-1% PI Differentiator: NIH-Style Specific Aims & Reproducible Artifacts -->
+  <section id="specific-aims">
+    <div style="margin-bottom: 1.5rem;">
+      <span style="display: inline-block; background: #e8f1fa; color: #0b5394; font-size: 0.76rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.4rem;">
+        Ph.D. Vision &amp; Open Science
+      </span>
+      <h2>Proposed Ph.D. Specific Aims &amp; Reproducible Artifacts</h2>
+      <p class="section-subtitle" style="margin-bottom: 0;">
+        Framing translational cancer genomics hypotheses in NIH-style Specific Aims alongside portable compute specifications.
+      </p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.5rem; align-items: stretch;">
+
+      <!-- Left Card: Interactive NIH-Style Specific Aims Switcher -->
+      <div style="background: #ffffff; border: 1px solid #cbd5e1; border-top: 4px solid #0b5394; border-radius: 10px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.85rem;">
+            <span style="font-size: 0.75rem; font-weight: 700; color: #0b5394; text-transform: uppercase;">Grant-Style Research Framing</span>
+            <div style="display: inline-flex; gap: 0.35rem;">
+              <button type="button" class="aim-btn" onclick="switchAim(0, this)" style="padding: 3px 10px; border-radius: 12px; border: 1.5px solid #0b5394; background: #0b5394; color: #fff; font-size: 0.76rem; font-weight: 700; cursor: pointer;">Aim 1</button>
+              <button type="button" class="aim-btn" onclick="switchAim(1, this)" style="padding: 3px 10px; border-radius: 12px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 0.76rem; font-weight: 600; cursor: pointer;">Aim 2</button>
+            </div>
+          </div>
+
+          <h3 id="aim-title" style="font-size: 1.08rem; color: #0f172a; margin-bottom: 0.5rem;">
+            Aim 1: Dissecting Clonal Heterogeneity &amp; Resistance Trajectories
+          </h3>
+          <p id="aim-body" style="font-size: 0.9rem; color: #334155; line-height: 1.62; margin-bottom: 1rem;">
+            <strong>Hypothesis:</strong> Subclonal copy-number alterations and co-occurring driver mutations pre-exist at low VAF (&lt;5%) prior to targeted therapy and govern acquired resistance. <strong>Approach:</strong> Integrate multi-region WES/RNA-seq cohorts using phylogenetic inference to map evolutionary bottlenecks.
+          </p>
+        </div>
+
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.65rem 0.85rem; font-size: 0.8rem; color: #008080; font-weight: 600;">
+          <span id="aim-metric">Expected Deliverable: Open-source clonal evolution benchmark &amp; ranked resistance biomarkers.</span>
+        </div>
+      </div>
+
+      <!-- Right Card: 1-Click Reproducible Environment & Citation Exporter -->
+      <div style="background: #ffffff; border: 1px solid #cbd5e1; border-top: 4px solid #008080; border-radius: 10px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.85rem;">
+            <span style="font-size: 0.75rem; font-weight: 700; color: #008080; text-transform: uppercase;">Portable Compute &amp; Citation</span>
+            <div style="display: inline-flex; gap: 0.35rem;">
+              <button type="button" class="art-btn" onclick="switchArtifact('conda', this)" style="padding: 3px 10px; border-radius: 12px; border: 1.5px solid #008080; background: #008080; color: #fff; font-size: 0.76rem; font-weight: 700; cursor: pointer;">Conda YAML</button>
+              <button type="button" class="art-btn" onclick="switchArtifact('bibtex', this)" style="padding: 3px 10px; border-radius: 12px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 0.76rem; font-weight: 600; cursor: pointer;">BibTeX</button>
+            </div>
+          </div>
+
+          <pre id="artifact-code" style="background: #0f172a; color: #e2e8f0; padding: 0.85rem; border-radius: 8px; font-family: monospace; font-size: 0.78rem; line-height: 1.5; overflow-x: auto; margin: 0 0 0.85rem 0;">name: oncobindu-env
+channels: [conda-forge, bioconda]
+dependencies:
+  - python=3.11
+  - biopython=1.83
+  - scikit-learn=1.4
+  - pysam=0.22</pre>
+        </div>
+
+        <button type="button" onclick="copyArtifact(this)" style="width: 100%; padding: 0.55rem; background: #e6f4f4; color: #008080; border: 1px solid #99d5d5; border-radius: 6px; font-weight: 700; font-size: 0.83rem; cursor: pointer;">
+          Copy Reproducible Spec to Clipboard
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Interactive RNA-Seq Differential Expression Volcano Plot -->
+  <section id="volcano-explorer">
+    <div style="margin-bottom: 1.5rem;">
+      <span style="display: inline-block; background: #e8f1fa; color: #0b5394; font-size: 0.76rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.4rem;">
+        Transcriptomics &amp; Pathway Enrichment
+      </span>
+      <h2>Differential Gene Expression Volcano Plot (Tumor vs. Normal)</h2>
+      <p class="section-subtitle" style="margin-bottom: 0;">
+        Click any significant gene node on the plot to inspect its log2 Fold Change, FDR-adjusted p-value, and Hallmark pathway.
+      </p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.5rem; align-items: center;">
+      <!-- Interactive SVG Volcano Plot -->
+      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; text-align: center;">
+        <svg width="100%" height="210" viewBox="0 0 320 210" fill="none" aria-label="Interactive Volcano Plot">
+          <!-- Axes & Significance Threshold Lines -->
+          <line x1="160" y1="15" x2="160" y2="175" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <line x1="30" y1="135" x2="300" y2="135" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <line x1="30" y1="175" x2="300" y2="175" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="30" y1="15" x2="30" y2="175" stroke="#64748b" stroke-width="1.5"/>
+
+          <!-- Non-Significant Background Genes -->
+          <circle cx="145" cy="158" r="3.5" fill="#cbd5e1"/><circle cx="172" cy="162" r="3.5" fill="#cbd5e1"/>
+          <circle cx="152" cy="148" r="3.5" fill="#cbd5e1"/><circle cx="168" cy="151" r="3.5" fill="#cbd5e1"/>
+          <circle cx="135" cy="165" r="3.5" fill="#cbd5e1"/><circle cx="185" cy="160" r="3.5" fill="#cbd5e1"/>
+
+          <!-- Clickable Downregulated Genes (Navy) -->
+          <g onclick="inspectVolcanoGene('TP53')" style="cursor: pointer;">
+            <circle cx="72" cy="48" r="7" fill="#0b5394"/><text x="72" y="37" text-anchor="middle" fill="#0b5394" font-size="9.5" font-weight="bold">TP53</text>
+          </g>
+          <g onclick="inspectVolcanoGene('CDKN2A')" style="cursor: pointer;">
+            <circle cx="96" cy="82" r="6.5" fill="#0b5394"/><text x="96" y="71" text-anchor="middle" fill="#0b5394" font-size="9.5" font-weight="bold">CDKN2A</text>
+          </g>
+          <g onclick="inspectVolcanoGene('BRCA1')" style="cursor: pointer;">
+            <circle cx="115" cy="108" r="6" fill="#0b5394"/><text x="115" y="98" text-anchor="middle" fill="#0b5394" font-size="9" font-weight="bold">BRCA1</text>
+          </g>
+
+          <!-- Clickable Upregulated Genes (Teal) -->
+          <g onclick="inspectVolcanoGene('MYC')" style="cursor: pointer;">
+            <circle cx="254" cy="40" r="7.5" fill="#008080"/><text x="254" y="29" text-anchor="middle" fill="#008080" font-size="9.5" font-weight="bold">MYC</text>
+          </g>
+          <g onclick="inspectVolcanoGene('VEGFA')" style="cursor: pointer;">
+            <circle cx="232" cy="72" r="6.5" fill="#008080"/><text x="232" y="61" text-anchor="middle" fill="#008080" font-size="9.5" font-weight="bold">VEGFA</text>
+          </g>
+          <g onclick="inspectVolcanoGene('EGFR')" style="cursor: pointer;">
+            <circle cx="212" cy="102" r="6.5" fill="#008080"/><text x="212" y="91" text-anchor="middle" fill="#008080" font-size="9.5" font-weight="bold">EGFR</text>
+          </g>
+
+          <text x="165" y="198" text-anchor="middle" fill="#64748b" font-size="9.5">log2 Fold Change (Tumor / Normal)</text>
+          <text x="12" y="95" transform="rotate(-90 12,95)" text-anchor="middle" fill="#64748b" font-size="9.5">-log10(FDR)</text>
+        </svg>
+      </div>
+
+      <!-- Gene Inspection Readout Card -->
+      <div>
+        <span id="volc-dir" style="display: inline-block; background: #e6f4f4; color: #008080; font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 12px; margin-bottom: 0.5rem;">
+          Upregulated Oncogene &bull; Click any dot on plot
+        </span>
+        <h3 id="volc-gene" style="font-size: 1.25rem; color: #0f172a; margin-bottom: 0.4rem;">MYC (Proto-Oncogene Transcription Factor)</h3>
+        <div style="display: flex; gap: 1rem; font-size: 0.85rem; font-weight: 700; color: #0b5394; margin-bottom: 0.75rem;">
+          <span id="volc-fc">log2FC: +2.84</span>
+          <span id="volc-fdr">FDR: 1.2e-9</span>
+        </div>
+        <p id="volc-desc" style="font-size: 0.92rem; color: #475569; margin-bottom: 0.85rem;">
+          Strong transcriptional amplification driving cell-cycle progression, metabolic reprogramming, and ribosome biogenesis across aggressive tumor subtypes.
+        </p>
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.6rem 0.8rem; font-size: 0.82rem; color: #334155;">
+          <strong>Enriched Hallmark Pathway:</strong> <span id="volc-path">HALLMARK_MYC_TARGETS_V1 / G2M_CHECKPOINT</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
     
     <!-- Manuscripts, Posters & Quantitative Coursework -->
   <section id="manuscripts">
@@ -620,7 +1018,51 @@
       </div>
     </div>
   </section>
-  
+
+      <!-- Final PI Closer: Interactive Lab Synergy & Instant Fit Matcher -->
+  <section id="lab-fit">
+    <div style="margin-bottom: 1.5rem;">
+      <span style="display: inline-block; background: #e6f4f4; color: #008080; font-size: 0.76rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.4rem;">
+        Mutual Research Synergy
+      </span>
+      <h2>How I Contribute to Your Lab on Day One</h2>
+      <p class="section-subtitle" style="margin-bottom: 0;">
+        Select your lab's primary research track to view matching technical competencies and auto-populate a tailored inquiry below.
+      </p>
+    </div>
+
+    <div style="background: #ffffff; border: 1.5px solid #0b5394; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 16px rgba(11, 83, 148, 0.06);">
+      <!-- 3 Research Track Buttons -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.65rem; margin-bottom: 1.25rem;">
+        <button type="button" class="fit-tab" onclick="selectLabTrack(0, this)" style="padding: 0.65rem 0.9rem; border-radius: 8px; border: 1.5px solid #0b5394; background: #0b5394; color: #ffffff; font-weight: 700; font-size: 0.85rem; cursor: pointer; text-align: left;">
+          Track A: Cancer Genomics &amp; Evolution
+        </button>
+        <button type="button" class="fit-tab" onclick="selectLabTrack(1, this)" style="padding: 0.65rem 0.9rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-weight: 600; font-size: 0.85rem; cursor: pointer; text-align: left;">
+          Track B: Biomedical ML &amp; Network AI
+        </button>
+        <button type="button" class="fit-tab" onclick="selectLabTrack(2, this)" style="padding: 0.65rem 0.9rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-weight: 600; font-size: 0.85rem; cursor: pointer; text-align: left;">
+          Track C: Translational &amp; Clinical Tools
+        </button>
+      </div>
+
+      <!-- Dynamic Fit Summary & One-Click Inquiry Pre-Fill -->
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.25rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.15rem;">
+        <div style="flex: 1; min-width: 250px;">
+          <div id="fit-proof" style="font-size: 0.78rem; font-weight: 700; color: #008080; text-transform: uppercase; margin-bottom: 0.25rem;">
+            Proven Track Record: NGS Variant QC &bull; TCGA Survival Stratification &bull; Wet-Lab Sanger R&amp;D
+          </div>
+          <p id="fit-pitch" style="margin: 0; font-size: 0.92rem; color: #1e293b; line-height: 1.6;">
+            Ready to execute somatic mutation benchmarking, clonal VAF deconvolution, and multi-omics cohort analyses while bridging wet-lab sequencing mechanics with reproducible Python/R pipelines.
+          </p>
+        </div>
+
+        <a href="#contact" onclick="prefillPiInquiry()" style="display: inline-flex; align-items: center; gap: 0.45rem; background: linear-gradient(135deg, #0b5394 0%, #008080 100%); color: #ffffff; padding: 0.65rem 1.2rem; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 0.85rem; white-space: nowrap;">
+          Pre-Fill Rotation Inquiry &darr;
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- Contact & Collaborations -->
   <div class="section-bg">
     <section id="contact" class="section-inner">
@@ -1113,7 +1555,18 @@
     }
 
   </script>
-</body>
+        <!-- Floating Back-to-Top Button -->
+  <button type="button" id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top"
+          style="display:none;position:fixed;bottom:22px;right:22px;z-index:99;background:#0b5394;color:#ffffff;border:none;border-radius:50%;width:42px;height:42px;font-size:1.1rem;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(11,83,148,0.28);">
+    &uarr;
+  </button>
+  <script>
+    window.addEventListener('scroll', function() {
+      var btn = document.getElementById('back-to-top');
+      if (btn) btn.style.display = window.scrollY > 500 ? 'block' : 'none';
+    });
+  </script>
+  </body>
 </html>
 
   
