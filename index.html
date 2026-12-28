@@ -8,6 +8,10 @@
   <meta property="og:title" content="Oncobindu | Hima Bindu Kanumuri — Computational Oncogenomics">
   <meta property="og:description" content="Computational cancer biology, dry-lab bioinformatics pipelines, and interactive oncogenomics tools by Hima Bindu Kanumuri.">
   <meta property="og:type" content="website">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0b5394">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
   <style>
     :root {
       --primary: #0b5394;
@@ -76,9 +80,10 @@
     img, svg { max-width: 100%; }
     body { overflow-x: hidden; }
         body { background: #ffffff !important; color: #0f172a; overflow-x: hidden; }
-    .section-bg { width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; background: #f1f5f9 !important; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
-    section, .section-inner { width: 100% !important; max-width: 1080px !important; margin: 0 auto !important; padding: 3.75rem 1.5rem !important; background: transparent !important; box-sizing: border-box !important; scroll-margin-top: 75px; }
-    .card { height: 100%; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; }
+    .hero { width: 100% !important; max-width: 100% !important; }
+    .section-bg { width: 100vw !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; background: #f1f5f9 !important; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+    section, .section-inner { width: 100% !important; max-width: 1080px !important; margin: 0 auto !important; padding: 3.75rem 1.5rem !important; background: transparent !important; box-sizing: border-box !important; }
+    #bindu, #research, #credentials, #manuscripts { background: #ffffff !important; }
   </style>
 </head>
 <body>
@@ -110,6 +115,7 @@
       <nav>
         <a href="#bindu">Bindu</a>
         <a href="#explorer">Gene Explorer</a>
+        <a href="#omics-workbenches">Workbenches</a>
         <a href="#research">Research</a>
         <a href="#projects">Projects &amp; Builds</a>
         <a href="#credentials">Lab Foundation</a>
@@ -322,6 +328,82 @@
     </section>
   </div>
 
+  <!-- Single-Cell, Spatial & Translational Oncology Workbenches -->
+  <div class="section-bg">
+    <section id="omics-workbenches" class="section-inner">
+      <div style="margin-bottom: 1.5rem;">
+        <span style="display: inline-block; background: #e8f1fa; color: #0b5394; font-size: 0.76rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.4rem;">
+          Multi-Scale Computational Oncology
+        </span>
+        <h2>Single-Cell, Spatial &amp; Survival Workbenches</h2>
+        <p class="section-subtitle" style="margin-bottom: 0;">
+          Interactive demonstrations of Scanpy-, Squidpy-, and Lifelines-inspired workflows. These charts use illustrative data, not clinical results.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; align-items: stretch;">
+        <div class="card" id="workbench-umap">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <h3 style="margin: 0; font-size: 1.08rem; color: #0b5394;">scRNA-seq Tumor-Immune UMAP</h3>
+              <span style="font-size: 0.74rem; font-weight: 700; background: #e6f4f4; color: #008080; padding: 3px 9px; border-radius: 12px;">Scanpy</span>
+            </div>
+            <label for="p1-select" style="display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.35rem;">Cell coloring</label>
+            <select id="p1-select" onchange="renderUmapPlot()" style="margin-bottom: 0.75rem; background: #f8fafc;">
+              <option value="cluster">Leiden cell clusters</option>
+              <option value="CD3D">CD3D expression</option>
+              <option value="CD8A">CD8A expression</option>
+              <option value="MS4A1">MS4A1 expression</option>
+              <option value="LYZ">LYZ expression</option>
+            </select>
+            <div id="slot-p1-umap" role="img" aria-label="Interactive single-cell UMAP plot" style="width: 100%; height: 270px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;"></div>
+          </div>
+          <div style="margin-top: 0.85rem; padding-top: 0.65rem; border-top: 1px solid #f1f5f9; font-size: 0.8rem; color: #64748b;">
+            Illustrative clusters &bull; Marker expression coloring
+          </div>
+        </div>
+
+        <div class="card" id="workbench-spatial">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <h3 style="margin: 0; font-size: 1.08rem; color: #0b5394;">Spatial TME Neighborhood Map</h3>
+              <span style="font-size: 0.74rem; font-weight: 700; background: #e6f4f4; color: #008080; padding: 3px 9px; border-radius: 12px;">Squidpy</span>
+            </div>
+            <label for="p2-select" style="display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.35rem;">Spatial marker</label>
+            <select id="p2-select" onchange="renderSpatialPlot()" style="margin-bottom: 0.75rem; background: #f8fafc;">
+              <option value="EPCAM">EPCAM (tumor core)</option>
+              <option value="COL1A1">COL1A1 (stromal region)</option>
+              <option value="CD8A">CD8A (immune margin)</option>
+            </select>
+            <div id="slot-p2-spatial" role="img" aria-label="Interactive spatial tumor microenvironment plot" style="width: 100%; height: 270px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;"></div>
+          </div>
+          <div style="margin-top: 0.85rem; padding-top: 0.65rem; border-top: 1px solid #f1f5f9; font-size: 0.8rem; color: #64748b;">
+            Illustrative Visium grid &bull; Marker intensity
+          </div>
+        </div>
+
+        <div class="card" id="workbench-survival">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <h3 style="margin: 0; font-size: 1.08rem; color: #0b5394;">Cohort Survival Stratifier</h3>
+              <span style="font-size: 0.74rem; font-weight: 700; background: #e8f1fa; color: #0b5394; padding: 3px 9px; border-radius: 12px;">Lifelines &bull; CoxPH</span>
+            </div>
+            <label for="p4-select" style="display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.35rem;">Illustrative cohort</label>
+            <select id="p4-select" onchange="renderCoxPlot()" style="margin-bottom: 0.75rem; background: #f8fafc;">
+              <option value="TP53">TP53 mutant vs. wild type</option>
+              <option value="EGFR">EGFR with TKI vs. wild type</option>
+              <option value="BRCA">BRCA1/2 HRD with PARPi</option>
+            </select>
+            <div id="slot-p4-survival" role="img" aria-label="Illustrative cohort survival plot" style="width: 100%; height: 270px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;"></div>
+          </div>
+          <div id="p4-stat-note" style="margin-top: 0.85rem; padding-top: 0.65rem; border-top: 1px solid #f1f5f9; font-size: 0.8rem; color: #64748b;">
+            Illustrative curves only &bull; Not patient-level survival estimates
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
    <!-- Faculty-Mentored Research Section -->
   <section id="research">
     <h2>Faculty-Mentored Research</h2>
@@ -392,7 +474,7 @@
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; align-items: stretch;">
 
         <!-- Project 1: Bioinformatics Tool -->
-        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+        <div class="card" id="project-1" style="display: flex; flex-direction: column; justify-content: space-between;">
           <div>
             <div style="font-size: 0.75rem; font-weight: 700; color: #0b5394; margin-bottom: 0.4rem;">BIOINFORMATICS TOOL</div>
             <h3>DNA Sequence Analysis Suite</h3>
@@ -413,7 +495,7 @@
         </div>
 
         <!-- Project 2: Web Application -->
-        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+        <div class="card" id="project-2" style="display: flex; flex-direction: column; justify-content: space-between;">
           <div>
             <div style="font-size: 0.75rem; font-weight: 700; color: #008080; margin-bottom: 0.4rem;">WEB APPLICATION</div>
             <h3>OncoBindu Clinical Variant Explorer</h3>
@@ -434,7 +516,7 @@
         </div>
 
         <!-- Project 3: Mobile & ML Companion -->
-        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+        <div class="card" id="project-3" style="display: flex; flex-direction: column; justify-content: space-between;">
           <div>
             <div style="font-size: 0.75rem; font-weight: 700; color: #92400e; margin-bottom: 0.4rem;">MOBILE &amp; ML COMPANION</div>
             <h3>Pocket Biomedical &amp; Omics App</h3>
@@ -454,6 +536,39 @@
           </div>
         </div>
 
+      </div>
+
+      <nav aria-label="Project quick links" style="display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.5rem;">
+        <a href="#project-1" class="tech-tag" style="text-decoration: none;">DNA Sequence Suite</a>
+        <a href="#project-2" class="tech-tag" style="text-decoration: none;">Variant Explorer</a>
+        <a href="#project-3" class="tech-tag" style="text-decoration: none;">Pocket Omics App</a>
+        <a href="#workbench-umap" class="tech-tag" style="text-decoration: none;">scRNA-seq UMAP</a>
+        <a href="#workbench-spatial" class="tech-tag" style="text-decoration: none;">Spatial TME</a>
+        <a href="#workbench-survival" class="tech-tag" style="text-decoration: none;">Survival Stratifier</a>
+        <a href="#project-pwa" class="tech-tag" style="text-decoration: none;">Installable PWA</a>
+      </nav>
+
+      <!-- Project 6: Progressive Web App (PWA) Mobile & Desktop Deployment -->
+      <div id="project-pwa" style="margin-top: 1.5rem; background: #ffffff; border: 1px solid #cbd5e1; border-left: 4px solid #008080; border-radius: 10px; padding: 1.35rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+        <div style="flex: 1; min-width: 250px;">
+          <div style="font-size: 0.74rem; font-weight: 700; color: #008080; text-transform: uppercase; letter-spacing: 0.04em;">
+            Project 06 &bull; Cross-Platform Deployment
+          </div>
+          <h3 style="margin: 0.2rem 0 0.35rem; font-size: 1.1rem; color: #0f172a;">
+            OncoBindu Progressive Web App (Mobile &amp; Desktop Installable)
+          </h3>
+          <p style="margin: 0; font-size: 0.88rem; color: #475569;">
+            Adds a web app manifest, install support, and a cached page shell so researchers can add the Gene Explorer and FASTA QC tools to supported mobile and desktop home screens.
+          </p>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.45rem;">
+          <button type="button" id="pwa-install-btn" onclick="triggerPwaInstall()" style="padding: 0.55rem 1.1rem; background: #0b5394; color: #ffffff; border: none; border-radius: 8px; font-weight: 700; font-size: 0.84rem; cursor: pointer;">
+            Install App / View PWA Spec
+          </button>
+          <span id="pwa-status-hint" style="font-size: 0.76rem; color: #64748b;">
+            Install prompt appears when supported by your browser
+          </span>
+        </div>
       </div>
 
       <!-- Synchronized Dual Technical Stack -->
@@ -1583,6 +1698,175 @@ dependencies:
       document.getElementById('volc-fdr').textContent = g.fdr;
       document.getElementById('volc-desc').textContent = g.desc;
       document.getElementById('volc-path').textContent = g.path;
+    }
+
+    function showPlotlyUnavailable(el) {
+      el.textContent = 'Interactive chart unavailable. Check your connection and reload the page.';
+      el.style.display = 'grid';
+      el.style.placeItems = 'center';
+      el.style.padding = '1rem';
+      el.style.color = '#64748b';
+      el.style.textAlign = 'center';
+      el.style.fontSize = '0.85rem';
+    }
+
+    function renderUmapPlot() {
+      var el = document.getElementById('slot-p1-umap');
+      if (!el) return;
+      if (typeof Plotly === 'undefined') {
+        showPlotlyUnavailable(el);
+        return;
+      }
+
+      var mode = document.getElementById('p1-select').value;
+      var clusters = [
+        { name: 'Tumor Epithelial', x: [-3.2, -2.8, -3.5, -2.5, -3.0, -2.7], y: [2.1, 2.6, 1.8, 2.3, 2.9, 1.9], col: '#0b5394', expr: { CD3D: 0.1, CD8A: 0.1, MS4A1: 0.0, LYZ: 0.2 } },
+        { name: 'CD8+ Cytotoxic T', x: [2.1, 2.5, 1.9, 2.7, 2.3, 2.0], y: [1.5, 1.9, 1.2, 1.6, 2.1, 1.7], col: '#008080', expr: { CD3D: 3.4, CD8A: 3.8, MS4A1: 0.1, LYZ: 0.1 } },
+        { name: 'Myeloid / TAM', x: [0.4, 0.8, 0.1, 0.6, 0.9, 0.3], y: [-2.2, -1.8, -2.5, -2.0, -2.4, -1.9], col: '#d97706', expr: { CD3D: 0.1, CD8A: 0.0, MS4A1: 0.1, LYZ: 4.1 } },
+        { name: 'B-Lymphocytes', x: [-1.8, -1.4, -2.0, -1.6, -1.5], y: [-1.6, -1.2, -1.9, -1.4, -1.8], col: '#4f46e5', expr: { CD3D: 0.2, CD8A: 0.0, MS4A1: 3.9, LYZ: 0.1 } }
+      ];
+      var traces = clusters.map(function(c) {
+        return {
+          x: c.x,
+          y: c.y,
+          mode: 'markers',
+          type: 'scatter',
+          name: c.name,
+          marker: {
+            size: 9,
+            color: mode === 'cluster' ? c.col : c.x.map(function() { return c.expr[mode]; }),
+            colorscale: 'Teal',
+            cmin: 0,
+            cmax: 4.2,
+            showscale: false
+          }
+        };
+      });
+      Plotly.react(el, traces, {
+        margin: { t: 12, r: 12, b: 42, l: 42 },
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        xaxis: { title: 'UMAP 1', zeroline: false, gridcolor: '#e2e8f0' },
+        yaxis: { title: 'UMAP 2', zeroline: false, gridcolor: '#e2e8f0' },
+        legend: { orientation: 'h', y: -0.28, font: { size: 10 } }
+      }, { displayModeBar: false, responsive: true });
+    }
+
+    function renderSpatialPlot() {
+      var el = document.getElementById('slot-p2-spatial');
+      if (!el) return;
+      if (typeof Plotly === 'undefined') {
+        showPlotlyUnavailable(el);
+        return;
+      }
+
+      var gene = document.getElementById('p2-select').value;
+      var xs = [];
+      var ys = [];
+      var values = [];
+      for (var i = 0; i < 8; i++) {
+        for (var j = 0; j < 8; j++) {
+          xs.push(i);
+          ys.push(j);
+          var distance = Math.hypot(i - 3.5, j - 3.5);
+          if (gene === 'EPCAM') values.push(Math.max(0.2, 4.5 - distance * 0.9));
+          else if (gene === 'COL1A1') values.push(Math.min(4.5, distance * 0.85 + 0.4));
+          else values.push(Math.exp(-Math.pow(distance - 2.3, 2)) * 4.2);
+        }
+      }
+      Plotly.react(el, [{
+        x: xs,
+        y: ys,
+        mode: 'markers',
+        type: 'scatter',
+        marker: { size: 14, color: values, colorscale: 'YlGnBu', showscale: true, colorbar: { thickness: 10, len: 0.75 } },
+        hovertemplate: 'Spot (%{x}, %{y})<br>Illustrative expression: %{marker.color:.2f}<extra></extra>'
+      }], {
+        margin: { t: 12, r: 10, b: 42, l: 42 },
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        xaxis: { showgrid: false, zeroline: false, title: 'Visium Array X' },
+        yaxis: { showgrid: false, zeroline: false, title: 'Visium Array Y' }
+      }, { displayModeBar: false, responsive: true });
+    }
+
+    function renderCoxPlot() {
+      var el = document.getElementById('slot-p4-survival');
+      if (!el) return;
+      if (typeof Plotly === 'undefined') {
+        showPlotlyUnavailable(el);
+        return;
+      }
+
+      var datasets = {
+        TP53: { wt: [1, 0.92, 0.85, 0.78, 0.72, 0.68], altered: [1, 0.78, 0.61, 0.48, 0.39, 0.32], note: 'TP53 mutant vs. wild type' },
+        EGFR: { wt: [1, 0.82, 0.66, 0.52, 0.41, 0.34], altered: [1, 0.95, 0.89, 0.82, 0.76, 0.71], note: 'EGFR with TKI vs. wild type' },
+        BRCA: { wt: [1, 0.84, 0.68, 0.55, 0.44, 0.37], altered: [1, 0.96, 0.91, 0.85, 0.80, 0.76], note: 'BRCA1/2 HRD with PARPi' }
+      };
+      var key = document.getElementById('p4-select').value;
+      var cohort = datasets[key];
+      document.getElementById('p4-stat-note').textContent = cohort.note + ' • Illustrative curve values only';
+      var months = [0, 6, 12, 18, 24, 36];
+
+      Plotly.react(el, [
+        { x: months, y: cohort.wt, mode: 'lines', line: { shape: 'hv', color: '#0b5394', width: 2.5 }, name: 'Wild type' },
+        { x: months, y: cohort.altered, mode: 'lines', line: { shape: 'hv', color: '#008080', width: 2.5, dash: 'dash' }, name: 'Altered / treated' }
+      ], {
+        margin: { t: 12, r: 12, b: 42, l: 48 },
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        xaxis: { title: 'Months', gridcolor: '#e2e8f0' },
+        yaxis: { title: 'Illustrative survival', range: [0, 1.05], gridcolor: '#e2e8f0' },
+        legend: { orientation: 'h', y: -0.28, font: { size: 10 } }
+      }, { displayModeBar: false, responsive: true });
+    }
+
+    window.addEventListener('load', function() {
+      renderUmapPlot();
+      renderSpatialPlot();
+      renderCoxPlot();
+    });
+
+    var deferredPwaPrompt = null;
+    window.addEventListener('beforeinstallprompt', function(event) {
+      event.preventDefault();
+      deferredPwaPrompt = event;
+      var button = document.getElementById('pwa-install-btn');
+      if (button) button.textContent = 'Install OncoBindu App';
+    });
+
+    window.addEventListener('appinstalled', function() {
+      deferredPwaPrompt = null;
+      var hint = document.getElementById('pwa-status-hint');
+      if (hint) hint.textContent = 'OncoBindu was installed successfully.';
+    });
+
+    function triggerPwaInstall() {
+      var hint = document.getElementById('pwa-status-hint');
+      if (!deferredPwaPrompt) {
+        if (hint) {
+          hint.innerHTML = '<strong style="color:#008080;">Install tip:</strong> Open your browser menu and choose <em>Add to Home Screen</em> or <em>Install App</em>.';
+        }
+        return;
+      }
+
+      deferredPwaPrompt.prompt();
+      deferredPwaPrompt.userChoice.then(function(choice) {
+        if (hint) hint.textContent = choice.outcome === 'accepted' ? 'OncoBindu installation started.' : 'Installation was dismissed. You can try again from this button.';
+        deferredPwaPrompt = null;
+      }).catch(function(error) {
+        console.error('Unable to complete the OncoBindu install prompt:', error);
+        if (hint) hint.textContent = 'The install prompt could not be completed. Try your browser menu instead.';
+        deferredPwaPrompt = null;
+      });
+    }
+
+    if ('serviceWorker' in navigator && window.isSecureContext) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('/service-worker.js').catch(function(error) {
+          console.error('Unable to register the OncoBindu service worker:', error);
+        });
+      });
     }
 
   </script>
