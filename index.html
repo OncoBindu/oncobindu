@@ -914,6 +914,204 @@
       document.getElementById('wf-qc').textContent = s.qc;
       document.getElementById('wf-output').textContent = s.output;
     }
+       /* =========================================================================
+       PI SHOWCASE INTERACTIVE MODULES (TCGA, Self-Audit, Literature, Playbook, Aims, Lab Fit)
+       ========================================================================= */
+
+    /* 1. TCGA Cohort Survival & Biomarker Stratifier */
+    var kmDatasets = {
+      TP53: {
+        wt: '35,25 90,25 90,42 155,42 155,58 225,58 225,74 295,74',
+        mut: '35,25 75,25 75,56 130,56 130,88 195,88 195,118 295,118',
+        pval: 'Log-Rank p = 1.4e-6',
+        hr: 'HR = 1.68 (Unfavorable)',
+        title: 'TP53 Loss-of-Function & Genomic Instability',
+        insight: 'Biallelic TP53 inactivation impairs DNA damage checkpoints, driving chromosomal instability and significantly poorer overall survival across solid tumors.'
+      },
+      EGFR: {
+        wt: '35,25 85,25 85,52 145,52 145,82 215,82 215,110 295,110',
+        mut: '35,25 100,25 100,38 170,38 170,52 240,52 240,66 295,66',
+        pval: 'Log-Rank p = 3.2e-4',
+        hr: 'HR = 0.61 (Targeted Benefit)',
+        title: 'EGFR Sensitizing Mutations & TKI Response',
+        insight: 'Patients harboring EGFR Exon 19 deletions or L858R treated with third-generation TKIs (Osimertinib) demonstrate markedly improved progression-free survival.'
+      },
+      BRCA: {
+        wt: '35,25 85,25 85,50 140,50 140,78 210,78 210,104 295,104',
+        mut: '35,25 105,25 105,36 175,36 175,49 245,49 245,62 295,62',
+        pval: 'Log-Rank p = 8.9e-5',
+        hr: 'HR = 0.54 (Platinum/PARPi)',
+        title: 'BRCA1/2 Homologous Recombination Deficiency',
+        insight: 'HRD-positive tumors exhibit synthetic lethality with PARP inhibitors and heightened platinum sensitivity, translating into superior clinical outcomes.'
+      },
+      KRAS: {
+        wt: '35,25 95,25 95,40 165,40 165,55 235,55 235,70 295,70',
+        mut: '35,25 80,25 80,54 135,54 135,84 200,84 200,112 295,112',
+        pval: 'Log-Rank p = 4.7e-4',
+        hr: 'HR = 1.52 (Co-Mutation Driven)',
+        title: 'KRAS G12C & Co-Occurring STK11/KEAP1 Context',
+        insight: 'KRAS-mutant NSCLC outcomes depend heavily on co-mutation status (e.g., STK11/KEAP1 loss), highlighting the need for multi-gene stratification.'
+      }
+    };
+
+    function updateSurvival(key, btn) {
+      document.querySelectorAll('.km-btn').forEach(function(b) {
+        b.style.background = '#f8fafc';
+        b.style.color = '#0f172a';
+        b.style.border = '1px solid #cbd5e1';
+      });
+      btn.style.background = '#0b5394';
+      btn.style.color = '#ffffff';
+      btn.style.border = '1.5px solid #0b5394';
+
+      var d = kmDatasets[key];
+      document.getElementById('km-wt').setAttribute('points', d.wt);
+      document.getElementById('km-mut').setAttribute('points', d.mut);
+      document.getElementById('km-pval').textContent = d.pval;
+      document.getElementById('km-hr').textContent = d.hr;
+      document.getElementById('km-heading').textContent = d.title;
+      document.getElementById('km-insight').textContent = d.insight;
+    }
+
+    /* 2. Bioinformatics Pre-Flight Self-Audit */
+    function updateAuditScore() {
+      var boxes = document.querySelectorAll('.audit-chk');
+      var checked = 0;
+      boxes.forEach(function(b) { if (b.checked) checked++; });
+      var pct = Math.round((checked / boxes.length) * 100);
+      var el = document.getElementById('audit-score');
+      if (!el) return;
+      el.textContent = pct === 100 ? '100% Verified' : pct + '% (Audit Needed)';
+      el.style.color = pct === 100 ? '#008080' : '#b45309';
+    }
+
+    /* 3. Paper-to-Pipeline Critical Literature Deconstruction */
+    function switchJcTab(idx, btn) {
+      document.querySelectorAll('.jc-tab').forEach(function(t) {
+        t.style.background = '#f8fafc';
+        t.style.color = '#0f172a';
+        t.style.border = '1px solid #cbd5e1';
+      });
+      btn.style.background = '#0b5394';
+      btn.style.color = '#ffffff';
+      btn.style.border = '1.5px solid #0b5394';
+
+      document.querySelectorAll('.jc-panel').forEach(function(p, i) {
+        p.style.display = (i === idx) ? 'block' : 'none';
+      });
+    }
+
+    /* 4. Interactive Bioinformatics Failure-Mode Solver */
+    var anomalyPlaybook = [
+      {
+        cause: 'Target leakage or patient-level sample overlap across train/test splits.',
+        fix: 'Enforce subject-grouped cross-validation (GroupKFold) and move normalization and feature selection strictly inside each fold.'
+      },
+      {
+        cause: 'Technical batch effect (sequencing center, library kit, or run date) dominating variance.',
+        fix: 'Inspect surrogate variables, apply ComBat/limma batch correction, and include batch covariates in the linear design matrix.'
+      },
+      {
+        cause: 'Underpowered sample size, high outlier variance, or overly aggressive independent filtering.',
+        fix: 'Check sample-level Cook\'s distances, inspect p-value histogram shape, and verify design matrix contrasts before adjusting thresholds.'
+      },
+      {
+        cause: 'Subclonal driver event, copy-number amplification/deletion bias, or low-level FFPE deamination.',
+        fix: 'Cross-check tumor ploidy/CNV segment at that locus, inspect strand bias (SOR), and verify read support in IGV.'
+      }
+    ];
+
+    function solveAnomaly() {
+      var idx = parseInt(document.getElementById('anomaly-select').value, 10) || 0;
+      document.getElementById('anom-cause').textContent = anomalyPlaybook[idx].cause;
+      document.getElementById('anom-fix').textContent = anomalyPlaybook[idx].fix;
+    }
+
+    /* 5. Proposed Ph.D. Specific Aims & Reproducible Artifacts */
+    var phdAims = [
+      {
+        title: 'Aim 1: Dissecting Clonal Heterogeneity & Resistance Trajectories',
+        body: '<strong>Hypothesis:</strong> Subclonal copy-number alterations and co-occurring driver mutations pre-exist at low VAF (&lt;5%) prior to targeted therapy and govern acquired resistance. <strong>Approach:</strong> Integrate multi-region WES/RNA-seq cohorts using phylogenetic inference to map evolutionary bottlenecks.',
+        metric: 'Expected Deliverable: Open-source clonal evolution benchmark & ranked resistance biomarkers.'
+      },
+      {
+        title: 'Aim 2: Multi-Modal Deep Learning for Therapeutic Stratification',
+        body: '<strong>Hypothesis:</strong> Combining somatic mutation profiles with non-linear network topology and longitudinal clinical signals improves treatment-response prediction over single-gene biomarkers. <strong>Approach:</strong> Train interpretable graph and recurrent architectures with strict external cohort validation.',
+        metric: 'Expected Deliverable: Containerized predictive model & interactive clinical query interface.'
+      }
+    ];
+
+    var artifactTexts = {
+      conda: 'name: oncobindu-env\nchannels: [conda-forge, bioconda]\ndependencies:\n  - python=3.11\n  - biopython=1.83\n  - scikit-learn=1.4\n  - pysam=0.22',
+      bibtex: '@misc{kanumuri2026oncobindu,\n  author = {Kanumuri, Hima Bindu},\n  title  = {OncoBindu: Computational Oncogenomics & Dry-Lab Pipelines},\n  year   = {2026},\n  url    = {https://oncobindu.com}\n}'
+    };
+
+    function switchAim(idx, btn) {
+      document.querySelectorAll('.aim-btn').forEach(function(b) {
+        b.style.background = '#f8fafc'; b.style.color = '#0f172a'; b.style.border = '1px solid #cbd5e1';
+      });
+      btn.style.background = '#0b5394'; btn.style.color = '#ffffff'; btn.style.border = '1.5px solid #0b5394';
+      document.getElementById('aim-title').textContent = phdAims[idx].title;
+      document.getElementById('aim-body').innerHTML = phdAims[idx].body;
+      document.getElementById('aim-metric').textContent = phdAims[idx].metric;
+    }
+
+    function switchArtifact(key, btn) {
+      document.querySelectorAll('.art-btn').forEach(function(b) {
+        b.style.background = '#f8fafc'; b.style.color = '#0f172a'; b.style.border = '1px solid #cbd5e1';
+      });
+      btn.style.background = '#008080'; btn.style.color = '#ffffff'; btn.style.border = '1.5px solid #008080';
+      document.getElementById('artifact-code').textContent = artifactTexts[key];
+    }
+
+    function copyArtifact(btn) {
+      var code = document.getElementById('artifact-code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var orig = btn.textContent;
+        btn.textContent = 'Copied to Clipboard!';
+        setTimeout(function() { btn.textContent = orig; }, 1800);
+      });
+    }
+
+    /* 6. Mutual Research Synergy & 1-Click PI Inquiry Pre-Fill */
+    var currentLabTrack = 0;
+    var labTracks = [
+      {
+        proof: 'Proven Track Record: NGS Variant QC • TCGA Survival Stratification • Wet-Lab Sanger R&D',
+        pitch: 'Ready to execute somatic mutation benchmarking, clonal VAF deconvolution, and multi-omics cohort analyses while bridging wet-lab sequencing mechanics with reproducible Python/R pipelines.',
+        draft: 'Hello Bindu,\n\nI reviewed your OncoBindu portfolio and would like to connect regarding Fall 2028 Ph.D. opportunities in cancer genomics and tumor evolution in our lab.'
+      },
+      {
+        proof: 'Proven Track Record: RNN Signal Modeling (Amity × IIIT Kottayam) • EEG Visibility Graph Networks',
+        pitch: 'Experienced in mapping complex non-linear biological time-series into graph topologies and recurrent neural architectures with strict leakage-free cross-validation.',
+        draft: 'Hello Bindu,\n\nYour work on recurrent neural networks and Visibility Graph biomarkers caught my attention. I would love to discuss potential Fall 2028 Ph.D. fit in our computational/ML group.'
+      },
+      {
+        proof: 'Proven Track Record: Actionable Gene Explorer (OncoKB Schema) • Full-Stack Web & Mobile Builds',
+        pitch: 'Capable of translating raw sequencing outputs into interactive browser dashboards and clinician-ready biomarker query tools that accelerate wet-lab and tumor board decisions.',
+    var volcanoGenes = {
+      MYC: { dir: 'Upregulated Oncogene', title: 'MYC (Proto-Oncogene Transcription Factor)', fc: 'log2FC: +2.84', fdr: 'FDR: 1.2e-9', desc: 'Strong transcriptional amplification driving cell-cycle progression, metabolic reprogramming, and ribosome biogenesis across aggressive tumor subtypes.', path: 'HALLMARK_MYC_TARGETS_V1 / G2M_CHECKPOINT', col: '#008080', bg: '#e6f4f4' },
+      VEGFA: { dir: 'Upregulated Angiogenic Driver', title: 'VEGFA (Vascular Endothelial Growth Factor A)', fc: 'log2FC: +2.15', fdr: 'FDR: 4.8e-7', desc: 'Promotes tumor neovascularization and hypoxic microenvironment adaptation; targetable via anti-angiogenic monoclonal antibodies.', path: 'HALLMARK_ANGIOGENESIS / HYPOXIA', col: '#008080', bg: '#e6f4f4' },
+      EGFR: { dir: 'Upregulated Receptor Tyrosine Kinase', title: 'EGFR (Epidermal Growth Factor Receptor)', fc: 'log2FC: +1.76', fdr: 'FDR: 3.1e-5', desc: 'Overexpression and activating kinase domain variants sustain downstream RAS-RAF-MEK and PI3K-AKT proliferative signaling.', path: 'HALLMARK_PI3K_AKT_MTOR_SIGNALING', col: '#008080', bg: '#e6f4f4' },
+      TP53: { dir: 'Downregulated Tumor Suppressor', title: 'TP53 (Tumor Protein p53)', fc: 'log2FC: -2.62', fdr: 'FDR: 2.9e-8', desc: 'Loss of p53 transcriptional activity abolishes DNA-damage-induced apoptosis and cell-cycle arrest, accelerating genomic instability.', path: 'HALLMARK_P53_PATHWAY / APOPTOSIS', col: '#0b5394', bg: '#e8f1fa' },
+      CDKN2A: { dir: 'Downregulated Cell-Cycle Brake', title: 'CDKN2A (p16INK4a / p14ARF)', fc: 'log2FC: -2.04', fdr: 'FDR: 1.7e-6', desc: 'Homozygous deletion or promoter hypermethylation removes CDK4/6 inhibition, driving unchecked G1-to-S phase transition.', path: 'HALLMARK_E2F_TARGETS / CELL_CYCLE', col: '#0b5394', bg: '#e8f1fa' },
+      BRCA1: { dir: 'Downregulated DNA Repair Factor', title: 'BRCA1 (DNA Repair Associated)', fc: 'log2FC: -1.58', fdr: 'FDR: 6.4e-5', desc: 'Reduced homologous recombination repair capacity sensitizes tumor cells to PARP inhibition and platinum-based DNA crosslinkers.', path: 'HALLMARK_DNA_REPAIR / HR_DEFICIENCY', col: '#0b5394', bg: '#e8f1fa' }
+    };
+
+    function inspectVolcanoGene(sym) {
+      var g = volcanoGenes[sym];
+      if (!g) return;
+      var badge = document.getElementById('volc-dir');
+      badge.textContent = g.dir;
+      badge.style.color = g.col;
+      badge.style.background = g.bg;
+      document.getElementById('volc-gene').textContent = g.title;
+      document.getElementById('volc-fc').textContent = g.fc;
+      document.getElementById('volc-fdr').textContent = g.fdr;
+      document.getElementById('volc-desc').textContent = g.desc;
+      document.getElementById('volc-path').textContent = g.path;
+    }
+
   </script>
 </body>
 </html>
