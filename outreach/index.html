@@ -81,16 +81,20 @@
   // PASTE YOUR GOOGLE APPS SCRIPT /exec URL BELOW
   const API_URL = "https://script.google.com/macros/s/AKfycbxyOZyeqW7k_Daua-woRey8xMt0RwRCpP1I8G678K_11w6bNz26Op57U2Fj6lHbDs1KYg/exec";
   let ACTIVE_PIN = "";
-
-  async function apiCall(payload) {
+    async function apiCall(payload) {
     payload.pin = ACTIVE_PIN;
-    const res = await fetch(API_URL, {
-      method: "POST",
-      body: JSON.stringify(payload)
+    const params = new URLSearchParams();
+    for (const [key, val] of Object.entries(payload)) {
+      if (val !== undefined && val !== null) {
+        params.append(key, String(val));
+      }
+    }
+    const res = await fetch(`${API_URL}?${params.toString()}`, {
+      method: "GET",
+      redirect: "follow"
     });
     return await res.json();
   }
-
   async function unlockApp() {
     ACTIVE_PIN = document.getElementById("pinInput").value.trim();
     document.getElementById("lockMsg").textContent = "Connecting to Google Sheet...";
