@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OncoBindu | PI Outreach Workbench</title>
+  <style>
+    :root { --bg: #0b1120; --card: #111827; --border: #1f2937; --accent: #38bdf8; --text: #f3f4f6; --muted: #9ca3af; --ok: #10b981; --warn: #f59e0b; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    .container { max-width: 960px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 20px; }
+    h1 { font-size: 1.25rem; margin: 0; color: var(--accent); }
+    .badge { font-size: 0.75rem; padding: 4px 10px; border-radius: 999px; background: #1e293b; color: var(--accent); border: 1px solid #334155; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    input, select, textarea { width: 100%; padding: 10px; margin: 6px 0 12px; background: #0f172a; border: 1px solid var(--border); color: var(--text); border-radius: 8px; font-size: 0.95rem; }
+    button { background: var(--accent); color: #0b1120; font-weight: 600; border: none; padding: 10px 14px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; margin-right: 6px; margin-top: 4px; }
+    button.secondary { background: #1e293b; color: var(--text); border: 1px solid #334155; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .pi-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+    .status { font-size: 0.8rem; font-weight: 600; color: var(--ok); }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+    .draft-preview { background: #090d16; padding: 10px; border-radius: 8px; font-size: 0.85rem; white-space: pre-wrap; margin-top: 10px; border: 1px solid var(--border); display: none; }
+    .hidden { display: none; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>OncoBindu | PI Outreach Engine</h1>
+      <div class="muted">Computational Oncology Lab Tracker &amp; Safe Gmail Drafts</div>
+    </div>
+    <a href="/" class="badge" style="text-decoration:none;">← OncoBindu.com</a>
+  </header>
+
+  <!-- PIN LOCK SCREEN -->
+  <div id="lockScreen" class="card" style="max-width:400px;margin:40px auto;">
+    <h3 style="margin-top:0;">Enter Researcher PIN</h3>
+    <p class="muted">Protected workspace for Hima Bindu Kanumuri. Emails are strictly saved to Gmail Drafts (never auto-sent).</p>
+    <input type="password" id="pinInput" placeholder="Enter PIN (e.g., 2028)" />
+    <button onclick="unlockApp()" style="width:100%;">Unlock Workbench</button>
+    <div id="lockMsg" class="muted" style="color:#f87171;margin-top:8px;"></div>
+  </div>
+
+  <!-- MAIN WORKBENCH -->
+  <div id="mainApp" class="hidden">
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div>
+        <span id="modeBadge" class="badge">Loading mode...</span>
+        <span id="countBadge" class="muted" style="margin-left:8px;"></span>
+      </div>
+      <div>
+        <button class="secondary" onclick="toggleAddForm()">+ Add New PI</button>
+        <button class="secondary" onclick="syncReplies(this)">↻ Sync Replies &amp; 10d Timer</button>
+      </div>
+    </div>
+
+    <!-- ADD NEW PI FORM -->
+    <div id="addForm" class="card hidden">
+      <h3 style="margin-top:0;">Add Target Principal Investigator</h3>
+      <div class="grid-2">
+        <input id="newProf" placeholder="Professor Name (e.g., Dr. Amit Dutt)" />
+        <input id="newInst" placeholder="University / Institute" />
+      </div>
+      <div class="grid-2">
+        <input id="newEmail" placeholder="Official PI Email" />
+        <select id="newRegion"><option value="India">India (May–Jul 2027 + 1-Yr Dissertation)</option><option value="International">International (Khorana / Mitacs / DAAD / Remote)</option></select>
+      </div>
+      <textarea id="newFocus" rows="2" placeholder="PI Research Focus / Key Lab Area"></textarea>
+      <button onclick="submitNewPI(this)">Save PI to Sheet</button>
+    </div>
+
+    <div id="piList"></div>
+  </div>
+</div>
+
+<script>
+  // PASTE YOUR GOOGLE APPS SCRIPT /exec URL BELOW
+  const API_URL = "https://script.google.com/macros/s/AKfycbxyOZyeqW7k_Daua-woRey8xMt0RwRCpP1I8G678K_11w6bNz26Op57U2Fj6lHbDs1KYg/exec";
+  let ACTIVE_PIN = "";
+
+  async function apiCall(payload) {
+    payload.pin = ACTIVE_PIN;
+    const res = await fetch(API_URL, {
+      method: "POST",
+      body: JSON.stringify(payload)
+    });
+    return await res.json();
+  }
+
+  async function unlockApp() {
+    ACTIVE_PIN = document.getElementById("pinInput").value.trim();
+    document.getElementById("lockMsg").textContent = "Connecting to Google Sheet...";
+    try {
+      const data = await apiCall({ action: "getRows" });
+      if (data.status !== "ok") {
+        document.getElementById("lockMsg").textContent = data.message || "Invalid PIN";
+        return;
+      }
+      document.getElementById("lockScreen").classList.add("hidden");
+      document.getElementById("mainApp").classList.remove("hidden");
+      renderDashboard(data);
+    } catch (e) {
+      document.getElementById("lockMsg").textContent = "Connection failed. Check API_URL.";
+    }
+  }
+
+  function renderDashboard(data) {
+    const badge = document.getElementById("modeBadge");
+    badge.textContent = data.safeTestMode ? "SANDBOX MODE (Drafts -> info@oncobindu.com)" : "LIVE MODE (Drafts -> Real PI Email)";
+    document.getElementById("countBadge").textContent = `${data.rows.length} PIs Tracked`;
+
+    const list = document.getElementById("piList");
+    list.innerHTML = data.rows.map(r => `
+      <div class="card">
+        <div class="pi-header">
+          <div>
+            <strong>${r.Professor_Name || ""}</strong> <span class="muted">(${r.Region || "India"})</span><br/>
+            <span class="muted">${r.University_or_Institute || ""} • ${r.PI_Email || "No email yet"}</span><br/>
+            <span class="muted" style="color:#38bdf8;">${r.Fit_Score_and_Angle || ""}</span>
+          </div>
+          <div class="status">${r.Outreach_Status || "Ready"}</div>
+        </div>
+        <div style="margin-top:10px;">
+          <button class="secondary" onclick="generateDraft(${r.rowNumber}, this)">✨ Generate / Refresh Draft</button>
+          <button onclick="pushGmail(${r.rowNumber}, 'initial', this)">✉️ Push to Gmail Drafts</button>
+          <button class="secondary" onclick="pushGmail(${r.rowNumber}, 'followup', this)">⏳ 10d Follow-Up Draft</button>
+          <button class="secondary" onclick="togglePreview(${r.rowNumber})">👁️ Preview Text</button>
+        </div>
+        <div id="prev-${r.rowNumber}" class="draft-preview"><strong>Subject:</strong> ${r.Subject_Line || "(Not generated)"}\n\n${r.Generated_Email || ""}\n\n--- 10-Day Follow-Up ---\n${r.Follow_Up_Draft || "(Not generated)"}</div>
+      </div>
+    `).join("");
+  }
+
+  function togglePreview(row) {
+    const el = document.getElementById("prev-" + row);
+    el.style.display = el.style.display === "block" ? "none" : "block";
+  }
+
+  function toggleAddForm() {
+    document.getElementById("addForm").classList.toggle("hidden");
+  }
+
+  async function submitNewPI(btn) {
+    btn.disabled = true;
+    const res = await apiCall({
+      action: "addPI",
+      name: document.getElementById("newProf").value,
+      institute: document.getElementById("newInst").value,
+      email: document.getElementById("newEmail").value,
+      region: document.getElementById("newRegion").value,
+      focus: document.getElementById("newFocus").value
+    });
+    alert(res.result?.message || res.message);
+    unlockApp();
+    btn.disabled = false;
+  }
+
+  async function generateDraft(row, btn) {
+    btn.disabled = true; btn.textContent = "Generating...";
+    const res = await apiCall({ action: "generateDraft", row });
+    if (res.status === "ok") { alert("Draft & Fit Score updated!"); unlockApp(); }
+    else { alert("Error: " + res.message); }
+    btn.disabled = false;
+  }
+
+  async function pushGmail(row, type, btn) {
+    btn.disabled = true; btn.textContent = "Saving Draft...";
+    const res = await apiCall({ action: "createGmailDraft", row, type });
+    if (res.status === "ok") {
+      alert(`Saved to Gmail Drafts!\nTo: ${res.result.to}\nCV: ${res.result.cvStatus}`);
+      unlockApp();
+    } else { alert("Error: " + res.message); }
+    btn.disabled = false;
+  }
+
+  async function syncReplies(btn) {
+    btn.disabled = true; btn.textContent = "Syncing...";
+    const res = await apiCall({ action: "syncReplies" });
+    if (res.status === "ok") {
+      alert(`Sync Complete!\nReplies: ${res.summary.replies} | Due for 10d Follow-Up: ${res.summary.dueFollowUps}`);
+      unlockApp();
+    } else { alert("Error: " + res.message); }
+    btn.disabled = false;
+  }
+</script>
+</body>
+</html>
