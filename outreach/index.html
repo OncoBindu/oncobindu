@@ -9,7 +9,7 @@
     :root { --bg: #0b1120; --card: #111827; --border: #1f2937; --accent: #38bdf8; --text: #f3f4f6; --muted: #9ca3af; --ok: #10b981; --warn: #f59e0b; }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; }
-    .container { max-width: 1020px; margin: 0 auto; }
+    .container { max-width: 1040px; margin: 0 auto; }
     header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; }
     h1 { font-size: 1.15rem; margin: 0; color: var(--accent); }
     .badge { font-size: 0.72rem; padding: 3px 9px; border-radius: 999px; background: #1e293b; color: var(--accent); border: 1px solid #334155; display: inline-block; }
@@ -34,8 +34,8 @@
 <div class="container">
   <header>
     <div>
-      <h1>OncoBindu | Researcher Workbench v2.1</h1>
-      <div class="muted">Live Keyword/Lab Discovery • Deliverability Check • Safe Gmail Drafts</div>
+      <h1>OncoBindu | Researcher Workbench v2.2</h1>
+      <div class="muted">Grant-Heavy Lab Search • Deliverability &amp; Decision Strip • Offer Evaluator</div>
     </div>
     <a id="gmailDraftsLink" href="#" target="_blank" class="badge" style="text-decoration:none;">↗ Open Gmail Drafts</a>
   </header>
@@ -59,13 +59,17 @@
           <button onclick="fillAllBlank(this)">⚡ Auto-Fill Blank Rows</button>
           <button class="secondary" onclick="togglePanel('bioPanel')">📋 Smart Paste Bio</button>
           <button class="secondary" onclick="togglePanel('addForm')">+ Manual PI</button>
+          <button class="secondary" onclick="togglePanel('evalPanel')">⚖️ Offer &amp; Budget Evaluator</button>
           <button class="secondary" onclick="syncReplies(this)">↻ Sync Replies</button>
           <button class="secondary" onclick="downloadCSV()">📥 Backup CSV</button>
+          <button class="secondary" style="color:#f87171;border-color:#7f1d1d;" onclick="openBulkCleanup(this)">🧹 Bulk Cleanup</button>
         </div>
       </div>
 
       <div style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px;">
         <button class="secondary active-pill" onclick="setFilter('ALL', this)">All Labs</button>
+        <button class="secondary" onclick="setFilter('TOP_PRIORITY', this)">🟢 Top Priority</button>
+        <button class="secondary" onclick="setFilter('HIGH_FIT', this)">⭐ High Fit (8+)</button>
         <button class="secondary" onclick="setFilter('NEEDS_DRAFT', this)">Needs Draft</button>
         <button class="secondary" onclick="setFilter('READY', this)">Ready / In Drafts</button>
         <button class="secondary" onclick="setFilter('FOLLOWUP', this)">Follow-Up Due</button>
@@ -78,18 +82,22 @@
       <p class="muted">Enter any research keyword and optional target lab/university — matching active PIs &amp; emails will be saved straight into your Google Sheet.</p>
       <div class="grid-2">
         <input id="discTopic" placeholder="Keyword (e.g., somatic variant calling, single-cell, TCGA)" />
-        <input id="discLab" placeholder="Target Lab / Institute (optional, e.g., ACTREC, IISc, Broad)" />
+        <input id="discLab" placeholder="Target Lab / Institute (optional, e.g., ACTREC, IISc, Broad, Toronto, Tokyo)" />
       </div>
       <div class="grid-2">
         <select id="discRegion">
           <option value="India">India Labs</option>
-          <option value="International">International Labs (US / UK / EU / Singapore)</option>
+          <option value="International">International Labs (All Global: US / Canada / UK / EU / Japan / Australia / Singapore)</option>
         </select>
         <select id="discCount">
           <option value="5">Add up to 5 new PIs</option>
           <option value="10">Add up to 10 new PIs</option>
         </select>
       </div>
+      <label class="muted" style="display:flex;align-items:center;gap:8px;margin-bottom:10px;cursor:pointer;">
+        <input type="checkbox" id="discGrantsOnly" checked style="width:auto;margin:0;" />
+        Prioritize Heavy-Grant Funded Labs Only (NIH / DBT-Wellcome / ANRF / ERC / AMED)
+      </label>
       <button onclick="runLiveDiscovery(this)">Search &amp; Populate Google Sheet</button>
     </div>
 
@@ -116,11 +124,52 @@
       <textarea id="newFocus" rows="2" placeholder="PI Research Focus / Key Lab Area"></textarea>
       <button onclick="submitNewPI(this)">Save PI to Sheet</button>
     </div>
+    <div id="evalPanel" class="card hidden">
+      <h3 style="margin-top:0;">⚖️ Offer, Stipend &amp; Ph.D.-Timeline Evaluator (2027 → Fall 2028)</h3>
+      <p class="muted">Verify stipend, WFH flexibility, 2-week exam break, and Oct–Nov 2027 Ph.D. application protection before accepting.</p>
+      <div class="grid-2">
+        <input id="evLab" placeholder="Lab & Institute (e.g., Dutt Lab @ ACTREC vs CCMB)" />
+        <select id="evMode">
+          <option value="HYBRID">Hybrid: 8–10w On-Site Summer + WFH/Remote Sem 7–8 (Ideal)</option>
+          <option value="WFH">100% Work-From-Home / Remote Computational Collaboration</option>
+          <option value="HYD">Hyderabad Local (Zero Rent, Check Commute / Hybrid WFH Days)</option>
+          <option value="OUT_HOSTEL">Outstation Full-Time + Campus Hostel Provided</option>
+          <option value="OUT_PG">Outstation Full-Time + Private PG/Rent Required</option>
+        </select>
+      </div>
+      <div class="grid-2">
+        <input id="evStipend" type="number" placeholder="Monthly Stipend Offered (₹, enter 0 if unpaid)" />
+        <input id="evCost" type="number" placeholder="Est. Monthly Rent + Travel + Food (₹)" />
+      </div>
+      <div class="grid-2">
+        <select id="evExamLeave">
+          <option value="10">✅ 2-Week University Exam Vacation Agreed</option>
+          <option value="4">⚠️ No Clear Exam Leave Policy Yet (Must Confirm)</option>
+        </select>
+        <select id="evPhdWindow">
+          <option value="10">✅ Flexible Hours in Oct–Nov 2027 for Fall 2028 Ph.D. Apps</option>
+          <option value="4">⚠️ Rigid 6-Day Lab Hours During Oct–Nov 2027 App Crunch</option>
+        </select>
+      </div>
+      <div class="grid-2">
+        <select id="evMentorship">
+          <option value="10">Direct Weekly PI Mentorship + Oct 2027 Preprint/Repo</option>
+          <option value="6">Postdoc-Led / Embargoed Clinical Pipeline</option>
+        </select>
+        <select id="evCompute">
+          <option value="10">VPN / SSH Cluster Access Confirmed for WFH</option>
+          <option value="6">On-Premise Workstation Only (Limits WFH)</option>
+        </select>
+      </div>
+      <button onclick="evaluateOffer()">Score Offer &amp; Check Guardrails</button>
+      <div id="evResult" class="asset-box" style="margin-top:12px;"></div>
+    </div>
 
     <div id="piList"></div>
   </div>
 </div>
-  <script>
+
+<script>
   const API_URL = "https://script.google.com/macros/s/AKfycbymnizSC9u1ZFUS0YeHZolWZTMpZ9BAtWBmCZOt32u7ZKfvPTuQrZ_YpI8VM9nJ0KMVwQ/exec";
   document.getElementById("gmailDraftsLink").href = ["https://", "mail", ".", "google", ".", "com", "/mail/#drafts"].join("");
   let ACTIVE_PIN = "";
@@ -175,6 +224,11 @@
   function renderList() {
     const filtered = ALL_ROWS.filter(r => {
       const st = String(r.Outreach_Status || "").toLowerCase();
+      if (CURRENT_FILTER === "TOP_PRIORITY") return String(r.Quick_Decision_Signals || "").includes("TOP PRIORITY");
+      if (CURRENT_FILTER === "HIGH_FIT") {
+        const m = String(r.Fit_Score_and_Angle || "").match(/^(\d+)\s*\/\s*10/);
+        return m ? Number(m[1]) >= 8 : false;
+      }
       if (CURRENT_FILTER === "NEEDS_DRAFT") return !r.Generated_Email;
       if (CURRENT_FILTER === "READY") return Boolean(r.Generated_Email) && !st.includes("replied");
       if (CURRENT_FILTER === "FOLLOWUP") return st.includes("due");
@@ -189,16 +243,24 @@
       const wc = countWords(r.Generated_Email);
       const wcBadge = wc ? `<span class="badge ${wc >= 150 && wc <= 205 ? 'ok' : 'warn'}">${wc} words</span>` : "";
       const mxBadge = r.Email_MX_Status ? `<span class="badge ${String(r.Email_MX_Status).includes('Verified') ? 'ok' : 'warn'}">${r.Email_MX_Status}</span>` : "";
+      const grantBadge = r.Grant_Funding_Signal && String(r.Grant_Funding_Signal).includes("💰")
+        ? `<span class="badge ok">${r.Grant_Funding_Signal}</span>` : "";
       const isReplied = String(r.Outreach_Status || "").toLowerCase().includes("replied");
+      const safeName = (r.Professor_Name || "").replace(/'/g, "\\'");
 
       return `
       <div class="card">
         <div class="pi-header">
           <div>
-            <strong>${r.Professor_Name || ""}</strong> <span class="muted">(${r.Region || "India"})</span> ${wcBadge} ${mxBadge}<br/>
+            <strong>${r.Professor_Name || ""}</strong> <span class="muted">(${r.Region || "India"})</span> ${wcBadge} ${mxBadge} ${grantBadge}<br/>
             <span class="muted">${r.University_or_Institute || ""} • <b>${r.PI_Email || "No email yet"}</b></span><br/>
             <span class="muted" style="color:#38bdf8;">${r.Fit_Score_and_Angle || ""}</span><br/>
             <span class="muted">🕒 Best Send: ${r.Optimal_Send_IST || "Tue–Thu 8:30 AM IST"}</span>
+            <div style="margin-top:6px;">
+              ${(r.Quick_Decision_Signals || "").split("•").filter(Boolean).map(tag =>
+                `<span class="badge ${tag.includes('TOP PRIORITY') || tag.includes('Mid-Size') || tag.includes('Hyderabad') ? 'ok' : ''}" style="margin-right:4px;margin-bottom:3px;">${tag.trim()}</span>`
+              ).join("")}
+            </div>
           </div>
           <div class="badge ok">${r.Outreach_Status || "Ready"}</div>
         </div>
@@ -211,14 +273,15 @@
           <button class="secondary" onclick="fetchAsset(${r.rowNumber}, 'interview', this)">🎯 Interview Prep</button>
           <button class="secondary" onclick="fetchAsset(${r.rowNumber}, 'sop', this)">📄 250w Portal SOP</button>
           <button class="secondary" onclick="fetchAsset(${r.rowNumber}, 'peer', this)">🤝 Peer Note</button>
+          <button class="secondary" style="color:#f87171;" onclick="deleteSinglePI(${r.rowNumber}, '${safeName}', this)">🗑️</button>
         </div>
 
         ${isReplied ? `
         <div class="asset-box" style="display:block;border-left-color:#10b981;">
-          <strong>🎉 PI Replied! Quick Post-Reply Checklist:</strong><br/>
+          <strong>🎉 PI Replied! Post-Reply &amp; Guardrail Checklist:</strong><br/>
           1. Reply within 4h with 3 IST/local Zoom slots.<br/>
-          2. Confirm Amity University Dean's NOC readiness (May–Jul 2027 + 1-yr dissertation).<br/>
-          3. Request formal invitation letter for NOC &amp; visiting hostel accommodation.
+          2. Align on Hybrid/WFH Sem 7–8 continuity, ~2-week Amity exam leave, and Oct–Nov 2027 Ph.D. app bandwidth.<br/>
+          3. Request formal invitation letter for Amity Dean's NOC &amp; visiting hostel housing.
         </div>` : ""}
 
         <div id="asset-${r.rowNumber}" class="asset-box"></div>
@@ -246,16 +309,48 @@
     document.getElementById(id).classList.toggle("hidden");
   }
 
+  function evaluateOffer() {
+    const lab = document.getElementById("evLab").value.trim() || "Target Lab";
+    const mode = document.getElementById("evMode").value;
+    const stipend = Number(document.getElementById("evStipend").value || 0);
+    const cost = Number(document.getElementById("evCost").value || 0);
+    const examLeave = Number(document.getElementById("evExamLeave").value);
+    const phdWindow = Number(document.getElementById("evPhdWindow").value);
+    const mentor = Number(document.getElementById("evMentorship").value);
+    const compute = Number(document.getElementById("evCompute").value);
+
+    const netMonthly = stipend - cost;
+    const budgetScore = netMonthly >= 0 ? 10 : (netMonthly >= -10000 ? 7 : 4);
+    const wfhBonus = (mode === "HYBRID" || mode === "WFH" || mode === "HYD") ? 10 : 6;
+    const totalScore = Math.round(((examLeave + phdWindow + mentor + compute + budgetScore + wfhBonus) / 60) * 100);
+
+    const guardrails = [];
+    if (stipend === 0) guardrails.push("• Stipend Check: Politely ask if grant funds allow a Visiting/Project Intern stipend (especially for the 1-year Sem 7–8 extension).");
+    if (mode === "OUT_PG" || mode === "OUT_HOSTEL") guardrails.push("• WFH Transition: Propose 8–10 weeks on-site in May–Jul 2027, then switching to WFH/Remote from Hyderabad for Sem 7–8.");
+    if (examLeave < 10) guardrails.push("• Exam Protection: Confirm at least 2 weeks of exam leave during Amity University semester exams.");
+    if (phdWindow < 10) guardrails.push("• Fall 2028 Ph.D. Protection: Block lighter WFH hours during Oct–Nov 2027 so SOPs, LORs, and U.S. Ph.D. applications are never rushed.");
+    if (compute < 10) guardrails.push("• Remote Compute: Confirm SSH/VPN server access in Week 1 so WFH runs smoothly.");
+
+    const box = document.getElementById("evResult");
+    box.style.display = "block";
+    box.textContent =
+      `📊 ${lab} — Strategic Fit: ${totalScore}/100\n` +
+      `💰 Monthly Net: ₹${netMonthly.toLocaleString()} (Stipend ₹${stipend.toLocaleString()} − Cost ₹${cost.toLocaleString()})\n` +
+      `✅ Verdict: ${totalScore >= 82 ? "GREEN LIGHT — Protects finances, exams & Fall 2028 Ph.D. apps." : (totalScore >= 65 ? "NEGOTIATE TERMS — Confirm the items below before signing." : "HIGH RISK — Insist on WFH/Hybrid + exam/Ph.D. app flexibility.")}\n\n` +
+      (guardrails.length ? `🛡️ Terms to Confirm With PI:\n${guardrails.join("\n")}` : "🎉 All stipend, WFH, exam-leave & Ph.D. timeline guardrails are satisfied!");
+  }
+
   async function runLiveDiscovery(btn) {
     const topic = document.getElementById("discTopic").value.trim();
     const lab = document.getElementById("discLab").value.trim();
     const region = document.getElementById("discRegion").value;
     const count = document.getElementById("discCount").value;
+    const grantsOnly = document.getElementById("discGrantsOnly").checked;
     if (!topic && !lab) { alert("Enter at least a keyword or target lab name."); return; }
 
     btn.disabled = true; btn.textContent = "Searching & Populating Sheet...";
     try {
-      const res = await apiCall({ action: "discoverPIs", topic, lab, region, count });
+      const res = await apiCall({ action: "discoverPIs", topic, lab, region, count, grantsOnly });
       alert(res.status === "ok" ? `${res.result.message}\n\n${res.result.addedList.join("\n")}` : ("Error: " + res.message));
       await unlockApp();
     } catch (e) {
@@ -351,6 +446,32 @@
     btn.disabled = false;
   }
 
+  async function deleteSinglePI(row, name, btn) {
+    if (!confirm(`Remove ${name} from your Google Sheet?`)) return;
+    btn.disabled = true;
+    const res = await apiCall({ action: "deleteRow", row });
+    if (res.status === "ok") await unlockApp();
+    else { alert("Error: " + res.message); btn.disabled = false; }
+  }
+
+  async function openBulkCleanup(btn) {
+    const choice = prompt(
+      "Enter cleanup option number:\n" +
+      "1 = Remove Low Fit (< 8/10)\n" +
+      "2 = Remove Bounced Emails\n" +
+      "3 = Remove Rows Missing Email Address"
+    );
+    const modeMap = { "1": "LOW_FIT", "2": "BOUNCED", "3": "NO_EMAIL" };
+    const mode = modeMap[String(choice || "").trim()];
+    if (!mode) return;
+
+    btn.disabled = true; btn.textContent = "Cleaning...";
+    const res = await apiCall({ action: "bulkCleanup", mode });
+    alert(res.status === "ok" ? res.result.message : ("Error: " + res.message));
+    await unlockApp();
+    btn.disabled = false; btn.textContent = "🧹 Bulk Cleanup";
+  }
+
   function downloadCSV() {
     if (!ALL_ROWS.length) return;
     const keys = Object.keys(ALL_ROWS[0]).filter(k => k !== "rowNumber");
@@ -366,5 +487,3 @@
 </script>
 </body>
 </html>
-
-    
