@@ -3,62 +3,103 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OncoBindu | PI Outreach Workbench</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Private Access | OncoBindu</title>
   <style>
     :root { --bg: #0b1120; --card: #111827; --border: #1f2937; --accent: #38bdf8; --text: #f3f4f6; --muted: #9ca3af; --ok: #10b981; --warn: #f59e0b; }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .container { max-width: 960px; margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 20px; }
-    h1 { font-size: 1.25rem; margin: 0; color: var(--accent); }
-    .badge { font-size: 0.75rem; padding: 4px 10px; border-radius: 999px; background: #1e293b; color: var(--accent); border: 1px solid #334155; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
-    input, select, textarea { width: 100%; padding: 10px; margin: 6px 0 12px; background: #0f172a; border: 1px solid var(--border); color: var(--text); border-radius: 8px; font-size: 0.95rem; }
-    button { background: var(--accent); color: #0b1120; font-weight: 600; border: none; padding: 10px 14px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; margin-right: 6px; margin-top: 4px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; }
+    .container { max-width: 1020px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; }
+    h1 { font-size: 1.15rem; margin: 0; color: var(--accent); }
+    .badge { font-size: 0.72rem; padding: 3px 9px; border-radius: 999px; background: #1e293b; color: var(--accent); border: 1px solid #334155; display: inline-block; }
+    .badge.ok { color: var(--ok); border-color: #065f46; }
+    .badge.warn { color: var(--warn); border-color: #78350f; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 15px; margin-bottom: 14px; }
+    input, select, textarea { width: 100%; padding: 9px; margin: 5px 0 10px; background: #0f172a; border: 1px solid var(--border); color: var(--text); border-radius: 8px; font-size: 0.9rem; }
+    button { background: var(--accent); color: #0b1120; font-weight: 600; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 0.84rem; margin-right: 5px; margin-top: 5px; }
     button.secondary { background: #1e293b; color: var(--text); border: 1px solid #334155; }
+    button.active-pill { background: var(--accent); color: #0b1120; }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
     .pi-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
-    .status { font-size: 0.8rem; font-weight: 600; color: var(--ok); }
-    .muted { color: var(--muted); font-size: 0.85rem; }
-    .draft-preview { background: #090d16; padding: 10px; border-radius: 8px; font-size: 0.85rem; white-space: pre-wrap; margin-top: 10px; border: 1px solid var(--border); display: none; }
+    .muted { color: var(--muted); font-size: 0.82rem; }
+    .editor-box { background: #090d16; padding: 12px; border-radius: 8px; margin-top: 10px; border: 1px solid var(--border); display: none; }
+    .asset-box { background: #0f172a; padding: 10px; border-radius: 8px; font-size: 0.84rem; white-space: pre-wrap; margin-top: 8px; border-left: 3px solid var(--accent); display: none; }
     .hidden { display: none; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
 <div class="container">
   <header>
     <div>
-      <h1>OncoBindu | PI Outreach Engine</h1>
-      <div class="muted">Computational Oncology Lab Tracker &amp; Safe Gmail Drafts</div>
+      <h1>OncoBindu | Researcher Workbench v2.1</h1>
+      <div class="muted">Live Keyword/Lab Discovery • Deliverability Check • Safe Gmail Drafts</div>
     </div>
-    <a href="/" class="badge" style="text-decoration:none;">← OncoBindu.com</a>
+    <a id="gmailDraftsLink" href="#" target="_blank" class="badge" style="text-decoration:none;">↗ Open Gmail Drafts</a>
   </header>
 
-  <!-- PIN LOCK SCREEN -->
-  <div id="lockScreen" class="card" style="max-width:400px;margin:40px auto;">
-    <h3 style="margin-top:0;">Enter Researcher PIN</h3>
-    <p class="muted">Protected workspace for Hima Bindu Kanumuri. Emails are strictly saved to Gmail Drafts (never auto-sent).</p>
-    <input type="password" id="pinInput" placeholder="Enter PIN (e.g., 2028)" />
-    <button onclick="unlockApp()" style="width:100%;">Unlock Workbench</button>
+  <div id="lockScreen" class="card" style="max-width:360px;margin:60px auto;">
+    <h3 style="margin-top:0;">Restricted Access</h3>
+    <input type="password" id="pinInput" placeholder="Enter Access PIN" onkeydown="if(event.key==='Enter')unlockApp()" />
+    <button onclick="unlockApp()" style="width:100%;">Continue</button>
     <div id="lockMsg" class="muted" style="color:#f87171;margin-top:8px;"></div>
   </div>
 
-  <!-- MAIN WORKBENCH -->
   <div id="mainApp" class="hidden">
-    <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-      <div>
-        <span id="modeBadge" class="badge">Loading mode...</span>
-        <span id="countBadge" class="muted" style="margin-left:8px;"></span>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div>
+          <span id="modeBadge" class="badge">Loading...</span>
+          <span id="countBadge" class="muted" style="margin-left:8px;"></span>
+        </div>
+        <div>
+          <button onclick="togglePanel('discoverPanel')">🔍 Search Keyword &amp; Lab</button>
+          <button onclick="fillAllBlank(this)">⚡ Auto-Fill Blank Rows</button>
+          <button class="secondary" onclick="togglePanel('bioPanel')">📋 Smart Paste Bio</button>
+          <button class="secondary" onclick="togglePanel('addForm')">+ Manual PI</button>
+          <button class="secondary" onclick="syncReplies(this)">↻ Sync Replies</button>
+          <button class="secondary" onclick="downloadCSV()">📥 Backup CSV</button>
+        </div>
       </div>
-      <div>
-        <button class="secondary" onclick="toggleAddForm()">+ Add New PI</button>
-        <button class="secondary" onclick="syncReplies(this)">↻ Sync Replies &amp; 10d Timer</button>
+
+      <div style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px;">
+        <button class="secondary active-pill" onclick="setFilter('ALL', this)">All Labs</button>
+        <button class="secondary" onclick="setFilter('NEEDS_DRAFT', this)">Needs Draft</button>
+        <button class="secondary" onclick="setFilter('READY', this)">Ready / In Drafts</button>
+        <button class="secondary" onclick="setFilter('FOLLOWUP', this)">Follow-Up Due</button>
+        <button class="secondary" onclick="setFilter('REPLIED', this)">Replied!</button>
       </div>
     </div>
 
-    <!-- ADD NEW PI FORM -->
+    <div id="discoverPanel" class="card hidden">
+      <h3 style="margin-top:0;">🔍 On-the-Fly PI Search (Keyword + Lab / Institute)</h3>
+      <p class="muted">Enter any research keyword and optional target lab/university — matching active PIs &amp; emails will be saved straight into your Google Sheet.</p>
+      <div class="grid-2">
+        <input id="discTopic" placeholder="Keyword (e.g., somatic variant calling, single-cell, TCGA)" />
+        <input id="discLab" placeholder="Target Lab / Institute (optional, e.g., ACTREC, IISc, Broad)" />
+      </div>
+      <div class="grid-2">
+        <select id="discRegion">
+          <option value="India">India Labs</option>
+          <option value="International">International Labs (US / UK / EU / Singapore)</option>
+        </select>
+        <select id="discCount">
+          <option value="5">Add up to 5 new PIs</option>
+          <option value="10">Add up to 10 new PIs</option>
+        </select>
+      </div>
+      <button onclick="runLiveDiscovery(this)">Search &amp; Populate Google Sheet</button>
+    </div>
+
+    <div id="bioPanel" class="card hidden">
+      <h3 style="margin-top:0;">📋 Smart Paste Faculty Bio / Webpage</h3>
+      <p class="muted">Paste any professor's lab bio or PubMed snippet — AI extracts Name, Institute, Email, Region &amp; Focus automatically.</p>
+      <textarea id="bioInput" rows="4" placeholder="Paste faculty bio text here..."></textarea>
+      <button onclick="submitSmartBio(this)">Extract &amp; Add PI</button>
+    </div>
+
     <div id="addForm" class="card hidden">
       <h3 style="margin-top:0;">Add Target Principal Investigator</h3>
       <div class="grid-2">
@@ -66,8 +107,11 @@
         <input id="newInst" placeholder="University / Institute" />
       </div>
       <div class="grid-2">
-        <input id="newEmail" placeholder="Official PI Email" />
-        <select id="newRegion"><option value="India">India (May–Jul 2027 + 1-Yr Dissertation)</option><option value="International">International (Khorana / Mitacs / DAAD / Remote)</option></select>
+        <input id="newEmail" placeholder="Official PI Email (auto-searches Crossref if blank)" />
+        <select id="newRegion">
+          <option value="India">India (May–Jul 2027 + 1-Yr Dissertation)</option>
+          <option value="International">International (Khorana / Mitacs / DAAD / Remote)</option>
+        </select>
       </div>
       <textarea id="newFocus" rows="2" placeholder="PI Research Focus / Key Lab Area"></textarea>
       <button onclick="submitNewPI(this)">Save PI to Sheet</button>
@@ -76,76 +120,190 @@
     <div id="piList"></div>
   </div>
 </div>
-
-<script>
-  // PASTE YOUR GOOGLE APPS SCRIPT /exec URL BELOW
+  <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbymnizSC9u1ZFUS0YeHZolWZTMpZ9BAtWBmCZOt32u7ZKfvPTuQrZ_YpI8VM9nJ0KMVwQ/exec";
-    let ACTIVE_PIN = "";
-    async function apiCall(payload) {
+  document.getElementById("gmailDraftsLink").href = ["https://", "mail", ".", "google", ".", "com", "/mail/#drafts"].join("");
+  let ACTIVE_PIN = "";
+  let ALL_ROWS = [];
+  let CURRENT_FILTER = "ALL";
+
+  async function apiCall(payload) {
     payload.pin = ACTIVE_PIN;
     const params = new URLSearchParams();
     for (const [key, val] of Object.entries(payload)) {
-      if (val !== undefined && val !== null) {
-        params.append(key, String(val));
-      }
+      if (val !== undefined && val !== null) params.append(key, String(val));
     }
     const res = await fetch(`${API_URL}?${params.toString()}`, {
-      method: "GET",
-      redirect: "follow"
+      method: "GET", mode: "cors", credentials: "omit", redirect: "follow"
     });
     return await res.json();
   }
+
   async function unlockApp() {
     ACTIVE_PIN = document.getElementById("pinInput").value.trim();
-    document.getElementById("lockMsg").textContent = "Connecting to Google Sheet...";
+    const msgEl = document.getElementById("lockMsg");
+    msgEl.textContent = "Connecting...";
     try {
       const data = await apiCall({ action: "getRows" });
       if (data.status !== "ok") {
-        document.getElementById("lockMsg").textContent = data.message || "Invalid PIN";
+        msgEl.textContent = data.message || "Invalid PIN";
         return;
       }
+      ALL_ROWS = data.rows || [];
       document.getElementById("lockScreen").classList.add("hidden");
       document.getElementById("mainApp").classList.remove("hidden");
-      renderDashboard(data);
+      document.getElementById("modeBadge").textContent = data.safeTestMode
+        ? "SANDBOX MODE (Drafts -> info@oncobindu.com)"
+        : "LIVE MODE (Drafts -> Real PI Email)";
+      renderList();
     } catch (e) {
-      document.getElementById("lockMsg").textContent = "Connection failed. Check API_URL.";
+      msgEl.textContent = "Connection failed (" + e.message + ").";
     }
   }
 
-  function renderDashboard(data) {
-    const badge = document.getElementById("modeBadge");
-    badge.textContent = data.safeTestMode ? "SANDBOX MODE (Drafts -> info@oncobindu.com)" : "LIVE MODE (Drafts -> Real PI Email)";
-    document.getElementById("countBadge").textContent = `${data.rows.length} PIs Tracked`;
+  function setFilter(filter, btn) {
+    CURRENT_FILTER = filter;
+    document.querySelectorAll(".active-pill").forEach(b => b.classList.remove("active-pill"));
+    if (btn) btn.classList.add("active-pill");
+    renderList();
+  }
 
+  function countWords(str) {
+    return (str || "").trim().split(/\s+/).filter(Boolean).length;
+  }
+
+  function renderList() {
+    const filtered = ALL_ROWS.filter(r => {
+      const st = String(r.Outreach_Status || "").toLowerCase();
+      if (CURRENT_FILTER === "NEEDS_DRAFT") return !r.Generated_Email;
+      if (CURRENT_FILTER === "READY") return Boolean(r.Generated_Email) && !st.includes("replied");
+      if (CURRENT_FILTER === "FOLLOWUP") return st.includes("due");
+      if (CURRENT_FILTER === "REPLIED") return st.includes("replied");
+      return true;
+    });
+
+    document.getElementById("countBadge").textContent = `Showing ${filtered.length} of ${ALL_ROWS.length} PIs`;
     const list = document.getElementById("piList");
-    list.innerHTML = data.rows.map(r => `
+
+    list.innerHTML = filtered.map(r => {
+      const wc = countWords(r.Generated_Email);
+      const wcBadge = wc ? `<span class="badge ${wc >= 150 && wc <= 205 ? 'ok' : 'warn'}">${wc} words</span>` : "";
+      const mxBadge = r.Email_MX_Status ? `<span class="badge ${String(r.Email_MX_Status).includes('Verified') ? 'ok' : 'warn'}">${r.Email_MX_Status}</span>` : "";
+      const isReplied = String(r.Outreach_Status || "").toLowerCase().includes("replied");
+
+      return `
       <div class="card">
         <div class="pi-header">
           <div>
-            <strong>${r.Professor_Name || ""}</strong> <span class="muted">(${r.Region || "India"})</span><br/>
-            <span class="muted">${r.University_or_Institute || ""} • ${r.PI_Email || "No email yet"}</span><br/>
-            <span class="muted" style="color:#38bdf8;">${r.Fit_Score_and_Angle || ""}</span>
+            <strong>${r.Professor_Name || ""}</strong> <span class="muted">(${r.Region || "India"})</span> ${wcBadge} ${mxBadge}<br/>
+            <span class="muted">${r.University_or_Institute || ""} • <b>${r.PI_Email || "No email yet"}</b></span><br/>
+            <span class="muted" style="color:#38bdf8;">${r.Fit_Score_and_Angle || ""}</span><br/>
+            <span class="muted">🕒 Best Send: ${r.Optimal_Send_IST || "Tue–Thu 8:30 AM IST"}</span>
           </div>
-          <div class="status">${r.Outreach_Status || "Ready"}</div>
+          <div class="badge ok">${r.Outreach_Status || "Ready"}</div>
         </div>
-        <div style="margin-top:10px;">
-          <button class="secondary" onclick="generateDraft(${r.rowNumber}, this)">✨ Generate / Refresh Draft</button>
-          <button onclick="pushGmail(${r.rowNumber}, 'initial', this)">✉️ Push to Gmail Drafts</button>
-          <button class="secondary" onclick="pushGmail(${r.rowNumber}, 'followup', this)">⏳ 10d Follow-Up Draft</button>
-          <button class="secondary" onclick="togglePreview(${r.rowNumber})">👁️ Preview Text</button>
-        </div>
-        <div id="prev-${r.rowNumber}" class="draft-preview"><strong>Subject:</strong> ${r.Subject_Line || "(Not generated)"}\n\n${r.Generated_Email || ""}\n\n--- 10-Day Follow-Up ---\n${r.Follow_Up_Draft || "(Not generated)"}</div>
-      </div>
-    `).join("");
-  }
 
-  function togglePreview(row) {
-    const el = document.getElementById("prev-" + row);
+        <div style="margin-top:10px;">
+          <button class="secondary" onclick="generateDraft(${r.rowNumber}, this)">✨ Generate / Refresh</button>
+          <button onclick="pushGmail(${r.rowNumber}, 'initial', this)">✉️ Push Gmail Draft</button>
+          <button class="secondary" onclick="pushGmail(${r.rowNumber}, 'followup', this)">⏳ 10d Follow-Up</button>
+          <button class="secondary" onclick="toggleBox('edit-${r.rowNumber}')">✏️ Edit Draft</button>
+          <button class="secondary" onclick="fetchAsset(${r.rowNumber}, 'interview', this)">🎯 Interview Prep</button>
+          <button class="secondary" onclick="fetchAsset(${r.rowNumber}, 'sop', this)">📄 250w Portal SOP</button>
+          <button class="secondary" onclick="fetchAsset(${r.rowNumber}, 'peer', this)">🤝 Peer Note</button>
+        </div>
+
+        ${isReplied ? `
+        <div class="asset-box" style="display:block;border-left-color:#10b981;">
+          <strong>🎉 PI Replied! Quick Post-Reply Checklist:</strong><br/>
+          1. Reply within 4h with 3 IST/local Zoom slots.<br/>
+          2. Confirm Amity University Dean's NOC readiness (May–Jul 2027 + 1-yr dissertation).<br/>
+          3. Request formal invitation letter for NOC &amp; visiting hostel accommodation.
+        </div>` : ""}
+
+        <div id="asset-${r.rowNumber}" class="asset-box"></div>
+
+        <div id="edit-${r.rowNumber}" class="editor-box">
+          <label class="muted">PI Email Address</label>
+          <input id="inp-email-${r.rowNumber}" value="${r.PI_Email || ""}" />
+          <label class="muted">Subject Line</label>
+          <input id="inp-subj-${r.rowNumber}" value="${(r.Subject_Line || "").replace(/"/g, '&quot;')}" />
+          <label class="muted">Initial Email Body (<span id="wc-${r.rowNumber}">${wc}</span> words — target 160–195)</label>
+          <textarea id="inp-body-${r.rowNumber}" rows="8" oninput="document.getElementById('wc-${r.rowNumber}').textContent=countWords(this.value)">${r.Generated_Email || ""}</textarea>
+          <label class="muted">10-Day Follow-Up Draft</label>
+          <textarea id="inp-fu-${r.rowNumber}" rows="4">${r.Follow_Up_Draft || ""}</textarea>
+          <button onclick="saveEdits(${r.rowNumber}, this)">💾 Save Edits to Sheet</button>
+        </div>
+      </div>`;
+    }).join("");
+  }
+  function toggleBox(id) {
+    const el = document.getElementById(id);
     el.style.display = el.style.display === "block" ? "none" : "block";
   }
 
-  function toggleAddForm() {
-    document.getElementById("addForm").classList.toggle("hidden");
+  function togglePanel(id) {
+    document.getElementById(id).classList.toggle("hidden");
+  }
+
+  async function runLiveDiscovery(btn) {
+    const topic = document.getElementById("discTopic").value.trim();
+    const lab = document.getElementById("discLab").value.trim();
+    const region = document.getElementById("discRegion").value;
+    const count = document.getElementById("discCount").value;
+    if (!topic && !lab) { alert("Enter at least a keyword or target lab name."); return; }
+
+    btn.disabled = true; btn.textContent = "Searching & Populating Sheet...";
+    try {
+      const res = await apiCall({ action: "discoverPIs", topic, lab, region, count });
+      alert(res.status === "ok" ? `${res.result.message}\n\n${res.result.addedList.join("\n")}` : ("Error: " + res.message));
+      await unlockApp();
+    } catch (e) {
+      alert("Discovery error: " + e.message);
+    }
+    btn.disabled = false; btn.textContent = "Search & Populate Google Sheet";
+  }
+
+  async function saveEdits(row, btn) {
+    btn.disabled = true; btn.textContent = "Saving...";
+    const res = await apiCall({
+      action: "saveEdits",
+      row,
+      email: document.getElementById(`inp-email-${row}`).value,
+      subject: document.getElementById(`inp-subj-${row}`).value,
+      body: document.getElementById(`inp-body-${row}`).value,
+      followup: document.getElementById(`inp-fu-${row}`).value
+    });
+    alert(res.result?.message || res.message);
+    await unlockApp();
+    btn.disabled = false; btn.textContent = "💾 Save Edits to Sheet";
+  }
+
+  async function fetchAsset(row, kind, btn) {
+    const box = document.getElementById(`asset-${row}`);
+    btn.disabled = true;
+    box.style.display = "block";
+    box.textContent = "Generating " + kind + " brief...";
+    const res = await apiCall({ action: "extraBrief", row, kind });
+    box.textContent = res.status === "ok" ? res.result.text : ("Error: " + res.message);
+    btn.disabled = false;
+  }
+
+  async function fillAllBlank(btn) {
+    btn.disabled = true; btn.textContent = "Auto-Filling (Max 10)...";
+    const res = await apiCall({ action: "fillAllBlank" });
+    alert(res.status === "ok" ? res.result.message : ("Error: " + res.message));
+    await unlockApp();
+    btn.disabled = false; btn.textContent = "⚡ Auto-Fill Blank Rows";
+  }
+
+  async function submitSmartBio(btn) {
+    btn.disabled = true; btn.textContent = "Extracting...";
+    const res = await apiCall({ action: "parseBio", bio: document.getElementById("bioInput").value });
+    alert(res.status === "ok" ? res.result.message : ("Error: " + res.message));
+    document.getElementById("bioInput").value = "";
+    await unlockApp();
+    btn.disabled = false; btn.textContent = "Extract & Add PI";
   }
 
   async function submitNewPI(btn) {
@@ -159,14 +317,14 @@
       focus: document.getElementById("newFocus").value
     });
     alert(res.result?.message || res.message);
-    unlockApp();
+    await unlockApp();
     btn.disabled = false;
   }
 
   async function generateDraft(row, btn) {
     btn.disabled = true; btn.textContent = "Generating...";
     const res = await apiCall({ action: "generateDraft", row });
-    if (res.status === "ok") { alert("Draft & Fit Score updated!"); unlockApp(); }
+    if (res.status === "ok") { alert("Draft, MX Check & Fit Score updated!"); await unlockApp(); }
     else { alert("Error: " + res.message); }
     btn.disabled = false;
   }
@@ -175,8 +333,10 @@
     btn.disabled = true; btn.textContent = "Saving Draft...";
     const res = await apiCall({ action: "createGmailDraft", row, type });
     if (res.status === "ok") {
-      alert(`Saved to Gmail Drafts!\nTo: ${res.result.to}\nCV: ${res.result.cvStatus}`);
-      unlockApp();
+      let msg = `Saved to Gmail Drafts!\nTo: ${res.result.to}\nCV: ${res.result.cvStatus}`;
+      if (res.result.collisionNote) msg += `\n\n⚠️ ${res.result.collisionNote}`;
+      alert(msg);
+      await unlockApp();
     } else { alert("Error: " + res.message); }
     btn.disabled = false;
   }
@@ -186,10 +346,25 @@
     const res = await apiCall({ action: "syncReplies" });
     if (res.status === "ok") {
       alert(`Sync Complete!\nReplies: ${res.summary.replies} | Due for 10d Follow-Up: ${res.summary.dueFollowUps}`);
-      unlockApp();
+      await unlockApp();
     } else { alert("Error: " + res.message); }
     btn.disabled = false;
+  }
+
+  function downloadCSV() {
+    if (!ALL_ROWS.length) return;
+    const keys = Object.keys(ALL_ROWS[0]).filter(k => k !== "rowNumber");
+    const csv = [keys.join(",")].concat(
+      ALL_ROWS.map(r => keys.map(k => `"${String(r[k] || "").replace(/"/g, '""')}"`).join(","))
+    ).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `OncoBindu_Outreach_Backup_${new Date().toISOString().slice(0,10)}.csv`;
+    link.click();
   }
 </script>
 </body>
 </html>
+
+    
