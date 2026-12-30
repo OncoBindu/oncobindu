@@ -212,7 +212,8 @@
 </div>
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbymnizSC9u1ZFUS0YeHZolWZTMpZ9BAtWBmCZOt32u7ZKfvPTuQrZ_YpI8VM9nJ0KMVwQ/exec";
-  document.getElementById("gmailDraftsLink").href = ["https://", "mail", ".", "google", ".", "com", "/mail/#drafts"].join("");
+  const gLink = document.getElementById("gmailDraftsLink");
+  if (gLink) gLink.href = ["https://", "mail", ".", "google", ".", "com", "/mail/#drafts"].join("");
   let ACTIVE_PIN = "";
   let ALL_ROWS = [];
   let CURRENT_FILTER = "ALL";
