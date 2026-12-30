@@ -576,7 +576,6 @@
     await unlockApp();
     btn.disabled = false; btn.textContent = "🧹 Bulk Cleanup";
   }
-
   function downloadCSV() {
     if (!ALL_ROWS.length) return;
     const keys = Object.keys(ALL_ROWS[0]).filter(k => k !== "rowNumber");
@@ -591,7 +590,7 @@
   }
 
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("sw.js", { scope: "/outreach/" }).catch(() => {});
+    navigator.serviceWorker.register("/outreach/sw.js", { scope: "/outreach/" }).catch(() => {});
   }
 
   let deferredInstallPrompt = null;
@@ -610,34 +609,11 @@
       return;
     }
     alert(
-      "To install Bindu App on your Home Screen:\n\n" +
-      "• Android (Chrome): Tap the 3 dots (⋮) at top right → 'Install app' or 'Add to Home screen'.\n" +
-      "• iPhone (Safari): Tap Share (□↑) at bottom → 'Add to Home Screen'."
+      "Install Bindu App:\n\n" +
+      "• Android Chrome: Tap browser menu (⋮) → 'Install app' or 'Add to Home screen'.\n" +
+      "• iPhone Safari: Tap Share (□↑) → 'Add to Home Screen'."
     );
   }
-  if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("/outreach/sw.js", { scope: "/outreach/" }).catch(() => {});
-}
-
-let deferredInstallPrompt = null;
-window.addEventListener("beforeinstallprompt", (e) => {
-  e.preventDefault();
-  deferredInstallPrompt = e;
-});
-
-async function triggerPwaInstall() {
-  if (deferredInstallPrompt) {
-    deferredInstallPrompt.prompt();
-    await deferredInstallPrompt.userChoice;
-    deferredInstallPrompt = null;
-    return;
-  }
-  alert(
-    "Install Bindu App:\n\n" +
-    "• Android Chrome: Tap browser menu (⋮) → 'Install app' or 'Add to Home screen'.\n" +
-    "• iPhone Safari: Tap Share (□↑) → 'Add to Home Screen'."
-  );
-}
-</script>
+  </script>
 </body>
 </html>
