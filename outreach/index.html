@@ -69,6 +69,7 @@
           <button class="secondary" onclick="togglePanel('addForm')">+ Manual PI</button>
           <button class="secondary" onclick="openEvaluatorForRow('')">⚖️ Offer Evaluator</button>
           <button class="secondary" onclick="syncReplies(this)">↻ Sync Replies</button>
+          <button class="secondary" onclick="runEmailRecovery(this)">📧 Audit &amp; Fix Emails</button>
           <button class="secondary" onclick="downloadCSV()">📥 Backup CSV</button>
           <button class="secondary" style="color:#f87171;border-color:#7f1d1d;" onclick="openBulkCleanup(this)">🧹 Bulk Cleanup</button>
         </div>
@@ -553,7 +554,13 @@
     } else { alert("Error: " + res.message); }
     btn.disabled = false;
   }
-
+  async function runEmailRecovery(btn) {
+    btn.disabled = true; btn.textContent = "Auditing & Searching...";
+    const res = await apiCall({ action: "recoverEmails" });
+    alert(res.status === "ok" ? res.result.message : ("Error: " + res.message));
+    await unlockApp();
+    btn.disabled = false; btn.textContent = "📧 Audit & Fix Emails";
+  }
   async function deleteSinglePI(row, name, btn) {
     if (!confirm(`Remove ${name} from your Google Sheet?`)) return;
     btn.disabled = true;
