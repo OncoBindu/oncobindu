@@ -38,16 +38,16 @@
 <body>
 <div class="container">
   <header>
-    <div>
-      <h1>OncoBindu | Researcher Workbench</h1>
-      <div class="muted">Deliverability &amp; Decision Strip</div>
-       </div>
-    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-      <button id="installAppBtn" class="badge ok" style="cursor:pointer;" onclick="triggerPwaInstall()">📲 Install App</button>
-      <a href="/" class="badge" style="text-decoration:none;">← OncoBindu.com</a>
-      <a id="gmailDraftsLink" href="#" target="_blank" class="badge" style="text-decoration:none;">Drafts</a>
-    </div>
-  </header>
+  <div>
+    <h1>Bindu App</h1>
+    <div class="muted">Deliverability &amp; Decision Strip</div>
+  </div>
+  <div style="display:flex;gap:6px;align-items:center;">
+    <button id="installAppBtn" class="badge ok" style="cursor:pointer;" onclick="triggerPwaInstall()">📲 Install</button>
+    <a href="/" class="badge" style="text-decoration:none;">← Home</a>
+    <a id="gmailDraftsLink" href="#" target="_blank" class="badge" style="text-decoration:none;">Drafts</a>
+  </div>
+</header>
   <div id="lockScreen" class="card" style="max-width:360px;margin:60px auto;">
     <h3 style="margin-top:0;">Restricted Access</h3>
     <input type="password" id="pinInput" placeholder="Enter Access PIN" onkeydown="if(event.key==='Enter')unlockApp()" />
@@ -615,6 +615,29 @@
       "• iPhone (Safari): Tap Share (□↑) at bottom → 'Add to Home Screen'."
     );
   }
+  if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/outreach/sw.js", { scope: "/outreach/" }).catch(() => {});
+}
+
+let deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+});
+
+async function triggerPwaInstall() {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    return;
+  }
+  alert(
+    "Install Bindu App:\n\n" +
+    "• Android Chrome: Tap browser menu (⋮) → 'Install app' or 'Add to Home screen'.\n" +
+    "• iPhone Safari: Tap Share (□↑) → 'Add to Home Screen'."
+  );
+}
 </script>
 </body>
 </html>
