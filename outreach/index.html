@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Private Access | OncoBindu</title>
-  <link rel="manifest" href="manifest.json" />
+  <link id="dynManifest" rel="manifest" href="#" />
   <meta name="theme-color" content="#0b1120" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -42,12 +42,12 @@
       <h1>OncoBindu | Researcher Workbench</h1>
       <div class="muted">Deliverability &amp; Decision Strip</div>
     </div>
-    <div style="display:flex;gap:6px;align-items:center;">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+      <button id="installAppBtn" class="badge ok hidden" style="cursor:pointer;" onclick="triggerPwaInstall()">📲 Install App</button>
       <a href="/" class="badge" style="text-decoration:none;">← OncoBindu.com</a>
       <a id="gmailDraftsLink" href="#" target="_blank" class="badge" style="text-decoration:none;">Drafts</a>
     </div>
   </header>
-
   <div id="lockScreen" class="card" style="max-width:360px;margin:60px auto;">
     <h3 style="margin-top:0;">Restricted Access</h3>
     <input type="password" id="pinInput" placeholder="Enter Access PIN" onkeydown="if(event.key==='Enter')unlockApp()" />
@@ -576,7 +576,7 @@
     btn.disabled = false; btn.textContent = "🧹 Bulk Cleanup";
   }
 
-  function downloadCSV() {
+    function downloadCSV() {
     if (!ALL_ROWS.length) return;
     const keys = Object.keys(ALL_ROWS.at(0)).filter(k => k !== "rowNumber");
     const csv = [keys.join(",")].concat(
@@ -587,6 +587,58 @@
     link.href = URL.createObjectURL(blob);
     link.download = `OncoBindu_Outreach_Backup_${new Date().toISOString().slice(0,10)}.csv`;
     link.click();
+  }
+
+    (function buildPngManifest() {
+    const img = new Image();
+    img.src = "/icons/oncobindu.svg";
+    img.onload = () => {
+      const makePng = (size) => {
+        const c = document.createElement("canvas");
+        c.width = size; c.height = size;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#0b1120";
+        ctx.fillRect(0, 0, size, size);
+        ctx.drawImage(img, size * 0.15, size * 0.15, size * 0.7, size * 0.7);
+        return c.toDataURL("image/png");
+      };
+      const manifest = {
+        name: "OncoBindu Workbench",
+        short_name: "Bindu App",
+        start_url: location.origin + "/outreach/",
+        scope: location.origin + "/outreach/",
+        display: "standalone",
+        background_color: "#0b1120",
+        theme_color: "#0b1120",
+        icons: [
+          { src: makePng(192), sizes: "192x192", type: "image/png", purpose: "any maskable" },
+          { src: makePng(512), sizes: "512x512", type: "image/png", purpose: "any maskable" }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      const linkEl = document.getElementById("dynManifest");
+      if (linkEl) linkEl.href = URL.createObjectURL(blob);
+    };
+  })();
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js", { scope: "/outreach/" }).catch(() => {});
+  }
+
+  let deferredInstallPrompt = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    const btn = document.getElementById("installAppBtn");
+    if (btn) btn.classList.remove("hidden");
+  });
+
+  async function triggerPwaInstall() {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    document.getElementById("installAppBtn").classList.add("hidden");
   }
 </script>
 </body>
