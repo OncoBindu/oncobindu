@@ -478,13 +478,17 @@
     btn.disabled = false; btn.textContent = "💾 Save Edits to Sheet";
   }
 
-  async function fetchAsset(row, kind, btn) {
+   async function fetchAsset(row, kind, btn) {
     const box = document.getElementById(`asset-${row}`);
     btn.disabled = true;
     box.style.display = "block";
     box.textContent = "Generating " + kind + " brief...";
     const res = await apiCall({ action: "extraBrief", row, kind });
-    box.textContent = res.status === "ok" ? res.result.text : ("Error: " + res.message);
+    if (res.status === "ok") {
+      box.innerHTML = linkifyBrief(res.result.text);
+    } else {
+      box.textContent = "Error: " + res.message;
+    }
     btn.disabled = false;
   }
 
@@ -614,6 +618,17 @@
       "• iPhone Safari: Tap Share (□↑) → 'Add to Home Screen'."
     );
   }
+
+    function linkifyBrief(rawText) {
+    const safe = String(rawText || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+    return safe
+      .replace(/(https?:\/\/[^\s|<]+)/g, '<a href="$1" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:underline;">$1</a>')
+      .replace(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g, '<a href="mailto:$1" style="color:#10b981;text-decoration:underline;">$1</a>');
+  }
+
   </script>
 </body>
 </html>
