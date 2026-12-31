@@ -454,48 +454,90 @@ function renderCareerCommandStrip() {
     </div>
   `;
 }
-function injectOncoBinduPitch(rowNum) {
+function injectOncoBinduPitch(rowNum, modeOverride) {
   const r = ALL_ROWS.find(x => String(x.rowNumber) === String(rowNum));
   if (!r) return;
 
-  const context = `${r.PI_Research_Focus || ""} ${r.Core_Topics || ""} ${r.University_or_Institute || ""}`.toLowerCase();
+  const context = `${r.PI_Research_Focus || ""} ${r.Core_Topics || ""} ${r.University_or_Institute || ""} ${r.Top_CoAuthors_Lineage || ""}`.toLowerCase();
   const fit = analyzeBinduStrategicFit(r);
-  const lastName = String(r.Professor_Name || "Professor").replace(/Dr\.|Prof\./gi, "").trim().split(" ").pop();
+  const mode = modeOverride || (fit.isHyd ? "THESIS_14M" : "SUMMER_FAST");
+  const lastName = String(r.Professor_Name || "Professor").replace(/Dr\.|Prof\.|,?\s*Ph\.?D\.?/gi, "").trim().split(" ").pop();
 
-  let workbenchLine = "my interactive Actionable Oncogenomics Explorer & Consensus Somatic Variant Filter (https://oncobindu.com)";
-  let skillFocus = "somatic mutation benchmarking, clonal VAF deconvolution, and public multi-omics mining (TCGA/CPTAC/GEO)";
+  // 1. Match PI's scientific niche to Bindu's exact live OncoBindu module
+  let matchedModule = "Actionable Oncogenomics Explorer & Consensus Somatic Variant Filter";
+  let skillHook = "somatic variant benchmarking, clonal VAF deconvolution, and multi-omics cohort mining (TCGA/CPTAC/GEO)";
+  let starterDeliverable = "benchmarking somatic driver/resistance signatures or automating NGS variant-calling QC";
 
-  if (/sc-?rna|single-cell|spatial|tme|microenvironment|immune/.test(context)) {
-    workbenchLine = "my interactive scRNA-seq Tumor-Immune UMAP (Scanpy) & Spatial TME (Squidpy) Workbenches (https://oncobindu.com)";
-    skillFocus = "single-cell transcriptomic clustering, spatial neighborhood mapping, and marker deconvolution";
-  } else if (/deep learning|neural|graph|network|ai|machine learning|biomarker|signal/.test(context)) {
-    workbenchLine = "my Biomedical ML & Complex Network AI builds—including Visibility Graph topology & RNN sequence modeling (https://oncobindu.com)";
-    skillFocus = "graph-theoretic biomarker extraction, sequence modeling, and leakage-free ML validation";
-  } else if (/structural|crispr|sequence|motif|protein|evolution|phylogen/.test(context)) {
-    workbenchLine = "my automated DNA Sequence Analysis Suite & reproducible Python/Biopython QC pipelines (https://oncobindu.com)";
-    skillFocus = "sliding-window sequence profiling, motif discovery, and evolutionary/functional genomics";
+  if (/sc-?rna|single-cell|spatial|tme|microenvironment|immune|atlas/.test(context)) {
+    matchedModule = "scRNA-seq Tumor-Immune UMAP (Scanpy) & Spatial TME (Squidpy) Workbenches";
+    skillHook = "single-cell transcriptomic clustering (Scanpy), spatial neighborhood mapping (Squidpy), and cell-state deconvolution";
+    starterDeliverable = "building reproducible Scanpy/Squidpy single-cell or spatial analysis workflows on your sequencing datasets";
+  } else if (/deep learning|neural|graph|network|ai|machine learning|biomarker|signal|eeg/.test(context)) {
+    matchedModule = "Biomedical ML & Complex Network AI (Visibility Graph & RNN Architectures)";
+    skillHook = "deep sequence modeling (RNN/LSTM), graph-theoretic feature extraction, and leakage-free cross-validation";
+    starterDeliverable = "training and benchmarking interpretable ML or network-topology models on your omics or signal datasets";
+  } else if (/structural|crispr|sequence|motif|protein|evolution|phylogen|comparative/.test(context)) {
+    matchedModule = "DNA Sequence Analysis Suite & Reproducible Biopython QC Pipelines";
+    skillHook = "sliding-window sequence profiling, motif/ORF discovery, and comparative genomics in Python/R";
+    starterDeliverable = "automating sequence QC, functional motif annotation, or evolutionary benchmarking pipelines";
   }
 
-  const durationPitch = fit.isHyd
-    ? "a Summer 2027 dry-lab internship (May–July 2027) continuing directly into my 1-year B.Tech. Final Year Dissertation (July 2027 – May 2028) in Hyderabad"
-    : "a Summer 2027 computational research internship (May–July 2027, on-site or hybrid/remote) extending into my 2027–2028 B.Tech. dissertation";
+  // 2. Non-clinical safety clause (extra explicit if PI has clinical/IRB flags)
+  const dataClause = fit.isClinicalWarn
+    ? "To avoid any clinical/IRB data delays, I focus exclusively on non-clinical workflows—reproducible tool development, public consortium validation (TCGA/GEO/SRA), or de-identified benchmark datasets."
+    : "Working purely in dry-lab computational biology, I require zero wet-lab reagent or bench overhead and can contribute immediately using public cohorts (TCGA/GEO/SRA) or de-identified lab datasets.";
 
-  const subject = `B.Tech. Bioinformatics (3rd Yr) – Dry-Lab Computational Genomics Inquiry (Summer 2027 & Thesis)`;
+  // 3. Global co-author or institute-specific hook
+  const topicSnippet = r.Core_Topics ? String(r.Core_Topics).split(",")[0].trim() : "computational genomics";
+  const askSentence = mode === "THESIS_14M"
+    ? `I am writing to inquire about a **Summer 2027 computational internship (May–July 2027)** seamlessly extending into my **1-year B.Tech. Final Year Dissertation (July 2027 – May 2028)** in your group at ${r.University_or_Institute || "your institute"}.`
+    : `I am writing to inquire about a **Summer 2027 dry-lab research internship (May–July 2027, on-site or remote/hybrid)** in your group at ${r.University_or_Institute || "your institute"} ahead of my Fall 2028 direct-Ph.D. applications.`;
+
+  const subject = mode === "THESIS_14M"
+    ? `B.Tech. Bioinformatics (3rd Yr) – Summer 2027 & 1-Yr Thesis Inquiry (${topicSnippet})`
+    : `B.Tech. Bioinformatics (3rd Yr) – Summer 2027 Computational Genomics Internship (${topicSnippet})`;
+
   const body =
     `Dear Prof. ${lastName},\n\n` +
-    `I am Hima Bindu Kanumuri, a 3rd-year B.Tech. Bioinformatics student at Amity University with prior molecular biology R&D experience (Revelations Biotech) and active faculty-mentored ML research (Amity × IIIT Kottayam).\n\n` +
-    `Following your group's work at ${r.University_or_Institute || "your lab"}, I am writing to inquire about ${durationPitch} ahead of my Fall 2028 direct-Ph.D. applications.\n\n` +
-    `Focusing strictly on non-clinical dry-lab workflows, I require zero wet-lab bench overhead and can contribute immediately to ${skillFocus} using public cohorts (TCGA/GEO/SRA) or de-identified lab datasets. You can inspect my live Python/R pipelines and tools at ${workbenchLine}.\n\n` +
-    `I have attached my CV and would welcome a brief 10-minute discussion or a starter data-analysis benchmark task.\n\n` +
+    `I am Hima Bindu Kanumuri, a 3rd-year B.Tech. Bioinformatics student at Amity University with wet-lab molecular R&D training (Revelations Biotech) and active faculty-mentored ML research (Amity × IIIT Kottayam).\n\n` +
+    `Following your lab's work on ${topicSnippet}, ${askSentence}\n\n` +
+    `${dataClause} My background aligns directly with ${skillHook}, and I can support your team immediately by ${starterDeliverable}. You can inspect my live Python/R pipelines and ${matchedModule} at https://oncobindu.com` +
+    `I have attached my CV and would welcome a brief 10-minute chat or a starter data-analysis benchmark task.\n\n` +
     `Warm regards,\nHima Bindu Kanumuri\nB.Tech. Bioinformatics (2024–2028) | https://oncobindu.com`;
 
-  const editBox = document.getElementById(`edit-${rowNum}`);
-  if (editBox) editBox.style.display = "block";
-  document.getElementById(`inp-subj-${rowNum}`).value = subject;
-  document.getElementById(`inp-body-${rowNum}`).value = body;
-  document.getElementById(`wc-${rowNum}`).textContent = countWords(body);
-}
+  // Sync with Edit Draft inputs in background
+  const subjInp = document.getElementById(`inp-subj-${rowNum}`);
+  const bodyInp = document.getElementById(`inp-body-${rowNum}`);
+  const wcSpan = document.getElementById(`wc-${rowNum}`);
+  if (subjInp) subjInp.value = subject;
+  if (bodyInp) bodyInp.value = body;
+  if (wcSpan) wcSpan.textContent = countWords(body);
 
+  // Render rich OncoBindu Pitch Card
+  const box = document.getElementById(`asset-${rowNum}`);
+  if (box) {
+    box.style.display = "block";
+    box.style.borderLeftColor = "#38bdf8";
+    box.innerHTML =
+      `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">` +
+        `<strong style="color:#38bdf8;">🧬 OncoBindu Tailored Pitch (${countWords(body)} words)</strong>` +
+        `<div style="display:flex;gap:4px;">` +
+          `<button class="secondary" style="padding:3px 8px;font-size:0.74rem;${mode === 'THESIS_14M' ? 'border-color:#38bdf8;color:#38bdf8;' : ''}" onclick="injectOncoBinduPitch(${rowNum}, 'THESIS_14M')">🔗 14m Summer+Thesis</button>` +
+          `<button class="secondary" style="padding:3px 8px;font-size:0.74rem;${mode === 'SUMMER_FAST' ? 'border-color:#38bdf8;color:#38bdf8;' : ''}" onclick="injectOncoBinduPitch(${rowNum}, 'SUMMER_FAST')">✈️ Summer '27 Only</button>` +
+        `</div>` +
+      `</div>` +
+      `<div style="font-size:0.78rem;color:#cbd5e1;margin-bottom:8px;">` +
+        `• <b>Live Portfolio Match:</b> ${matchedModule}<br/>` +
+        `• <b>Guardrail Active:</b> ${fit.dataTrack}` +
+      `</div>` +
+      `<div style="background:#0f172a;padding:10px;border-radius:6px;white-space:pre-wrap;font-size:0.82rem;color:#e2e8f0;margin-bottom:8px;"><b>Subject:</b> ${subject}\n\n${body}</div>` +
+      `<div style="display:flex;gap:8px;flex-wrap:wrap;">` +
+        `<button onclick="saveEdits(${rowNum}, this)">💾 Save Pitch to Sheet</button>` +
+        `<button class="secondary" onclick="toggleBox('edit-${rowNum}')">✏️ Tweak in Editor</button>` +
+      `</div>`;
+  }
+}
+  
 function generateLorBragSheet(rowNum) {
   const r = ALL_ROWS.find(x => String(x.rowNumber) === String(rowNum));
   if (!r) return;
