@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#0b1120" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />function applyMasterSortAndKPIs
-  <meta name="apple-mobile-web-app-title" content="Bindu App" />
+  <meta name="apple-mobile-web-app-title" content="Bindu App" />async function evaluateAndSaveOffer(btn)
   <style>
     :root { --bg: #0b1120; --card: #111827; --border: #1f2937; --accent: #38bdf8; --text: #f3f4f6; --muted: #9ca3af; --ok: #10b981; --warn: #f59e0b; }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -523,46 +523,48 @@
   }
 
   async function evaluateAndSaveOffer(btn) {
-    const row = document.getElementById("evRowSelect").value;
-    if (!row) { alert("Please select a Target PI from the dropdown first."); return; }
-
-    const mode = document.getElementById("evMode").value;
-    const stipend = Number(document.getElementById("evStipend").value || 0);
-    const cost = Number(document.getElementById("evCost").value || 0);
-    const examLeave = Number(document.getElementById("evExamLeave").value);
-    const phdWindow = Number(document.getElementById("evPhdWindow").value);
-    const mentor = Number(document.getElementById("evMentorship").value);
-    const compute = Number(document.getElementById("evCompute").value);
-
-    const netMonthly = stipend - cost;
-    const budgetScore = netMonthly >= 0 ? 10 : (netMonthly >= -10000 ? 7 : 4);
-    const wfhBonus = (mode === "HYBRID" || mode === "WFH" || mode === "HYD") ? 10 : 6;
-    const totalScore = Math.round(((examLeave + phdWindow + mentor + compute + budgetScore + wfhBonus) / 60) * 100);
-
-    const guardrails = [];
-    if (stipend === 0) guardrails.push("Ask for Visiting/Project Intern stipend");
-    if (mode === "OUT_PG" || mode === "OUT_HOSTEL") guardrails.push("Negotiate Hybrid WFH for Sem 7–8");
-    if (examLeave < 10) guardrails.push("Confirm 2-week Amity exam vacation");
-    if (phdWindow < 10) guardrails.push("Protect Oct–Nov 2027 Fall 2028 Ph.D. app hours");
-    if (compute < 10) guardrails.push("Confirm SSH/VPN remote server access");
-
-    const verdict = totalScore >= 82 ? "GREEN LIGHT" : (totalScore >= 65 ? "NEGOTIATE TERMS" : "HIGH RISK");
-    const scaleStr = `${totalScore}/100 (${verdict})`;
-    const remarksStr = `Net ₹${netMonthly.toLocaleString()}/mo | Mode: ${mode} | ` +
-      (guardrails.length ? `Guardrails: ${guardrails.join("; ")}` : "All WFH, exam-leave & Ph.D. timeline guardrails met");
-
-    const box = document.getElementById("evResult");
-    box.style.display = "block";
-    box.textContent = `📊 Strategic Fit Scale: ${scaleStr}\n📝 ${remarksStr}\n\nSaving to Google Sheet...`;
-
-    btn.disabled = true; btn.textContent = "Saving to Sheet...";
-    const res = await apiCall({ action: "saveOfferEval", row, scale: scaleStr, remarks: remarksStr });
-    box.textContent = `📊 Strategic Fit Scale: ${scaleStr}\n📝 ${remarksStr}\n\n✅ ${res.result?.message || res.message}`;
-    await unlockApp();
-    btn.disabled = false; btn.textContent = "Calculate Scale & Save Remarks to Sheet";
+  const sel = document.getElementById("evRowSelect");
+  if (sel && !sel.value && sel.options.length > 1) {
+    sel.selectedIndex = 1;
+    prefillEvaluatorFromRow(sel.value);
   }
+  const row = sel ? sel.value : "";
+  if (!row) { alert("No PIs loaded in the Sheet yet."); return; }
 
-  async function runLiveDiscovery(btn) {
+  const mode = document.getElementById("evMode").value;
+  const stipend = Number(document.getElementById("evStipend").value || 0);
+  const cost = Number(document.getElementById("evCost").value || 0);
+  const examLeave = Number(document.getElementById("evExamLeave").value || 10);
+  const phdWindow = Number(document.getElementById("evPhdWindow").value || 10);
+  const mentor = Number(document.getElementById("evMentorship").value || 10);
+  const compute = Number(document.getElementById("evCompute").value || 10);
+  const notes = (document.getElementById("evNotes")?.value || "").trim();
+
+  const netMonthly = stipend - cost;
+  const budgetScore = netMonthly >= 0 ? 10 : (netMonthly >= -10000 ? 7 : 4);
+  const wfhBonus = (mode === "HYBRID" || mode === "WFH" || mode === "HYD") ? 10 : 6;
+  const totalScore = Math.round(((examLeave + phdWindow + mentor + compute + budgetScore + wfhBonus) / 60) * 100);
+  const verdict = totalScore >= 82 ? "GREEN LIGHT" : (totalScore >= 65 ? "NEGOTIATE TERMS" : "HIGH RISK");
+
+  const scaleStr = `${totalScore}/100 (${verdict})`;
+  const remarksStr = `Manual Eval | Net ₹${netMonthly.toLocaleString()}/mo | Mode: ${mode}${notes ? ` | ${notes}` : ""}`;
+
+  const box = document.getElementById("evResult");
+  box.style.display = "block";
+  box.textContent = `Calculating & saving ${scaleStr}...`;
+  if (btn) { btn.disabled = true; }
+
+  const res = await apiCall({ action: "saveOfferEval", row, scale: scaleStr, remarks: remarksStr });
+  if (res.status === "ok") {
+    box.textContent = `✅ ${scaleStr}\n📝 ${remarksStr}`;
+    await unlockApp();
+  } else {
+    box.textContent = "Error: " + res.message;
+  }
+  if (btn) { btn.disabled = false; }
+}
+
+async function runLiveDiscovery(btn) {
     const topic = document.getElementById("discTopic").value.trim();
     const lab = document.getElementById("discLab").value.trim();
     const region = document.getElementById("discRegion").value;
