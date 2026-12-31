@@ -106,6 +106,47 @@
       </div>
     </div>
 
+    <!-- 1. TOP 4-CARD KPI STRIP: Paste right above <div class="toolbar"> inside <div id="mainApp"> -->
+<div id="kpiStrip" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:10px;">
+  <div class="card" style="padding:10px;margin:0;text-align:center;">
+    <div class="muted" style="font-size:0.75rem;">Avg Opportunity</div>
+    <strong id="kpiAvgScore" style="font-size:1.15rem;color:#38bdf8;">- / 10</strong>
+  </div>
+  <div class="card" style="padding:10px;margin:0;text-align:center;">
+    <div class="muted" style="font-size:0.75rem;">Prime Funded (GOI/Global)</div>
+    <strong id="kpiPrimeGrants" style="font-size:1.15rem;color:#10b981;">0</strong>
+  </div>
+  <div class="card" style="padding:10px;margin:0;text-align:center;">
+    <div class="muted" style="font-size:0.75rem;">Industry-Linked PIs</div>
+    <strong id="kpiIndustry" style="font-size:1.15rem;color:#f59e0b;">0</strong>
+  </div>
+  <div class="card" style="padding:10px;margin:0;text-align:center;">
+    <div class="muted" style="font-size:0.75rem;">Verified Emails Ready</div>
+    <strong id="kpiVerified" style="font-size:1.15rem;color:#e2e8f0;">0</strong>
+  </div>
+</div>
+
+<!-- 2. TOP ACTION BAR BUTTONS: Paste right next to "🔍 Search Keyword & Lab" -->
+<button class="secondary" onclick="runSeedCurated(this)">🌱 Seed Curated Labs</button>
+<button class="secondary" onclick="runWeeklyScout(this)">📰 Fresh 72h Papers</button>
+
+<!-- 3. SORT DROPDOWN: Replace your existing <select id="sortFilter"> options with these -->
+<select id="sortFilter" onchange="renderList()" style="width:auto;">
+  <option value="SHEET">Order: Sheet Default</option>
+  <option value="OPP_DESC">Sort: Opportunity Score (10 → 1)</option>
+  <option value="SCORE_DESC">Sort: Highest Fit (10 → 1)</option>
+  <option value="HINDEX_DESC">Sort: Highest h-index (Senior PIs)</option>
+  <option value="GRANT_FIRST">Sort: Grant-Funded First</option>
+</select>
+
+<!-- 4. OFFER EVALUATOR PANEL (<div id="evalPanel">):
+     A) Add onchange="prefillEvaluatorFromRow(this.value)" to <select id="evRowSelect">
+     B) Add these 4 buttons in the button row at the bottom of <div id="evalPanel"> -->
+<button onclick="runAutoOfferEval(this)">🤖 Auto-Evaluate From Sheet / Gmail Reply</button>
+<button class="secondary" onclick="evaluateAndSaveOffer(this)">💾 Recalculate &amp; Save Adjusted Terms</button>
+<button class="secondary" onclick="copyZoomAgenda(this)">📋 Copy Zoom Agenda</button>
+<button class="secondary" onclick="copyPostCallRecap(this)">📝 Copy 24h Post-Call Recap</button>
+   
     <div id="discoverPanel" class="card tool-panel hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <h3 style="margin:0;">🔍 On-the-Fly PI Search (Keyword + Lab / Institute)</h3>
@@ -142,7 +183,6 @@
       <textarea id="bioInput" rows="4" placeholder="Paste faculty bio text here..."></textarea>
       <button onclick="submitSmartBio(this)">Extract &amp; Add PI</button>
     </div>
-
     <div id="addForm" class="card tool-panel hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <h3 style="margin:0;">Add Target Principal Investigator</h3>
@@ -275,7 +315,6 @@
     const m = String(r.Fit_Score_and_Angle || "").match(/^(\d+)\s*\/\s*10/);
     return m ? Number(m[1]) : 0;
   }
-
   function renderList() {
     const query = (document.getElementById("searchBox")?.value || "").trim().toLowerCase();
     const regFilter = document.getElementById("regionFilter")?.value || "ALL";
@@ -288,16 +327,16 @@
       const grant = String(r.Grant_Funding_Signal || "");
 
       if (query) {
-        const blob = `${r.Professor_Name || ""} ${r.University_or_Institute || ""} ${r.PI_Research_Focus || ""} ${r.PI_Email || ""}`.toLowerCase();
+        const blob = `${r.Professor_Name || ""} ${r.University_or_Institute || ""} ${r.PI_Research_Focus || ""} ${r.Core_Topics || ""} ${r.PI_Email || ""}`.toLowerCase();
         if (!blob.includes(query)) return false;
       }
       if (regFilter === "INDIA" && reg !== "india") return false;
       if (regFilter === "INTL" && reg === "india") return false;
-      if (regFilter === "HYD" && !signals.includes("Hyderabad Local")) return false;
+      if (regFilter === "HYD" && !signals.includes("Hyderabad Local") && !String(r.Local_Hub_Flag || "").includes("Hyderabad Local")) return false;
 
       if (CURRENT_FILTER === "TOP_PRIORITY") return signals.includes("TOP PRIORITY");
       if (CURRENT_FILTER === "HIGH_FIT") return extractFitScore(r) >= 8;
-      if (CURRENT_FILTER === "GRANT_ONLY") return grant.includes("💰");
+      if (CURRENT_FILTER === "GRANT_ONLY") return grant.includes("🏆") || grant.includes("💰");
       if (CURRENT_FILTER === "NEEDS_DRAFT") return !r.Generated_Email;
       if (CURRENT_FILTER === "READY") return Boolean(r.Generated_Email) && !st.includes("replied");
       if (CURRENT_FILTER === "FOLLOWUP") return st.includes("due");
@@ -307,9 +346,9 @@
 
     if (sortBy === "SCORE_DESC") {
       filtered.sort((a, b) => extractFitScore(b) - extractFitScore(a));
-    } else if (sortBy === "GRANT_FIRST") {
-      filtered.sort((a, b) => (String(b.Grant_Funding_Signal || "").includes("💰") ? 1 : 0) - (String(a.Grant_Funding_Signal || "").includes("💰") ? 1 : 0));
     }
+
+    filtered = applyMasterSortAndKPIs(filtered, sortBy);
 
     document.getElementById("countBadge").textContent = `Showing ${filtered.length} of ${ALL_ROWS.length} PIs`;
     const list = document.getElementById("piList");
@@ -318,10 +357,44 @@
       const wc = countWords(r.Generated_Email);
       const wcBadge = wc ? `<span class="badge ${wc >= 150 && wc <= 205 ? 'ok' : 'warn'}">${wc} words</span>` : "";
       const mxBadge = r.Email_MX_Status ? `<span class="badge ${String(r.Email_MX_Status).includes('Verified') ? 'ok' : 'warn'}">${r.Email_MX_Status}</span>` : "";
-      const grantBadge = r.Grant_Funding_Signal && String(r.Grant_Funding_Signal).includes("💰")
-        ? `<span class="badge ok">${r.Grant_Funding_Signal}</span>` : "";
+
+      const grantStr = String(r.Grant_Funding_Signal || "");
+      const grantBadge = (grantStr.includes("🏆") || grantStr.includes("💰"))
+        ? `<span class="badge ${grantStr.includes('🏆') ? 'ok' : ''}">${grantStr}</span>` : "";
+
       const offerBadge = r.Offer_Decision_Scale
         ? `<span class="badge ok">⚖️ Offer Scale: ${r.Offer_Decision_Scale}</span>` : "";
+
+      const hVal = Number(r.PI_h_index || 0);
+      const citVal = Number(r.PI_Citations || 0);
+      const impactBadge = hVal
+        ? `<span class="badge" title="${citVal.toLocaleString()} total citations">📈 h-index: ${hVal}${citVal ? ` (${citVal >= 1000 ? (citVal / 1000).toFixed(1) + 'k' : citVal} cit.)` : ""}</span>` : "";
+
+      const gateStr = String(r.Four_Gate_Verdict || "");
+      const gateClass = gateStr.includes("🛑") ? "warn" : (gateStr.includes("✅") ? "ok" : "");
+      const gateBadge = gateStr
+        ? `<span class="badge ${gateClass}" style="${gateStr.includes('🛑') ? 'color:#f87171;border-color:#7f1d1d;' : ''}">${gateStr}</span>` : "";
+
+      const fitSummaryBadge = r.Opportunity_Fit_Summary
+        ? `<span class="badge ${String(r.Opportunity_Fit_Summary).includes('🔥') ? 'ok' : ''}">${r.Opportunity_Fit_Summary}</span>` : "";
+
+      const oppScore = Number(r.Opportunity_Score || 0);
+      const oppBadge = oppScore
+        ? `<span class="badge ${oppScore >= 8 ? 'ok' : 'warn'}">🎯 Opp: ${oppScore}/10</span>` : "";
+
+      const roleBadge = r.Seniority_Role ? `<span class="badge">${r.Seniority_Role}</span>` : "";
+      const indBadge = String(r.Industry_Ties || "").includes("Yes") ? `<span class="badge ok">${r.Industry_Ties}</span>` : "";
+      const trialBadge = String(r.Active_Clinical_Trials || "").includes("🏥")
+        ? `<span class="badge ok" title="${r.Active_Clinical_Trials}">🏥 Active Clinical Trial</span>` : "";
+      const patentBadge = String(r.Patent_IP_Count || "").includes("💡") ? `<span class="badge ok">${r.Patent_IP_Count}</span>` : "";
+      const orcidLinkHtml = r.PI_ORCID_URL && r.PI_ORCID_URL !== "Not found"
+        ? `<a href="${r.PI_ORCID_URL}" target="_blank" rel="noopener" class="badge" style="text-decoration:none;color:#38bdf8;">🆔 ORCID</a>` : "";
+
+      const archBadge = r.PI_Archetype ? `<span class="badge">${r.PI_Archetype}</span>` : "";
+      const clusterBadge = String(r.Bio_Cluster_Bridge || "").includes("🌉") ? `<span class="badge ok">${r.Bio_Cluster_Bridge}</span>` : "";
+      const waBadge = String(r.WhatsApp_FastLane || "").includes("💬") ? `<span class="badge ok">${r.WhatsApp_FastLane}</span>` : "";
+      const objBadge = r.Objection_Tag
+        ? `<span class="badge warn">🏷️ ${r.Objection_Tag} (Re-engage: ${r.Re_Engage_Date || "90d"})</span>` : "";
       const isReplied = String(r.Outreach_Status || "").toLowerCase().includes("replied");
       const safeName = (r.Professor_Name || "").replace(/'/g, "\\'");
 
@@ -330,8 +403,21 @@
         return `<span class="badge ${isGood ? 'ok' : ''}" style="margin-right:4px;margin-bottom:3px;">${tag.trim()}</span>`;
       }).join("");
 
+      const topicsLine = r.Core_Topics
+        ? `<div class="muted" style="font-size:0.78rem;margin-top:2px;">🧬 Topics: ${r.Core_Topics}</div>` : "";
+      const networkLine = r.Top_CoAuthors_Lineage
+        ? `<div class="muted" style="font-size:0.76rem;margin-top:2px;">🕸️ ${r.Top_CoAuthors_Lineage}</div>` : "";
+      const trackLine = (r.Fellowship_PhD_Track || r.Lab_Hiring_OpenCode)
+        ? `<div class="muted" style="font-size:0.76rem;margin-top:3px;color:#cbd5e1;">🎓 ${r.Fellowship_PhD_Track || ""} ${r.Lab_Hiring_OpenCode ? `• ${r.Lab_Hiring_OpenCode}` : ""}</div>` : "";
+
+      const replyText = String(r.PI_Reply_Summary || "").trim();
       const repliedHtml = isReplied
-        ? `<div class="asset-box" style="display:block;border-left-color:#10b981;"><strong>🎉 PI Replied! Post-Reply &amp; Guardrail Checklist:</strong><br/>1. Reply within 4h with 3 IST/local Zoom slots.<br/>2. Align on Hybrid/WFH Sem 7–8 continuity, ~2-week Amity exam leave, and Oct–Nov 2027 Ph.D. app bandwidth.<br/>3. Request formal invitation letter for Amity Dean's NOC &amp; visiting hostel housing.</div>`
+        ? `<div class="asset-box" style="display:block;border-left-color:#10b981;">` +
+            `<strong>🎉 PI Replied! Auto-Captured Message &amp; Decision Brief:</strong><br/>` +
+            (replyText ? `<div style="margin:6px 0;padding:8px;background:#0f172a;border-radius:6px;color:#e2e8f0;">"${replyText}"</div>` : "") +
+            `<div>1. Reply within 4h with 3 IST/local Zoom slots.<br/>2. Confirm Hybrid/WFH Sem 7–8 continuity, ~2-week Amity exam break, and Oct–Nov 2027 Ph.D. app bandwidth.<br/>3. Request formal invitation letter for Amity Dean's NOC &amp; visiting hostel housing.</div>` +
+            `<div style="margin-top:6px;"><button class="secondary" onclick="openEvaluatorForRow(${r.rowNumber})">⚖️ Open Parameterized Score &amp; Zoom Agenda</button></div>` +
+          `</div>`
         : "";
 
       const remarksHtml = r.Offer_Remarks_Guardrails
@@ -342,10 +428,14 @@
         `<div class="card">`,
           `<div class="pi-header">`,
             `<div>`,
-              `<strong>${r.Professor_Name || ""}</strong> <span class="muted">(${r.Region || "India"})</span> ${wcBadge} ${mxBadge} ${grantBadge} ${offerBadge}<br/>`,
+              `<strong>${r.Professor_Name || ""}</strong> <span class="muted">(${r.Region || "India"})</span> ${wcBadge} ${mxBadge} ${grantBadge} ${offerBadge} ${impactBadge}<br/>`,
+              `<div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:4px;">${gateBadge} ${fitSummaryBadge} ${oppBadge} ${roleBadge} ${indBadge} ${trialBadge} ${patentBadge} ${archBadge} ${clusterBadge} ${waBadge} ${objBadge} ${orcidLinkHtml}</div>`,
               `<span class="muted">${r.University_or_Institute || ""} • <b>${r.PI_Email || "No email yet"}</b></span><br/>`,
               `<span class="muted" style="color:#38bdf8;">${r.Fit_Score_and_Angle || ""}</span><br/>`,
               `<span class="muted">🕒 Best Send: ${r.Optimal_Send_IST || "Tue–Thu 8:30 AM IST"}</span>`,
+              topicsLine,
+              networkLine,
+              trackLine,
               `<div style="margin-top:6px;">${tagsHtml}</div>`,
               remarksHtml,
             `</div>`,
@@ -360,6 +450,7 @@
             `<button class="secondary" onclick="fetchAsset(${r.rowNumber}, 'sop', this)">📄 250w Portal SOP</button>`,
             `<button class="secondary" onclick="fetchAsset(${r.rowNumber}, 'peer', this)">🤝 Peer Note</button>`,
             `<button class="secondary" onclick="openEvaluatorForRow(${r.rowNumber})">⚖️ Evaluate Offer</button>`,
+            `<button class="secondary" onclick="promptOutcomeLog(${r.rowNumber}, '${safeName}', this)">🏷️ Log Outcome</button>`,
             `<button class="secondary" style="color:#f87171;" onclick="deleteSinglePI(${r.rowNumber}, '${safeName}', this)">🗑️</button>`,
           `</div>`,
           repliedHtml,
@@ -379,6 +470,7 @@
       ].join("");
     }).join("");
   }
+
   function toggleBox(id) {
     const el = document.getElementById(id);
     el.style.display = el.style.display === "block" ? "none" : "block";
@@ -396,14 +488,6 @@
       target.classList.remove("hidden");
       target.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
-  }
-
-  function openEvaluatorForRow(rowNum) {
-    closeAllPanels();
-    const panel = document.getElementById("evalPanel");
-    panel.classList.remove("hidden");
-    if (rowNum) document.getElementById("evRowSelect").value = String(rowNum);
-    panel.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   async function evaluateAndSaveOffer(btn) {
@@ -464,7 +548,231 @@
     }
     btn.disabled = false; btn.textContent = "Search & Populate Google Sheet";
   }
-  async function saveEdits(row, btn) {
+
+  async function runSeedCurated(btn) {
+  if (!confirm("Pre-populate curated top Indian & International bioinformatics / cancer genomics labs into your Sheet?")) return;
+  btn.disabled = true; btn.textContent = "Seeding Labs...";
+  const res = await apiCall({ action: "seedCurated" });
+  alert(res.status === "ok" ? res.result.message : ("Error: " + res.message));
+  await unlockApp();
+  btn.disabled = false; btn.textContent = "🌱 Seed Curated Labs";
+}
+
+async function runWeeklyScout(btn) {
+  btn.disabled = true; btn.textContent = "Scanning Last 7 Days...";
+  const res = await apiCall({ action: "weeklyScout" });
+  alert(res.status === "ok" ? res.result.message : ("Error: " + res.message));
+  await unlockApp();
+  btn.disabled = false; btn.textContent = "📰 Fresh 72h Papers";
+}
+
+async function promptOutcomeLog(row, name, btn) {
+  const choice = prompt(
+    `Log Outcome / Next Step for ${name}:\n` +
+    `1 = Moved to WhatsApp Fast-Lane 💬\n` +
+    `2 = Grant / Budget Pending (Re-engage in 90d)\n` +
+    `3 = No Current Opening (Re-engage Next Semester)\n` +
+    `4 = IRB / Clinical Cohort Delay (Re-engage in 90d)`
+  );
+  const map = {
+    "1": { whatsapp: "YES", tag: "" },
+    "2": { whatsapp: "NO", tag: "Grant / Budget Pending" },
+    "3": { whatsapp: "NO", tag: "No Current Opening" },
+    "4": { whatsapp: "NO", tag: "IRB / Cohort Delay" }
+  };
+  const picked = map[String(choice || "").trim()];
+  if (!picked) return;
+  btn.disabled = true; btn.textContent = "Saving...";
+  const res = await apiCall({ action: "logOutcome", row, tag: picked.tag, whatsapp: picked.whatsapp });
+  alert(res.status === "ok" ? res.result.message : ("Error: " + res.message));
+  await unlockApp();
+  btn.disabled = false; btn.textContent = "🏷️ Log Outcome";
+}
+
+function openEvaluatorForRow(rowNum) {
+  closeAllPanels();
+  const panel = document.getElementById("evalPanel");
+  panel.classList.remove("hidden");
+  if (rowNum) {
+    document.getElementById("evRowSelect").value = String(rowNum);
+    prefillEvaluatorFromRow(rowNum);
+  }
+  panel.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function prefillEvaluatorFromRow(rowNum) {
+  const r = ALL_ROWS.find(x => String(x.rowNumber) === String(rowNum));
+  if (!r) return;
+
+  const inst = String(r.University_or_Institute || "").toLowerCase();
+  const reg = String(r.Region || "India").toLowerCase();
+  const grant = String(r.Grant_Funding_Signal || "");
+  const focus = String(r.PI_Research_Focus || "").toLowerCase();
+
+  const isHyd = inst.includes("hyderabad") || inst.includes("ccmb") || inst.includes("cdfd") || inst.includes("iiit");
+  const isIntl = reg !== "india";
+  const isComp = /computational|bioinformatics|genomics|algorithm|machine learning|ai|data|single-cell|transcriptomics|cbioportal|intogen/.test(focus);
+
+  if (isHyd) {
+    document.getElementById("evMode").value = "HYD";
+    document.getElementById("evStipend").value = grant.includes("🏆") || grant.includes("🏢") ? 12000 : 0;
+    document.getElementById("evCost").value = 2500;
+  } else if (isIntl) {
+    document.getElementById("evMode").value = isComp ? "HYBRID" : "OUT_HOSTEL";
+    document.getElementById("evStipend").value = grant.includes("🏆") ? 150000 : 0;
+    document.getElementById("evCost").value = 110000;
+  } else {
+    document.getElementById("evMode").value = isComp ? "HYBRID" : "OUT_HOSTEL";
+    document.getElementById("evStipend").value = grant.includes("🏢") ? 20000 : (grant.includes("🏆") ? 15000 : 0);
+    document.getElementById("evCost").value = 12000;
+  }
+
+  document.getElementById("evCompute").value = isComp ? "10" : "6";
+  document.getElementById("evPhdWindow").value = isComp ? "10" : "4";
+}
+
+async function runAutoOfferEval(btn) {
+  const row = document.getElementById("evRowSelect").value;
+  if (!row) { alert("Select a Target PI first."); return; }
+
+  const box = document.getElementById("evResult");
+  box.style.display = "block";
+  box.textContent = "Checking Gmail reply & Sheet benchmarks...";
+  btn.disabled = true; btn.textContent = "Auto-Evaluating...";
+
+  const res = await apiCall({ action: "autoEvalReply", row });
+  if (res.status === "ok") {
+    const d = res.result;
+    document.getElementById("evMode").value = d.mode;
+    document.getElementById("evStipend").value = d.stipend;
+    document.getElementById("evCost").value = d.cost;
+    document.getElementById("evExamLeave").value = String(d.examLeave);
+    document.getElementById("evPhdWindow").value = String(d.phdWindow);
+    document.getElementById("evMentorship").value = String(d.mentor);
+    document.getElementById("evCompute").value = String(d.compute);
+    box.textContent = `✅ ${d.message}`;
+    await unlockApp();
+  } else {
+    box.textContent = "Error: " + res.message;
+  }
+  btn.disabled = false; btn.textContent = "🤖 Auto-Evaluate From Sheet / Gmail Reply";
+}
+
+  async function copyZoomAgenda(btn) {
+  const row = document.getElementById("evRowSelect").value;
+  const piObj = ALL_ROWS.find(x => String(x.rowNumber) === String(row));
+  const piName = piObj ? piObj.Professor_Name : "Professor";
+  const inst = piObj ? piObj.University_or_Institute : "the lab";
+  const mode = document.getElementById("evMode").value;
+  const stipend = Number(document.getElementById("evStipend").value || 0);
+  const phdWindow = Number(document.getElementById("evPhdWindow").value);
+  const compute = Number(document.getElementById("evCompute").value);
+
+  const questions = [];
+  questions.push("1. Project & Deliverable Scope: Which dataset or computational pipeline would I focus on first so we can aim for a co-authored preprint or open-source repo by October 2027?");
+
+  if (mode === "OUT_PG" || mode === "OUT_HOSTEL" || mode === "HYBRID") {
+    questions.push("2. Sem 7–8 Continuity & Exam Break: After completing the full-time May–July 2027 on-site phase, can I continue my B.Tech dissertation remotely via SSH/VPN, with a ~2-week break for university semester exams?");
+  } else {
+    questions.push("2. Schedule & Exam Break: Would a ~2-week break during my Amity semester exams work smoothly alongside our weekly lab syncs?");
+  }
+
+  if (compute < 10) {
+    questions.push("3. Remote Compute Access: Will I be able to access the lab's Linux/HPC server remotely during semester months?");
+  } else if (phdWindow < 10) {
+    questions.push("3. Fall 2028 Ph.D. Timeline: Would flexible hours during Oct–Nov 2027 be workable while I submit my Fall 2028 Ph.D. applications?");
+  }
+
+  if (stipend === 0) {
+    questions.push(`${questions.length + 1}. Visiting Student Support: Are there any institutional visiting-intern stipends or campus hostel accommodations available for the on-site months?`);
+  }
+
+  const agenda =
+    `🎯 Zoom Call Agenda – ${piName} (${inst})\n` +
+    `--------------------------------------------------\n` +
+    `• Quick Demo Ready: OncoBindu.com (TCGA / GEO / cBioPortal multi-omics workflow)\n\n` +
+    `Polite Questions to Confirm:\n` +
+    questions.join("\n");
+
+  const box = document.getElementById("evResult");
+  box.style.display = "block";
+  box.textContent = agenda;
+
+  try {
+    await navigator.clipboard.writeText(agenda);
+    const orig = btn.textContent;
+    btn.textContent = "✅ Copied Agenda!";
+    setTimeout(() => { btn.textContent = orig; }, 2000);
+  } catch (e) {
+    alert("Agenda generated below – select and copy!");
+  }
+}
+
+async function copyPostCallRecap(btn) {
+  const row = document.getElementById("evRowSelect").value;
+  const piObj = ALL_ROWS.find(x => String(x.rowNumber) === String(row));
+  const piName = piObj ? piObj.Professor_Name : "Professor";
+  const inst = piObj ? piObj.University_or_Institute : "your lab";
+
+  const recap =
+    `Subject: Thank you & 30-Day Computational Pilot Scope — ${piName} Lab\n\n` +
+    `Dear Prof. ${piName.replace(/Dr\.|Prof\./gi, "").trim().split(" ").pop()},\n\n` +
+    `Thank you for taking the time to speak with me today about ${inst}'s computational oncology research. Here is a quick 3-point summary of our discussion and proposed next steps:\n\n` +
+    `1. Key Lab Priority & Dataset: Focusing on your active cohort/multi-omics pipeline, running all workflows on de-identified data or inside your institutional server via SSH/VPN (zero patient data leaves your firewall).\n` +
+    `2. 30-Day Starter Milestone & Timeline: Delivering a reproducible baseline analysis & benchmark script within the first 30 days of my May–July 2027 internship, continuing into my Sem 7–8 B.Tech dissertation toward an October 2027 preprint.\n` +
+    `3. Academic Guardrails Confirmed: ~2-week break for Amity semester exams and flexible hours during Oct–Nov 2027 for Fall 2028 Ph.D. applications.\n\n` +
+    `Next Step: I have tentatively penciled in next Thursday at 4:00 PM IST for a brief 15-minute check-in with your senior Ph.D./postdoc to align on sample data formats—please let me know if that works.\n\n` +
+    `Warm regards,\nHima Bindu Kanumuri\nB.Tech Bioinformatics | https://oncobindu.com`;
+
+  const box = document.getElementById("evResult");
+  box.style.display = "block";
+  box.textContent = recap;
+
+  try {
+    await navigator.clipboard.writeText(recap);
+    const orig = btn.textContent;
+    btn.textContent = "✅ Copied 24h Recap!";
+    setTimeout(() => { btn.textContent = orig; }, 2000);
+  } catch (e) {}
+}
+
+  function applyMasterSortAndKPIs(filtered, sortBy) {
+  let list = [...filtered];
+
+  if (CURRENT_FILTER === "GRANT_ONLY") {
+    list = list.filter(x => {
+      const g = String(x.Grant_Funding_Signal || "");
+      return g.includes("🏆") || g.includes("💰");
+    });
+  }
+
+  if (sortBy === "OPP_DESC") {
+    list.sort((a, b) => Number(b.Opportunity_Score || 0) - Number(a.Opportunity_Score || 0));
+  } else if (sortBy === "HINDEX_DESC") {
+    list.sort((a, b) => Number(b.PI_h_index || 0) - Number(a.PI_h_index || 0));
+  } else if (sortBy === "GRANT_FIRST") {
+    list.sort((a, b) => {
+      const aHas = String(a.Grant_Funding_Signal || "").includes("🏆") || String(a.Grant_Funding_Signal || "").includes("💰") ? 1 : 0;
+      const bHas = String(b.Grant_Funding_Signal || "").includes("🏆") || String(b.Grant_Funding_Signal || "").includes("💰") ? 1 : 0;
+      return bHas - aHas;
+    });
+  }
+
+  const scores = list.map(x => Number(x.Opportunity_Score || 0)).filter(n => n > 0);
+  const avgEl = document.getElementById("kpiAvgScore");
+  const primeEl = document.getElementById("kpiPrimeGrants");
+  const indEl = document.getElementById("kpiIndustry");
+  const verEl = document.getElementById("kpiVerified");
+
+  if (avgEl) avgEl.textContent = scores.length ? `${(scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1)} / 10` : "- / 10";
+  if (primeEl) primeEl.textContent = list.filter(x => String(x.Recent_Funding || x.Grant_Funding_Signal || "").includes("🏆")).length;
+  if (indEl) indEl.textContent = list.filter(x => String(x.Industry_Ties || "").includes("Yes")).length;
+  if (verEl) verEl.textContent = list.filter(x => String(x.PI_Email || "").includes("@") && !String(x.Email_MX_Status || "").includes("⚠️")).length;
+
+  return list;
+}
+
+async function saveEdits(row, btn) {
     btn.disabled = true; btn.textContent = "Saving...";
     const res = await apiCall({
       action: "saveEdits",
