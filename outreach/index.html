@@ -34,6 +34,48 @@
     .hidden { display: none; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+    .strategic-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.pill-omics {
+  background: #e6f4ea;
+  color: #137333;
+  border: 1px solid #ceead6;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.pill-warn {
+  background: #fef7e0;
+  color: #b06000;
+  border: 1px solid #fde293;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.pill-global {
+  background: #e8f0fe;
+  color: #1967d2;
+  border: 1px solid #d2e3fc;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.pill-continuity {
+  background: #f3e8fd;
+  color: #7627bb;
+  border: 1px solid #e9d2fd;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
   </style>
 </head>
 <body>
@@ -341,9 +383,143 @@
     const m = String(r.Fit_Score_and_Angle || "").match(/^(\d+)\s*\/\s*10/);
     return m ? Number(m[1]) : 0;
   }
-   
-  function renderList() {
+
+  function analyzeBinduStrategicFit(r) {
+  const blob = `${r.PI_Research_Focus || ""} ${r.Core_Topics || ""} ${r.Top_CoAuthors_Lineage || ""} ${r.PI_Archetype || ""} ${r.Active_Clinical_Trials || ""} ${r.Grant_Funding_Signal || ""}`.toLowerCase();
+  const inst = String(r.University_or_Institute || "").toLowerCase();
+  const reg = String(r.Region || "India").toLowerCase();
+
+  const clinicalRedFlags = /(patient cohort|electronic health record|ehr|hospital registry|clinical trial|retrospective clinical|biopsy ethics|irb|clinical oncology)/i;
+  const dryLabGoldmines = /(sc-?rna|single-cell|spatial|tcga|cptac|depmap|somatic|clonal|variant|gwas|multi-omics|crispr|structural|molecular dynamics|graph|deep learning|machine learning|bioinformatics|computational|evolution|phylogen)/i;
+
+  let dataTrack = "⚖️ Verify Non-Clinical Dataset";
+  let isClinicalWarn = false;
+  if ((clinicalRedFlags.test(blob) || String(r.Active_Clinical_Trials || "").includes("🏥")) && !dryLabGoldmines.test(blob)) {
+    dataTrack = "⚠️ Clinical/IRB Heavy (Pitch Public Data/Tools)";
+    isClinicalWarn = true;
+  } else if (dryLabGoldmines.test(blob)) {
+    dataTrack = "🧬 Zero-IRB / Public & Omics Ready";
+  }
+
+  const globalHubs = /(harvard|mit|stanford|broad|mskcc|md anderson|nih|nci|embl|max planck|sanger|crick|oxford|cambridge|eth zurich|karolinska|nus|ntu|a\*star|riken|unimelb|us|uk|germany|singapore)/i;
+  const match = blob.match(globalHubs);
+  const globalBridge = match ? `🌍 Global Co-Author (${match[0].toUpperCase()})` : "";
+
+  const isHyd = reg.includes("hyderabad") || inst.includes("hyderabad") || inst.includes("ccmb") || inst.includes("cdfd") || inst.includes("iiit") || String(r.Local_Hub_Flag || "").includes("Hyderabad");
+  const continuity = isHyd
+    ? "🔗 14m Arc Ready (Summer '27 + Sem 7–8 Thesis)"
+    : "✈️ Summer '27 / Remote Dry-Lab Track";
+
+  return { dataTrack, isClinicalWarn, globalBridge, continuity, isHyd };
+}
+function renderCareerCommandStrip() {
+  const listEl = document.getElementById("piList");
+  if (!listEl) return;
+
+  let strip = document.getElementById("binduCommandStrip");
+  if (!strip) {
+    strip = document.createElement("div");
+    strip.id = "binduCommandStrip";
+    strip.style.cssText = "margin:12px 0 16px 0;padding:12px 14px;background:#0f172a;border:1px solid #1e293b;border-radius:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;font-size:0.8rem;";
+    listEl.parentNode.insertBefore(strip, listEl);
+  }
+
+  const repliedPIs = ALL_ROWS.filter(r => String(r.Outreach_Status || "").toLowerCase().includes("replied"));
+  const hydReady = ALL_ROWS.filter(r => analyzeBinduStrategicFit(r).isHyd && !analyzeBinduStrategicFit(r).isClinicalWarn).length;
+  const globalBridges = ALL_ROWS.filter(r => Boolean(analyzeBinduStrategicFit(r).globalBridge)).length;
+
+  strip.innerHTML = `
+    <div style="background:#1e293b;padding:10px;border-radius:8px;border-left:3px solid #38bdf8;">
+      <div style="font-weight:700;color:#f8fafc;margin-bottom:4px;">🎓 3-LOR Strategic Trio (Due Nov 2027)</div>
+      <div style="color:#cbd5e1;line-height:1.45;">
+        • <b>LOR 1 (Thesis Anchor):</b> ${repliedPIs[0] ? repliedPIs[0].Professor_Name : `${hydReady} Zero-IRB Hyd PIs in queue`}<br/>
+        • <b>LOR 2 (Biomedical AI):</b> Amity × IIIT Kottayam Mentor (Active)<br/>
+        • <b>LOR 3 (Summer/Global):</b> ${repliedPIs[1] ? repliedPIs[1].Professor_Name : `${globalBridges} Global-Bridge PIs tracked`}
+      </div>
+    </div>
+    <div style="background:#1e293b;padding:10px;border-radius:8px;border-left:3px solid #10b981;">
+      <div style="font-weight:700;color:#f8fafc;margin-bottom:4px;">📅 Fall 2028 Direct-Ph.D. Radar</div>
+      <div style="color:#cbd5e1;line-height:1.45;">
+        • <b>May–Jul 2027:</b> Summer Internship → Sem 7–8 Thesis<br/>
+        • <b>Aug–Oct 2027:</b> SINGA (SG), RTP (AU), UKRI, bioRxiv Preprint<br/>
+        • <b>Nov–Dec 2027:</b> US Direct-Ph.D., EMBL/IMPRS (EU), PMRF (IN)
+      </div>
+    </div>
+    <div style="background:#1e293b;padding:10px;border-radius:8px;border-left:3px solid #a855f7;">
+      <div style="font-weight:700;color:#f8fafc;margin-bottom:4px;">🛡️ Non-Clinical & Portfolio Guardrail</div>
+      <div style="color:#cbd5e1;line-height:1.45;">
+        • <b>Strict Filter:</b> Zero patient/EHR data; public/omics/ML only<br/>
+        • <b>Live Proof:</b> <a href="https://oncobindu.com" target="_blank" style="color:#38bdf8;text-decoration:underline;">oncobindu.com</a> auto-linked by PI niche
+      </div>
+    </div>
+  `;
+}
+function injectOncoBinduPitch(rowNum) {
+  const r = ALL_ROWS.find(x => String(x.rowNumber) === String(rowNum));
+  if (!r) return;
+
+  const context = `${r.PI_Research_Focus || ""} ${r.Core_Topics || ""} ${r.University_or_Institute || ""}`.toLowerCase();
+  const fit = analyzeBinduStrategicFit(r);
+  const lastName = String(r.Professor_Name || "Professor").replace(/Dr\.|Prof\./gi, "").trim().split(" ").pop();
+
+  let workbenchLine = "my interactive Actionable Oncogenomics Explorer & Consensus Somatic Variant Filter (https://oncobindu.com)";
+  let skillFocus = "somatic mutation benchmarking, clonal VAF deconvolution, and public multi-omics mining (TCGA/CPTAC/GEO)";
+
+  if (/sc-?rna|single-cell|spatial|tme|microenvironment|immune/.test(context)) {
+    workbenchLine = "my interactive scRNA-seq Tumor-Immune UMAP (Scanpy) & Spatial TME (Squidpy) Workbenches (https://oncobindu.com)";
+    skillFocus = "single-cell transcriptomic clustering, spatial neighborhood mapping, and marker deconvolution";
+  } else if (/deep learning|neural|graph|network|ai|machine learning|biomarker|signal/.test(context)) {
+    workbenchLine = "my Biomedical ML & Complex Network AI builds—including Visibility Graph topology & RNN sequence modeling (https://oncobindu.com)";
+    skillFocus = "graph-theoretic biomarker extraction, sequence modeling, and leakage-free ML validation";
+  } else if (/structural|crispr|sequence|motif|protein|evolution|phylogen/.test(context)) {
+    workbenchLine = "my automated DNA Sequence Analysis Suite & reproducible Python/Biopython QC pipelines (https://oncobindu.com)";
+    skillFocus = "sliding-window sequence profiling, motif discovery, and evolutionary/functional genomics";
+  }
+
+  const durationPitch = fit.isHyd
+    ? "a Summer 2027 dry-lab internship (May–July 2027) continuing directly into my 1-year B.Tech. Final Year Dissertation (July 2027 – May 2028) in Hyderabad"
+    : "a Summer 2027 computational research internship (May–July 2027, on-site or hybrid/remote) extending into my 2027–2028 B.Tech. dissertation";
+
+  const subject = `B.Tech. Bioinformatics (3rd Yr) – Dry-Lab Computational Genomics Inquiry (Summer 2027 & Thesis)`;
+  const body =
+    `Dear Prof. ${lastName},\n\n` +
+    `I am Hima Bindu Kanumuri, a 3rd-year B.Tech. Bioinformatics student at Amity University with prior molecular biology R&D experience (Revelations Biotech) and active faculty-mentored ML research (Amity × IIIT Kottayam).\n\n` +
+    `Following your group's work at ${r.University_or_Institute || "your lab"}, I am writing to inquire about ${durationPitch} ahead of my Fall 2028 direct-Ph.D. applications.\n\n` +
+    `Focusing strictly on non-clinical dry-lab workflows, I require zero wet-lab bench overhead and can contribute immediately to ${skillFocus} using public cohorts (TCGA/GEO/SRA) or de-identified lab datasets. You can inspect my live Python/R pipelines and tools at ${workbenchLine}.\n\n` +
+    `I have attached my CV and would welcome a brief 10-minute discussion or a starter data-analysis benchmark task.\n\n` +
+    `Warm regards,\nHima Bindu Kanumuri\nB.Tech. Bioinformatics (2024–2028) | https://oncobindu.com`;
+
+  const editBox = document.getElementById(`edit-${rowNum}`);
+  if (editBox) editBox.style.display = "block";
+  document.getElementById(`inp-subj-${rowNum}`).value = subject;
+  document.getElementById(`inp-body-${rowNum}`).value = body;
+  document.getElementById(`wc-${rowNum}`).textContent = countWords(body);
+}
+
+function generateLorBragSheet(rowNum) {
+  const r = ALL_ROWS.find(x => String(x.rowNumber) === String(rowNum));
+  if (!r) return;
+  const box = document.getElementById(`asset-${rowNum}`);
+  box.style.display = "block";
+  box.innerHTML = linkifyBrief(
+    `🎓 LOR Brag-Sheet Packet for ${r.Professor_Name || "Recommender"} (${r.University_or_Institute || ""})\n` +
+    `--------------------------------------------------\n` +
+    `• Candidate: Hima Bindu Kanumuri — B.Tech. Bioinformatics (2024–2028), Amity University\n` +
+    `• Target Program: Fall 2028 Direct-Entry Ph.D. (Computational Oncology, Genomics & Biomedical AI)\n` +
+    `• Target Regions: US, UK, Europe (EMBL/IMPRS), Asia-Pacific (SINGA/RTP), India (PMRF)\n` +
+    `• Live Portfolio & Code: https://oncobindu.com (Actionable Variant Explorer, scRNA-seq/Spatial Workbenches, DNA QC Suite)\n` +
+    `• Prior Wet-Lab R&D: Revelations Biotech Pvt. Ltd. (Molecular biology & Sanger sequencing workflows)\n` +
+    `• Ongoing Manuscripts: (1) EEG Topological Biomarkers via Visibility Graph Analysis; (2) RNNs for Biomedical Signals (Amity × IIIT Kottayam)\n` +
+    `• Key Points to Highlight in Letter:\n` +
+    `  1. Independent dry-lab execution & reproducible Python/R/Linux pipeline engineering.\n` +
+    `  2. Ability to bridge experimental assay mechanics with statistical/ML validation (zero data leakage, FDR rigor).\n` +
+    `  3. Readiness for direct Ph.D. research without requiring a preliminary Master's degree.`
+  );
+}
+
+    function renderList() {
     populateEvaluatorDropdown();
+    renderCareerCommandStrip();
 
     const piFilter = document.getElementById("piFilter")?.value || "ALL";
     const regFilter = document.getElementById("regionFilter")?.value || "ALL";
@@ -395,7 +571,6 @@
       const citVal = Number(r.PI_Citations || 0);
       const impactBadge = hVal
         ? `<span class="badge" title="${citVal.toLocaleString()} total citations">📈 h-index: ${hVal}${citVal ? ` (${citVal >= 1000 ? (citVal / 1000).toFixed(1) + 'k' : citVal} cit.)` : ""}</span>` : "";
-
       const gateStr = String(r.Four_Gate_Verdict || "");
       const gateClass = gateStr.includes("🛑") ? "warn" : (gateStr.includes("✅") ? "ok" : "");
       const gateBadge = gateStr
@@ -408,10 +583,16 @@
       const oppBadge = oppScore
         ? `<span class="badge ${oppScore >= 8 ? 'ok' : 'warn'}">🎯 Opp: ${oppScore}/10</span>` : "";
 
+      const fit = analyzeBinduStrategicFit(r);
+      const strategicBadges =
+        `<span class="badge ${fit.isClinicalWarn ? 'warn' : 'ok'}">${fit.dataTrack}</span> ` +
+        (fit.globalBridge ? `<span class="badge ok" style="border-color:#38bdf8;color:#38bdf8;">${fit.globalBridge}</span> ` : "") +
+        `<span class="badge" style="border-color:#a855f7;color:#d8b4fe;">${fit.continuity}</span>`;
+
       const roleBadge = r.Seniority_Role ? `<span class="badge">${r.Seniority_Role}</span>` : "";
       const indBadge = String(r.Industry_Ties || "").includes("Yes") ? `<span class="badge ok">${r.Industry_Ties}</span>` : "";
       const trialBadge = String(r.Active_Clinical_Trials || "").includes("🏥")
-        ? `<span class="badge ok" title="${r.Active_Clinical_Trials}">🏥 Active Clinical Trial</span>` : "";
+        ? `<span class="badge warn" title="${r.Active_Clinical_Trials}">🏥 Active Clinical Trial (Public Data Only)</span>` : "";
       const patentBadge = String(r.Patent_IP_Count || "").includes("💡") ? `<span class="badge ok">${r.Patent_IP_Count}</span>` : "";
       const orcidLinkHtml = r.PI_ORCID_URL && r.PI_ORCID_URL !== "Not found"
         ? `<a href="${r.PI_ORCID_URL}" target="_blank" rel="noopener" class="badge" style="text-decoration:none;color:#38bdf8;">🆔 ORCID</a>` : "";
@@ -453,7 +634,8 @@
           `<div class="pi-header">`,
             `<div>`,
               `<strong>${r.Professor_Name || ""}</strong> <span class="muted">(${r.Region || "India"})</span> ${wcBadge} ${mxBadge} ${grantBadge} ${offerBadge} ${impactBadge}<br/>`,
-              `<div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:4px;">${gateBadge} ${fitSummaryBadge} ${oppBadge} ${roleBadge} ${indBadge} ${trialBadge} ${patentBadge} ${archBadge} ${clusterBadge} ${waBadge} ${objBadge} ${orcidLinkHtml}</div>`,
+              `<div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:4px;">${gateBadge} ${fitSummaryBadge} ${oppBadge} ${strategicBadges}</div>`,
+              `<div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:4px;">${roleBadge} ${indBadge} ${trialBadge} ${patentBadge} ${archBadge} ${clusterBadge} ${waBadge} ${objBadge} ${orcidLinkHtml}</div>`,
               `<span class="muted">${r.University_or_Institute || ""} • <b>${r.PI_Email || "No email yet"}</b></span><br/>`,
               `<span class="muted" style="color:#38bdf8;">${r.Fit_Score_and_Angle || ""}</span><br/>`,
               `<span class="muted">🕒 Best Send: ${r.Optimal_Send_IST || "Tue–Thu 8:30 AM IST"}</span>`,
@@ -465,14 +647,16 @@
             `</div>`,
             `<div class="badge ok">${r.Outreach_Status || "Ready"}</div>`,
           `</div>`,
-          `<div style="margin-top:10px;">`,
+          `<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;">`,
             `<button class="secondary" onclick="generateDraft(${r.rowNumber}, this)">✨ Generate / Refresh</button>`,
+            `<button class="secondary" style="border-color:#38bdf8;color:#38bdf8;" onclick="injectOncoBinduPitch(${r.rowNumber})">🧬 OncoBindu Pitch</button>`,
             `<button onclick="pushGmail(${r.rowNumber}, 'initial', this)">✉️ Push Gmail Draft</button>`,
             `<button class="secondary" onclick="pushGmail(${r.rowNumber}, 'followup', this)">⏳ 10d Follow-Up</button>`,
             `<button class="secondary" onclick="toggleBox('edit-${r.rowNumber}')">✏️ Edit Draft</button>`,
             `<button class="secondary" onclick="fetchAsset(${r.rowNumber}, 'interview', this)">🎯 Interview Prep</button>`,
             `<button class="secondary" onclick="fetchAsset(${r.rowNumber}, 'sop', this)">📄 250w Portal SOP</button>`,
             `<button class="secondary" onclick="fetchAsset(${r.rowNumber}, 'peer', this)">🤝 Peer Note</button>`,
+            `<button class="secondary" style="border-color:#a855f7;color:#d8b4fe;" onclick="generateLorBragSheet(${r.rowNumber})">🎓 LOR Brag-Sheet</button>`,
             `<button class="secondary" onclick="openEvaluatorForRow(${r.rowNumber})">⚖️ Evaluate Offer</button>`,
             `<button class="secondary" onclick="promptOutcomeLog(${r.rowNumber}, '${safeName}', this)">🏷️ Log Outcome</button>`,
             `<button class="secondary" style="color:#f87171;" onclick="deleteSinglePI(${r.rowNumber}, '${safeName}', this)">🗑️</button>`,
@@ -495,7 +679,6 @@
     }).join("");
   }
 
- 
   function toggleBox(id) {
     const el = document.getElementById(id);
     el.style.display = el.style.display === "block" ? "none" : "block";
@@ -1029,6 +1212,60 @@ async function saveEdits(row, btn) {
       .replace(/(https?:\/\/[^\s|<]+)/g, '<a href="$1" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:underline;">$1</a>')
       .replace(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g, '<a href="mailto:$1" style="color:#10b981;text-decoration:underline;">$1</a>');
   }
+/**
+ * Dynamically matches a PI's research keywords to Hima Bindu's live
+ * OncoBindu workbenches and constructs a high-conversion 14-month pitch.
+ */
+function buildDynamicOncoBinduPitch(pi) {
+  const context = `${pi.Department || ''} ${pi.Grant_Funding_Signal || ''} ${pi.Recent_Papers || ''}`.toLowerCase();
+  
+  let matchedSkill = "computational oncogenomics, somatic variant benchmarking, and multi-omics data mining (TCGA/CPTAC/GEO)";
+  let portfolioHook = "interactive Actionable Oncogenomics Explorer & Consensus Somatic Variant Filter (https://oncobindu.com)";
+  let labValueAdd = "automate NGS QC, run reproducible Python/R variant-calling pipelines, or mine public cohorts alongside your lab's experimental data—requiring zero wet-lab bench space or clinical IRB clearance";
+
+  // Match 1: Single-Cell / Spatial / TME
+  if (/sc-?rna|single-cell|spatial|tme|microenvironment|immune/.test(context)) {
+    matchedSkill = "single-cell RNA-seq clustering (Scanpy) and spatial tumor-microenvironment mapping (Squidpy)";
+    portfolioHook = "Single-Cell & Spatial TME Workbenches (https://oncobindu.com)";
+    labValueAdd = "build reproducible Scanpy/Squidpy analysis pipelines for your sequencing datasets without needing wet-lab bench space";
+  } 
+  // Match 2: Biomedical AI / Graph Networks / Deep Learning
+  else if (/deep learning|neural|graph|network|ai|machine learning|biomarker|signal/.test(context)) {
+    matchedSkill = "biomedical deep learning (RNN/LSTM) and complex network topology modeling (Visibility Graph analysis)";
+    portfolioHook = "Biomedical ML & Network AI builds (https://oncobindu.com)";
+    labValueAdd = "develop and benchmark machine learning or graph-theoretic models on your lab's non-clinical/public omics or signal datasets";
+  }
+  // Match 3: Structural / Sequence / CRISPR
+  else if (/structural|crispr|sequence|motif|protein|evolution|phylogen/.test(context)) {
+    matchedSkill = "sequence alignment, ORF/motif profiling, and evolutionary genomics pipelines in Python/Biopython";
+    portfolioHook = "DNA Sequence Analysis Suite & Reproducible Pipelines (https://oncobindu.com)";
+    labValueAdd = "automate sequence QC, CRISPR screen analysis, or evolutionary benchmarking from day one";
+  }
+
+  const isLocalHyd = String(pi.Region || '').toLowerCase().includes('hyderabad');
+  const durationAsk = isLocalHyd
+    ? "a Summer 2027 research internship (May–July 2027) seamlessly extending into my 1-year B.Tech. Final Year Dissertation (July 2027 – May 2028) in Hyderabad"
+    : "a Summer 2027 computational research internship (May–July 2027, on-site or hybrid/remote) with potential continuation into my 2027–2028 B.Tech. dissertation";
+
+  return `Subject: B.Tech. Bioinformatics (3rd Yr) – Computational Genomics / Dry-Lab Research Inquiry (Summer 2027 & 1-Yr Thesis)
+
+Dear Prof. ${pi.Professor_Name},
+
+I am Hima Bindu Kanumuri, a 3rd-year (6th Semester) B.Tech. Bioinformatics student at Amity University with prior molecular biology R&D training (Revelations Biotech) and active faculty-mentored research in biomedical machine learning (Amity × IIIT Kottayam).
+
+Having followed your group's work at ${pi.University_or_Institute}, I am writing to inquire about ${durationAsk} ahead of my Fall 2028 direct-Ph.D. applications.
+
+Because my focus is purely dry-lab and non-clinical computational biology, I can contribute immediately with zero wet-lab reagent overhead—specifically to ${labValueAdd}. My background aligns closely with your lab's focus through my work in ${matchedSkill}.
+
+You can inspect my live Python/R pipelines and interactive bioinformatics tools directly on my research portfolio: ${portfolioHook}.
+
+I have attached my CV and would welcome a brief 10-minute chat or a small trial data-analysis task to demonstrate how I can support your team.
+
+Warm regards,
+Hima Bindu Kanumuri
+B.Tech. Bioinformatics (2024–2028)
+Portfolio: https://oncobindu.com | GitHub | +91 83090 58155`;
+}
 
   </script>
 </body>
