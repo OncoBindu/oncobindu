@@ -272,7 +272,7 @@
     return await res.json();
   }
 
-  async function unlockApp() {
+    async function unlockApp() {
     ACTIVE_PIN = document.getElementById("pinInput").value.trim();
     const msgEl = document.getElementById("lockMsg");
     msgEl.textContent = "Connecting...";
@@ -283,7 +283,6 @@
         return;
       }
       ALL_ROWS = data.rows || [];
-      populateEvaluatorDropdown();
       document.getElementById("lockScreen").classList.add("hidden");
       document.getElementById("mainApp").classList.remove("hidden");
       document.getElementById("modeBadge").textContent = data.safeTestMode
@@ -294,7 +293,6 @@
       msgEl.textContent = "Connection failed (" + e.message + ").";
     }
   }
-
   function populateEvaluatorDropdown() {
   const evSel = document.getElementById("evRowSelect");
   if (evSel) {
@@ -868,9 +866,9 @@ async function saveEdits(row, btn) {
     }
     btn.disabled = false;
   }
-
-  async function fillAllBlank(btn) {
-    btn.disabled = true; btn.textContent = "Auto-Filling (Max 10)...";
+  
+    async function fillAllBlank(btn) {
+    btn.disabled = true; btn.textContent = "Auto-Filling Batch (3)...";
     const res = await apiCall({ action: "fillAllBlank" });
     alert(res.status === "ok" ? res.result.message : ("Error: " + res.message));
     await unlockApp();
