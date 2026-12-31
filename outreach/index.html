@@ -75,24 +75,27 @@
         </div>
       </div>
 
-      <div style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px;">
+        <div style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px;">
         <div class="grid-2" style="margin-bottom:6px;">
-          <input id="searchBox" placeholder="🔎 Instant filter by PI name, institute, or keyword..." oninput="renderList()" style="margin:0;" />
+          <select id="piFilter" onchange="renderList()" style="margin:0;">
+            <option value="ALL">👤 PI: All PIs</option>
+          </select>
           <div style="display:flex;gap:6px;">
-            <select id="regionFilter" onchange="renderList()" style="margin:0;">
+            <select id="regionFilter" onchange="document.getElementById('piFilter').value='ALL'; renderList();" style="margin:0;">
               <option value="ALL">🌍 All Regions</option>
               <option value="INDIA">🇮🇳 India Only</option>
               <option value="INTL">✈️ International Only</option>
               <option value="HYD">📍 Hyderabad Local Only</option>
             </select>
-            <select id="sortFilter" onchange="renderList()" style="margin:0;">
+            <select id="sortFilter" onchange="document.getElementById('piFilter').value='ALL'; renderList();" style="margin:0;">
               <option value="SHEET">Order: Sheet Default</option>
+              <option value="OPP_DESC">Sort: Opportunity Score (10 → 1)</option>
+              <option value="HINDEX_DESC">Sort: Highest h-index (Senior PIs)</option>
               <option value="SCORE_DESC">Sort: Highest Fit (10 → 1)</option>
-              <option value="GRANT_FIRST">Sort: Grant-Funded First</option>
+              <option value="GRANT_FIRST">Sort: Grant-Funded First (🏆 → 💰)</option>
             </select>
           </div>
         </div>
-
         <div style="margin-top:6px;">
           <button class="secondary active-pill" onclick="setFilter('ALL', this)">All Labs</button>
           <button class="secondary" onclick="setFilter('TOP_PRIORITY', this)">🟢 Top Priority</button>
@@ -294,11 +297,37 @@
   }
 
   function populateEvaluatorDropdown() {
-    const sel = document.getElementById("evRowSelect");
-    if (!sel) return;
-    sel.innerHTML = '<option value="">-- Select Target PI from Sheet --</option>' +
-      ALL_ROWS.map(r => `<option value="${r.rowNumber}">${r.Professor_Name} (${r.University_or_Institute})</option>`).join("");
+  const evSel = document.getElementById("evRowSelect");
+  if (evSel) {
+    const curEv = evSel.value;
+    const evOpts = ['<option value="">-- Select Target PI from Sheet --</option>'];
+    ALL_ROWS.forEach(r => {
+      const name = r.Professor_Name || `Row ${r.rowNumber}`;
+      const inst = r.University_or_Institute ? ` — ${r.University_or_Institute}` : "";
+      evOpts.push(`<option value="${r.rowNumber}">${name}${inst}</option>`);
+    });
+    evSel.innerHTML = evOpts.join("");
+    if (curEv) evSel.value = curEv;
   }
+
+  const piSel = document.getElementById("piFilter");
+  if (piSel) {
+    const curPi = piSel.value || "ALL";
+    const sorted = [...ALL_ROWS].sort((a, b) =>
+      String(a.Professor_Name || "").localeCompare(String(b.Professor_Name || ""))
+    );
+    const opts = [`<option value="ALL">👤 PI: All PIs (${ALL_ROWS.length})</option>`];
+    sorted.forEach(r => {
+      const name = String(r.Professor_Name || "").trim();
+      if (!name) return;
+      const inst = r.University_or_Institute ? ` — ${r.University_or_Institute}` : "";
+      opts.push(`<option value="${r.rowNumber}">${name}${inst}</option>`);
+    });
+    piSel.innerHTML = opts.join("");
+    piSel.value = curPi;
+  }
+}
+
 
   function setFilter(filter, btn) {
     CURRENT_FILTER = filter;
@@ -632,8 +661,13 @@ function prefillEvaluatorFromRow(rowNum) {
 }
 
 async function runAutoOfferEval(btn) {
-  const row = document.getElementById("evRowSelect").value;
-  if (!row) { alert("Select a Target PI first."); return; }
+  const sel = document.getElementById("evRowSelect");
+  if (sel && !sel.value && sel.options.length > 1) {
+    sel.selectedIndex = 1;
+    prefillEvaluatorFromRow(sel.value);
+  }
+  const row = sel ? sel.value : "";
+  if (!row) { alert("No PIs loaded in the Sheet yet."); return; }
 
   const box = document.getElementById("evResult");
   box.style.display = "block";
@@ -736,7 +770,7 @@ async function copyPostCallRecap(btn) {
   } catch (e) {}
 }
 
-  function applyMasterSortAndKPIs(filtered, sortBy) {
+   function applyMasterSortAndKPIs(filtered, sortBy) {
   let list = [...filtered];
 
   if (CURRENT_FILTER === "GRANT_ONLY") {
@@ -746,16 +780,26 @@ async function copyPostCallRecap(btn) {
     });
   }
 
-  if (sortBy === "OPP_DESC") {
+  if (sortBy === "SHEET") {
+    list.sort((a, b) => Number(a.rowNumber || 0) - Number(b.rowNumber || 0));
+  } else if (sortBy === "OPP_DESC") {
     list.sort((a, b) => Number(b.Opportunity_Score || 0) - Number(a.Opportunity_Score || 0));
   } else if (sortBy === "HINDEX_DESC") {
     list.sort((a, b) => Number(b.PI_h_index || 0) - Number(a.PI_h_index || 0));
-  } else if (sortBy === "GRANT_FIRST") {
+  } else if (sortBy === "SCORE_DESC") {
     list.sort((a, b) => {
-      const aHas = String(a.Grant_Funding_Signal || "").includes("🏆") || String(a.Grant_Funding_Signal || "").includes("💰") ? 1 : 0;
-      const bHas = String(b.Grant_Funding_Signal || "").includes("🏆") || String(b.Grant_Funding_Signal || "").includes("💰") ? 1 : 0;
-      return bHas - aHas;
+      const sA = extractFitScore(a) || Number(a.Opportunity_Score || 0);
+      const sB = extractFitScore(b) || Number(b.Opportunity_Score || 0);
+      return sB - sA;
     });
+  } else if (sortBy === "GRANT_FIRST") {
+    const grantRank = (r) => {
+      const g = String(r.Grant_Funding_Signal || "");
+      if (g.includes("🏆")) return 2;
+      if (g.includes("💰")) return 1;
+      return 0;
+    };
+    list.sort((a, b) => grantRank(b) - grantRank(a));
   }
 
   const scores = list.map(x => Number(x.Opportunity_Score || 0)).filter(n => n > 0);
@@ -771,6 +815,8 @@ async function copyPostCallRecap(btn) {
 
   return list;
 }
+
+
 
 async function saveEdits(row, btn) {
     btn.disabled = true; btn.textContent = "Saving...";
