@@ -768,75 +768,95 @@ async function copyPostCallRecap(btn) {
   } catch (e) {}
 }
 
- function applyMasterSortAndKPIs(filtered, sortBy) {
-  let list = [...filtered];
-  const lens = document.getElementById("perspectiveFilter")?.value || "ALL";
-  const toNum = (val) => parseFloat(String(val || "").replace(/[^\d.]/g, "")) || 0;
+   function applyMasterSortAndKPIs(filtered, sortBy) {
+    let list = [...filtered];
+    const lens = document.getElementById("perspectiveFilter")?.value || "ALL";
+    const toNum = (val) => parseFloat(String(val || "").replace(/[^\d.]/g, "")) || 0;
 
-  if (CURRENT_FILTER === "GRANT_ONLY") {
-    list = list.filter(x => {
-      const g = String(x.Grant_Funding_Signal || "");
-      return g.includes("🏆") || g.includes("💰");
-    });
+    if (CURRENT_FILTER === "GRANT_ONLY") {
+      list = list.filter(x => {
+        const g = String(x.Grant_Funding_Signal || "");
+        return g.includes("🏆") || g.includes("💰");
+      });
+    }
+
+    // Smart Deep Perspective Lens (checks assessment tags + row keywords)
+    if (lens === "GATE_4") {
+      list = list.filter(x => {
+        const g = String(x.Four_Gate_Verdict || "");
+        return g.includes("4/4 Gates") || g.includes("✅ GO");
+      });
+    } else if (lens === "HYD_CLUSTER") {
+      list = list.filter(x => {
+        const blob = `${x.Bio_Cluster_Bridge || ""} ${x.Local_Hub_Flag || ""} ${x.University_or_Institute || ""}`.toLowerCase();
+        return /hyderabad|ccmb|cdfd|iiit|lvpei|aig|niper|uoh|basavatarakam|nims|apollo|bits/.test(blob);
+      });
+    } else if (lens === "CLINICAL_TRIAL") {
+      list = list.filter(x => {
+        const blob = `${x.Active_Clinical_Trials || ""} ${x.PI_Archetype || ""} ${x.PI_Research_Focus || ""} ${x.University_or_Institute || ""}`.toLowerCase();
+        return blob.includes("🏥") || /clinical|hospital|patient|cohort|trial|oncology center|cancer centre|mskcc|actrec|tmc/.test(blob);
+      });
+    } else if (lens === "OPEN_CODE") {
+      list = list.filter(x => {
+        const blob = `${x.Lab_Hiring_OpenCode || ""} ${x.PI_Research_Focus || ""} ${x.Quick_Decision_Signals || ""}`.toLowerCase();
+        return blob.includes("💻") || /github|software|pipeline|algorithm|computational|bioinformatics|cbioportal|intogen|bioconductor|machine learning|deep learning/.test(blob);
+      });
+    } else if (lens === "INDUSTRY_IP") {
+      list = list.filter(x => {
+        const blob = `${x.Industry_Ties || ""} ${x.Patent_IP_Count || ""} ${x.Grant_Funding_Signal || ""} ${x.University_or_Institute || ""}`.toLowerCase();
+        return blob.includes("yes") || blob.includes("💡") || blob.includes("🏢") || /private|r&d|strand|medgenome|genentech|biotech|pharma/.test(blob);
+      });
+    } else if (lens === "DREAM_PI") {
+      list = list.filter(x => {
+        const h = toNum(x.PI_h_index);
+        const arch = String(x.PI_Archetype || "") + String(x.Seniority_Role || "");
+        return h >= 35 || arch.includes("Senior Dream PI") || arch.includes("Senior PI");
+      });
+    } else if (lens === "MID_PI") {
+      list = list.filter(x => {
+        const h = toNum(x.PI_h_index);
+        const arch = String(x.Seniority_Role || "");
+        return (h >= 10 && h < 35) || arch.includes("Active PI");
+      });
+    }
+
+    // Apply Primary Sort
+    if (sortBy === "SHEET") {
+      list.sort((a, b) => Number(a.rowNumber || 0) - Number(b.rowNumber || 0));
+    } else if (sortBy === "OPP_DESC") {
+      list.sort((a, b) => toNum(b.Opportunity_Score) - toNum(a.Opportunity_Score));
+    } else if (sortBy === "HINDEX_DESC") {
+      list.sort((a, b) => toNum(b.PI_h_index) - toNum(a.PI_h_index));
+    } else if (sortBy === "SCORE_DESC") {
+      list.sort((a, b) => {
+        const sA = extractFitScore(a) || toNum(a.Opportunity_Score);
+        const sB = extractFitScore(b) || toNum(b.Opportunity_Score);
+        return sB - sA;
+      });
+    } else if (sortBy === "GRANT_FIRST") {
+      const grantRank = (r) => {
+        const g = String(r.Grant_Funding_Signal || "");
+        if (g.includes("🏆")) return 2;
+        if (g.includes("💰")) return 1;
+        return 0;
+      };
+      list.sort((a, b) => grantRank(b) - grantRank(a));
+    }
+
+    // Update Top 4-Card KPI Strip
+    const scores = list.map(x => toNum(x.Opportunity_Score)).filter(n => n > 0);
+    const avgEl = document.getElementById("kpiAvgScore");
+    const primeEl = document.getElementById("kpiPrimeGrants");
+    const indEl = document.getElementById("kpiIndustry");
+    const verEl = document.getElementById("kpiVerified");
+
+    if (avgEl) avgEl.textContent = scores.length ? `${(scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1)} / 10` : "- / 10";
+    if (primeEl) primeEl.textContent = list.filter(x => String(x.Recent_Funding || x.Grant_Funding_Signal || "").includes("🏆")).length;
+    if (indEl) indEl.textContent = list.filter(x => String(x.Industry_Ties || "").includes("Yes")).length;
+    if (verEl) verEl.textContent = list.filter(x => String(x.PI_Email || "").includes("@") && !String(x.Email_MX_Status || "").includes("⚠️")).length;
+
+    return list;
   }
-
-  // Apply Deep Perspective Lens
-  if (lens === "GATE_4") {
-    list = list.filter(x => String(x.Four_Gate_Verdict || "").includes("4/4 Gates"));
-  } else if (lens === "HYD_CLUSTER") {
-    list = list.filter(x => String(x.Bio_Cluster_Bridge || "").includes("Hyderabad") || String(x.Local_Hub_Flag || "").includes("Hyderabad Local"));
-  } else if (lens === "CLINICAL_TRIAL") {
-    list = list.filter(x => String(x.Active_Clinical_Trials || "").includes("🏥") || String(x.PI_Archetype || "").includes("Clinical"));
-  } else if (lens === "OPEN_CODE") {
-    list = list.filter(x => String(x.Lab_Hiring_OpenCode || "").includes("💻"));
-  } else if (lens === "INDUSTRY_IP") {
-    list = list.filter(x => String(x.Industry_Ties || "").includes("Yes") || String(x.Patent_IP_Count || "").includes("💡"));
-  } else if (lens === "DREAM_PI") {
-    list = list.filter(x => toNum(x.PI_h_index) >= 35);
-  } else if (lens === "MID_PI") {
-    list = list.filter(x => {
-      const h = toNum(x.PI_h_index);
-      return h >= 10 && h < 35;
-    });
-  }
-
-  // Apply Primary Sort
-  if (sortBy === "SHEET") {
-    list.sort((a, b) => Number(a.rowNumber || 0) - Number(b.rowNumber || 0));
-  } else if (sortBy === "OPP_DESC") {
-    list.sort((a, b) => toNum(b.Opportunity_Score) - toNum(a.Opportunity_Score));
-  } else if (sortBy === "HINDEX_DESC") {
-    list.sort((a, b) => toNum(b.PI_h_index) - toNum(a.PI_h_index));
-  } else if (sortBy === "SCORE_DESC") {
-    list.sort((a, b) => {
-      const sA = extractFitScore(a) || toNum(a.Opportunity_Score);
-      const sB = extractFitScore(b) || toNum(b.Opportunity_Score);
-      return sB - sA;
-    });
-  } else if (sortBy === "GRANT_FIRST") {
-    const grantRank = (r) => {
-      const g = String(r.Grant_Funding_Signal || "");
-      if (g.includes("🏆")) return 2;
-      if (g.includes("💰")) return 1;
-      return 0;
-    };
-    list.sort((a, b) => grantRank(b) - grantRank(a));
-  }
-
-  // Update Top 4-Card KPI Strip
-  const scores = list.map(x => toNum(x.Opportunity_Score)).filter(n => n > 0);
-  const avgEl = document.getElementById("kpiAvgScore");
-  const primeEl = document.getElementById("kpiPrimeGrants");
-  const indEl = document.getElementById("kpiIndustry");
-  const verEl = document.getElementById("kpiVerified");
-
-  if (avgEl) avgEl.textContent = scores.length ? `${(scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1)} / 10` : "- / 10";
-  if (primeEl) primeEl.textContent = list.filter(x => String(x.Recent_Funding || x.Grant_Funding_Signal || "").includes("🏆")).length;
-  if (indEl) indEl.textContent = list.filter(x => String(x.Industry_Ties || "").includes("Yes")).length;
-  if (verEl) verEl.textContent = list.filter(x => String(x.PI_Email || "").includes("@") && !String(x.Email_MX_Status || "").includes("⚠️")).length;
-
-  return list;
-}
 
 async function saveEdits(row, btn) {
     btn.disabled = true; btn.textContent = "Saving...";
