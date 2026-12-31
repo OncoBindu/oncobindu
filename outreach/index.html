@@ -344,8 +344,10 @@
     const m = String(r.Fit_Score_and_Angle || "").match(/^(\d+)\s*\/\s*10/);
     return m ? Number(m[1]) : 0;
   }
-  function renderList() {
-    const query = (document.getElementById("searchBox")?.value || "").trim().toLowerCase();
+    function renderList() {
+    populateEvaluatorDropdown();
+
+    const piFilter = document.getElementById("piFilter")?.value || "ALL";
     const regFilter = document.getElementById("regionFilter")?.value || "ALL";
     const sortBy = document.getElementById("sortFilter")?.value || "SHEET";
 
@@ -355,13 +357,11 @@
       const signals = String(r.Quick_Decision_Signals || "");
       const grant = String(r.Grant_Funding_Signal || "");
 
-      if (query) {
-        const blob = `${r.Professor_Name || ""} ${r.University_or_Institute || ""} ${r.PI_Research_Focus || ""} ${r.Core_Topics || ""} ${r.PI_Email || ""}`.toLowerCase();
-        if (!blob.includes(query)) return false;
-      }
+      if (piFilter !== "ALL" && String(r.rowNumber) !== String(piFilter)) return false;
       if (regFilter === "INDIA" && reg !== "india") return false;
       if (regFilter === "INTL" && reg === "india") return false;
       if (regFilter === "HYD" && !signals.includes("Hyderabad Local") && !String(r.Local_Hub_Flag || "").includes("Hyderabad Local")) return false;
+
 
       if (CURRENT_FILTER === "TOP_PRIORITY") return signals.includes("TOP PRIORITY");
       if (CURRENT_FILTER === "HIGH_FIT") return extractFitScore(r) >= 8;
