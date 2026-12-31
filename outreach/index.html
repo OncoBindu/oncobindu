@@ -7,9 +7,8 @@
   <title>Private Access | OncoBindu</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0b1120" />
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Bindu App" />
   <style>
@@ -40,16 +39,17 @@
 <body>
 <div class="container">
   <header>
-  <div>
-    <h1>Bindu App</h1>
-    <div class="muted">Deliverability &amp; Decision Strip</div>
-  </div>
-  <div style="display:flex;gap:6px;align-items:center;">
-    <button id="installAppBtn" class="badge ok" style="cursor:pointer;" onclick="triggerPwaInstall()">📲 Install</button>
-    <a href="/" class="badge" style="text-decoration:none;">← Home</a>
-    <a id="gmailDraftsLink" href="#" target="_blank" class="badge" style="text-decoration:none;">Drafts</a>
-  </div>
-</header>
+    <div>
+      <h1>Bindu App</h1>
+      <div class="muted">Deliverability &amp; Decision Strip</div>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <button id="installAppBtn" class="badge ok" style="cursor:pointer;" onclick="triggerPwaInstall()">📲 Install</button>
+      <a href="/" class="badge" style="text-decoration:none;">← Home</a>
+      <a id="gmailDraftsLink" href="#" target="_blank" class="badge" style="text-decoration:none;">Drafts</a>
+    </div>
+  </header>
+
   <div id="lockScreen" class="card" style="max-width:360px;margin:60px auto;">
     <h3 style="margin-top:0;">Restricted Access</h3>
     <input type="password" id="pinInput" placeholder="Enter Access PIN" onkeydown="if(event.key==='Enter')unlockApp()" />
@@ -58,6 +58,25 @@
   </div>
 
   <div id="mainApp" class="hidden">
+    <div id="kpiStrip" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:10px;">
+      <div class="card" style="padding:10px;margin:0;text-align:center;">
+        <div class="muted" style="font-size:0.75rem;">Avg Opportunity</div>
+        <strong id="kpiAvgScore" style="font-size:1.15rem;color:#38bdf8;">- / 10</strong>
+      </div>
+      <div class="card" style="padding:10px;margin:0;text-align:center;">
+        <div class="muted" style="font-size:0.75rem;">Prime Funded (GOI/Global)</div>
+        <strong id="kpiPrimeGrants" style="font-size:1.15rem;color:#10b981;">0</strong>
+      </div>
+      <div class="card" style="padding:10px;margin:0;text-align:center;">
+        <div class="muted" style="font-size:0.75rem;">Industry-Linked PIs</div>
+        <strong id="kpiIndustry" style="font-size:1.15rem;color:#f59e0b;">0</strong>
+      </div>
+      <div class="card" style="padding:10px;margin:0;text-align:center;">
+        <div class="muted" style="font-size:0.75rem;">Verified Emails Ready</div>
+        <strong id="kpiVerified" style="font-size:1.15rem;color:#e2e8f0;">0</strong>
+      </div>
+    </div>
+
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <div>
@@ -66,6 +85,8 @@
         </div>
         <div>
           <button onclick="togglePanel('discoverPanel')">🔍 Search Keyword &amp; Lab</button>
+          <button class="secondary" onclick="runSeedCurated(this)">🌱 Seed Curated Labs</button>
+          <button class="secondary" onclick="runWeeklyScout(this)">📰 Fresh 72h Papers</button>
           <button onclick="fillAllBlank(this)">⚡ Auto-Fill Blank Rows</button>
           <button class="secondary" onclick="togglePanel('bioPanel')">📋 Smart Paste Bio</button>
           <button class="secondary" onclick="togglePanel('addForm')">+ Manual PI</button>
@@ -74,10 +95,20 @@
           <button class="secondary" onclick="runEmailRecovery(this)">📧 Audit &amp; Fix Emails</button>
           <button class="secondary" onclick="downloadCSV()">📥 Backup CSV</button>
           <button class="secondary" style="color:#f87171;border-color:#7f1d1d;" onclick="openBulkCleanup(this)">🧹 Bulk Cleanup</button>
+          <select id="perspectiveFilter" onchange="if(document.getElementById('piFilter')) document.getElementById('piFilter').value='ALL'; renderList();" style="width:auto;">
+            <option value="ALL">🔭 Deep Lens: All Strategic Profiles</option>
+            <option value="GATE_4">✅ 4/4 Gates Passed (Zero Red Flags)</option>
+            <option value="HYD_CLUSTER">🌉 Hyderabad Bio-Cluster Bridge</option>
+            <option value="CLINICAL_TRIAL">🏥 Active Clinical Trials / Hospital Cohort</option>
+            <option value="OPEN_CODE">💻 GitHub / Open-Code (SSH/WFH Friendly)</option>
+            <option value="INDUSTRY_IP">🤝 Industry Ties or Patents / IP</option>
+            <option value="DREAM_PI">🎓 Senior Dream PIs (h-index ≥ 35)</option>
+            <option value="MID_PI">🎯 Mid-Size Active Labs (h-index 10–35)</option>
+          </select>
         </div>
       </div>
 
-        <div style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px;">
+      <div style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px;">
         <div class="grid-2" style="margin-bottom:6px;">
           <select id="piFilter" onchange="renderList()" style="margin:0;">
             <option value="ALL">👤 PI: All PIs</option>
@@ -98,6 +129,7 @@
             </select>
           </div>
         </div>
+
         <div style="margin-top:6px;">
           <button class="secondary active-pill" onclick="setFilter('ALL', this)">All Labs</button>
           <button class="secondary" onclick="setFilter('TOP_PRIORITY', this)">🟢 Top Priority</button>
@@ -110,50 +142,6 @@
         </div>
       </div>
     </div>
-
-    <!-- 1. TOP 4-CARD KPI STRIP: Paste right above <div class="toolbar"> inside <div id="mainApp"> -->
-<div id="kpiStrip" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:10px;">
-  <div class="card" style="padding:10px;margin:0;text-align:center;">
-    <div class="muted" style="font-size:0.75rem;">Avg Opportunity</div>
-    <strong id="kpiAvgScore" style="font-size:1.15rem;color:#38bdf8;">- / 10</strong>
-  </div>
-  <div class="card" style="padding:10px;margin:0;text-align:center;">
-    <div class="muted" style="font-size:0.75rem;">Prime Funded (GOI/Global)</div>
-    <strong id="kpiPrimeGrants" style="font-size:1.15rem;color:#10b981;">0</strong>
-  </div>
-  <div class="card" style="padding:10px;margin:0;text-align:center;">
-    <div class="muted" style="font-size:0.75rem;">Industry-Linked PIs</div>
-    <strong id="kpiIndustry" style="font-size:1.15rem;color:#f59e0b;">0</strong>
-  </div>
-  <div class="card" style="padding:10px;margin:0;text-align:center;">
-    <div class="muted" style="font-size:0.75rem;">Verified Emails Ready</div>
-    <strong id="kpiVerified" style="font-size:1.15rem;color:#e2e8f0;">0</strong>
-  </div>
-</div>
-
-<!-- 2. TOP ACTION BAR BUTTONS: Paste right next to "🔍 Search Keyword & Lab" -->
-<button class="secondary" onclick="runSeedCurated(this)">🌱 Seed Curated Labs</button>
-<button class="secondary" onclick="runWeeklyScout(this)">📰 Fresh 72h Papers</button>
-
-<select id="perspectiveFilter" onchange="if(document.getElementById('piFilter')) document.getElementById('piFilter').value='ALL'; renderList();" style="width:auto;">
-  <option value="ALL">🔭 Deep Lens: All Strategic Profiles</option>
-  <option value="GATE_4">✅ 4/4 Gates Passed (Zero Red Flags)</option>
-  <option value="HYD_CLUSTER">🌉 Hyderabad Bio-Cluster Bridge</option>
-  <option value="CLINICAL_TRIAL">🏥 Active Clinical Trials / Hospital Cohort</option>
-  <option value="OPEN_CODE">💻 GitHub / Open-Code (SSH/WFH Friendly)</option>
-  <option value="INDUSTRY_IP">🤝 Industry Ties or Patents / IP</option>
-  <option value="DREAM_PI">🎓 Senior Dream PIs (h-index ≥ 35)</option>
-  <option value="MID_PI">🎯 Mid-Size Active Labs (h-index 10–35)</option>
-</select>
-
-<!-- 4. OFFER EVALUATOR PANEL (<div id="evalPanel">):
-     A) Add onchange="prefillEvaluatorFromRow(this.value)" to <select id="evRowSelect">
-     B) Add these 4 buttons in the button row at the bottom of <div id="evalPanel"> -->
-<button onclick="runAutoOfferEval(this)">🤖 Auto-Evaluate From Sheet / Gmail Reply</button>
-<button class="secondary" onclick="evaluateAndSaveOffer(this)">💾 Recalculate &amp; Save Adjusted Terms</button>
-<button class="secondary" onclick="copyZoomAgenda(this)">📋 Copy Zoom Agenda</button>
-<button class="secondary" onclick="copyPostCallRecap(this)">📝 Copy 24h Post-Call Recap</button>
-   
     <div id="discoverPanel" class="card tool-panel hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <h3 style="margin:0;">🔍 On-the-Fly PI Search (Keyword + Lab / Institute)</h3>
@@ -190,6 +178,7 @@
       <textarea id="bioInput" rows="4" placeholder="Paste faculty bio text here..."></textarea>
       <button onclick="submitSmartBio(this)">Extract &amp; Add PI</button>
     </div>
+
     <div id="addForm" class="card tool-panel hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <h3 style="margin:0;">Add Target Principal Investigator</h3>
@@ -209,6 +198,7 @@
       <textarea id="newFocus" rows="2" placeholder="PI Research Focus / Key Lab Area"></textarea>
       <button onclick="submitNewPI(this)">Save PI to Sheet</button>
     </div>
+
     <div id="evalPanel" class="card tool-panel hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <h3 style="margin:0;">⚖️ Offer, Stipend &amp; Ph.D.-Timeline Evaluator (2027 → Fall 2028)</h3>
@@ -216,7 +206,7 @@
       </div>
       <p class="muted">Select a PI from your Sheet to score stipend, WFH flexibility, 2-week exam break &amp; Oct–Nov 2027 Ph.D. app bandwidth—and save the Scale &amp; Remarks directly into your Google Sheet.</p>
       <div class="grid-2">
-        <select id="evRowSelect">
+        <select id="evRowSelect" onchange="prefillEvaluatorFromRow(this.value)">
           <option value="">-- Select Target PI from Sheet --</option>
         </select>
         <select id="evMode">
@@ -251,7 +241,12 @@
           <option value="6">On-Premise Workstation Only (Limits WFH)</option>
         </select>
       </div>
-      <button onclick="evaluateAndSaveOffer(this)">Calculate Scale &amp; Save Remarks to Sheet</button>
+      <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">
+        <button onclick="runAutoOfferEval(this)">🤖 Auto-Evaluate From Sheet / Gmail Reply</button>
+        <button class="secondary" onclick="evaluateAndSaveOffer(this)">💾 Calculate &amp; Save Scale &amp; Remarks to Sheet</button>
+        <button class="secondary" onclick="copyZoomAgenda(this)">📋 Copy Zoom Agenda</button>
+        <button class="secondary" onclick="copyPostCallRecap(this)">📝 Copy 24h Post-Call Recap</button>
+      </div>
       <div id="evResult" class="asset-box" style="margin-top:12px;"></div>
     </div>
 
