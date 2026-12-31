@@ -8,7 +8,7 @@
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0b1120" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />function applyMasterSortAndKPIs
   <meta name="apple-mobile-web-app-title" content="Bindu App" />
   <style>
     :root { --bg: #0b1120; --card: #111827; --border: #1f2937; --accent: #38bdf8; --text: #f3f4f6; --muted: #9ca3af; --ok: #10b981; --warn: #f59e0b; }
@@ -773,8 +773,10 @@ async function copyPostCallRecap(btn) {
   } catch (e) {}
 }
 
-   function applyMasterSortAndKPIs(filtered, sortBy) {
+ function applyMasterSortAndKPIs(filtered, sortBy) {
   let list = [...filtered];
+  const lens = document.getElementById("perspectiveFilter")?.value || "ALL";
+  const toNum = (val) => parseFloat(String(val || "").replace(/[^\d.]/g, "")) || 0;
 
   if (CURRENT_FILTER === "GRANT_ONLY") {
     list = list.filter(x => {
@@ -783,16 +785,37 @@ async function copyPostCallRecap(btn) {
     });
   }
 
+  // Apply Deep Perspective Lens
+  if (lens === "GATE_4") {
+    list = list.filter(x => String(x.Four_Gate_Verdict || "").includes("4/4 Gates"));
+  } else if (lens === "HYD_CLUSTER") {
+    list = list.filter(x => String(x.Bio_Cluster_Bridge || "").includes("Hyderabad") || String(x.Local_Hub_Flag || "").includes("Hyderabad Local"));
+  } else if (lens === "CLINICAL_TRIAL") {
+    list = list.filter(x => String(x.Active_Clinical_Trials || "").includes("🏥") || String(x.PI_Archetype || "").includes("Clinical"));
+  } else if (lens === "OPEN_CODE") {
+    list = list.filter(x => String(x.Lab_Hiring_OpenCode || "").includes("💻"));
+  } else if (lens === "INDUSTRY_IP") {
+    list = list.filter(x => String(x.Industry_Ties || "").includes("Yes") || String(x.Patent_IP_Count || "").includes("💡"));
+  } else if (lens === "DREAM_PI") {
+    list = list.filter(x => toNum(x.PI_h_index) >= 35);
+  } else if (lens === "MID_PI") {
+    list = list.filter(x => {
+      const h = toNum(x.PI_h_index);
+      return h >= 10 && h < 35;
+    });
+  }
+
+  // Apply Primary Sort
   if (sortBy === "SHEET") {
     list.sort((a, b) => Number(a.rowNumber || 0) - Number(b.rowNumber || 0));
   } else if (sortBy === "OPP_DESC") {
-    list.sort((a, b) => Number(b.Opportunity_Score || 0) - Number(a.Opportunity_Score || 0));
+    list.sort((a, b) => toNum(b.Opportunity_Score) - toNum(a.Opportunity_Score));
   } else if (sortBy === "HINDEX_DESC") {
-    list.sort((a, b) => Number(b.PI_h_index || 0) - Number(a.PI_h_index || 0));
+    list.sort((a, b) => toNum(b.PI_h_index) - toNum(a.PI_h_index));
   } else if (sortBy === "SCORE_DESC") {
     list.sort((a, b) => {
-      const sA = extractFitScore(a) || Number(a.Opportunity_Score || 0);
-      const sB = extractFitScore(b) || Number(b.Opportunity_Score || 0);
+      const sA = extractFitScore(a) || toNum(a.Opportunity_Score);
+      const sB = extractFitScore(b) || toNum(b.Opportunity_Score);
       return sB - sA;
     });
   } else if (sortBy === "GRANT_FIRST") {
@@ -805,7 +828,8 @@ async function copyPostCallRecap(btn) {
     list.sort((a, b) => grantRank(b) - grantRank(a));
   }
 
-  const scores = list.map(x => Number(x.Opportunity_Score || 0)).filter(n => n > 0);
+  // Update Top 4-Card KPI Strip
+  const scores = list.map(x => toNum(x.Opportunity_Score)).filter(n => n > 0);
   const avgEl = document.getElementById("kpiAvgScore");
   const primeEl = document.getElementById("kpiPrimeGrants");
   const indEl = document.getElementById("kpiIndustry");
@@ -818,8 +842,6 @@ async function copyPostCallRecap(btn) {
 
   return list;
 }
-
-
 
 async function saveEdits(row, btn) {
     btn.disabled = true; btn.textContent = "Saving...";
