@@ -133,13 +133,16 @@
 <button class="secondary" onclick="runSeedCurated(this)">🌱 Seed Curated Labs</button>
 <button class="secondary" onclick="runWeeklyScout(this)">📰 Fresh 72h Papers</button>
 
-<!-- 3. SORT DROPDOWN: Replace your existing <select id="sortFilter"> options with these -->
-<select id="sortFilter" onchange="renderList()" style="width:auto;">
-  <option value="SHEET">Order: Sheet Default</option>
-  <option value="OPP_DESC">Sort: Opportunity Score (10 → 1)</option>
-  <option value="SCORE_DESC">Sort: Highest Fit (10 → 1)</option>
-  <option value="HINDEX_DESC">Sort: Highest h-index (Senior PIs)</option>
-  <option value="GRANT_FIRST">Sort: Grant-Funded First</option>
+<!-- 3. DEEP PERSPECTIVE LENS (Replaces duplicate sortFilter) -->
+<select id="perspectiveFilter" onchange="if(document.getElementById('piFilter')) document.getElementById('piFilter').value='ALL'; renderList();" style="width:auto;">
+  <option value="ALL">🔭 Deep Lens: All Strategic Profiles</option>
+  <option value="GATE_4">✅ 4/4 Gates Passed (Zero Red Flags)</option>
+  <option value="HYD_CLUSTER">🌉 Hyderabad Bio-Cluster Bridge</option>
+  <option value="CLINICAL_TRIAL">🏥 Active Clinical Trials / Hospital Cohort</option>
+  <option value="OPEN_CODE">💻 GitHub / Open-Code (SSH/WFH Friendly)</option>
+  <option value="INDUSTRY_IP">🤝 Industry Ties or Patents / IP</option>
+  <option value="DREAM_PI">🎓 Senior Dream PIs (h-index ≥ 35)</option>
+  <option value="MID_PI">🎯 Mid-Size Active Labs (h-index 10–35)</option>
 </select>
 
 <!-- 4. OFFER EVALUATOR PANEL (<div id="evalPanel">):
