@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OncoBindu Mission Control | Fall 2028 Global Direct-Ph.D. & M.S. Engine</title>
+  <style>
+    :root {
+      --bg: #070b14; --card: #0f172a; --panel: #131c31; --text: #f8fafc;
+      --muted: #94a3b8; --accent: #38bdf8; --ok: #10b981; --warn: #f59e0b;
+      --danger: #ef4444; --purple: #a855f7; --border: #1e293b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+    .container { max-width: 1180px; margin: 0 auto; padding: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .hidden { display: none !important; }
+    h1, h2, h3 { margin: 0 0 8px 0; }
+    .muted { color: var(--muted); font-size: 0.82rem; }
+    input, select, textarea { width: 100%; padding: 8px 10px; margin: 4px 0 8px; background: #090f1d; border: 1px solid var(--border); color: var(--text); border-radius: 8px; font-size: 0.86rem; }
+    input[type="checkbox"] { width: auto !important; display: inline-block; margin: 0 6px 0 0; vertical-align: middle; }
+    button { background: var(--accent); color: #050a14; border: none; padding: 7px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.8rem; }
+    button.secondary { background: #1e293b; color: var(--text); border: 1px solid #334155; }
+    button.active-pill { background: var(--accent) !important; color: #050a14 !important; border-color: var(--accent) !important; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; background: #1e293b; color: #cbd5e1; border: 1px solid #334155; }
+    .badge.ok { background: #064e3b; color: #6ee7b7; border-color: #059669; }
+    .badge.warn { background: #451a03; color: #fcd34d; border-color: #d97706; }
+    .badge.danger { background: #450a0a; color: #fca5a5; border-color: #dc2626; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .kpi-box { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .kpi-val { font-size: 1.25rem; font-weight: 800; color: var(--accent); margin-top: 2px; }
+    .editor-box, .asset-box { display: none; margin-top: 10px; padding: 12px; background: #090f1d; border: 1px solid #334155; border-radius: 10px; font-size: 0.83rem; }
+    .asset-box { border-left: 3px solid var(--accent); }
+    .counter-box { margin-top: 8px; padding: 8px 10px; background: #0b1326; border-left: 3px solid var(--purple); border-radius: 6px; font-size: 0.79rem; color: #e2e8f0; }
+  </style>
+</head>
+<body>
+  <div id="lockScreen" class="container" style="max-width:420px;margin-top:80px;">
+    <div class="card" style="text-align:center;padding:24px;">
+      <div class="badge ok" style="margin-bottom:8px;">RESTRICTED MISSION CONTROL</div>
+      <h2>🚀 Fall 2028 Global Admissions</h2>
+      <p class="muted">Deterministic Direct-Ph.D., Fast-Track &amp; Fellowship Engine</p>
+      <input id="pinInput" type="password" placeholder="Enter Command PIN" onkeydown="if(event.key==='Enter') unlockGradApp()" />
+      <button style="width:100%;padding:10px;" onclick="unlockGradApp()">Unlock Mission Control</button>
+      <p id="lockMsg" class="muted" style="color:#f87171;margin-top:8px;"></p>
+    </div>
+  </div>
+
+  <div id="mainApp" class="container hidden">
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h2 style="margin:0;">🚀 OncoBindu Mission Control // Fall 2028</h2>
+          <span id="modeBadge" class="badge warn">Connecting...</span>
+          <span id="countBadge" class="badge">0 Programs</span>
+        </div>
+        <div class="muted" style="margin-top:3px;">11-Country Deterministic Capture • Automatic Grad CV Attachment • Counter-Strategy &amp; Risk Engine</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <a href="/outreach/" class="badge" style="text-decoration:none;padding:7px 10px;color:#38bdf8;">🔬 Switch to Summer '27 Labs</a>
+        <button onclick="seedGradPrograms(this)">🌱 Seed 24 Global Programs</button>
+        <button class="secondary" onclick="reassessAllGrad(this)">🔄 Auto-Enrich &amp; Reassess</button>
+        <button class="secondary" style="border-color:#a855f7;color:#d8b4fe;" onclick="toggleDiscoverPanel()">🔭 AI Program Scout</button>
+        <button class="secondary" style="border-color:#10b981;color:#6ee7b7;" onclick="toggleDailyOpsPanel()">⚡ Daily Superhuman Protocol</button>
+      </div>
+    </div>
+
+    <div id="discoverPanel" class="card hidden" style="border-color:#a855f7;">
+      <strong style="color:#d8b4fe;">🔭 Auto-Discover Funded Global Programs (Zero Manual Typing)</strong>
+      <div class="grid-2" style="margin-top:6px;">
+        <div>
+          <label class="muted">Target Country / Corridor</label>
+          <select id="discCountry">
+            <option value="Germany">🇩🇪 Germany (Integrated Fast-Track / IMPRS / TVöD)</option>
+            <option value="USA">🇺🇸 USA (Direct-Ph.D. Umbrella / GRA / GTA)</option>
+            <option value="Singapore">🇸🇬 Singapore (SINGA / A*STAR RO)</option>
+            <option value="UK">🇬🇧 UK (1+3 / Sanger / Crick / iCASE)</option>
+            <option value="Switzerland">🇨🇭 Switzerland (ETH / EPFL / ESOP)</option>
+            <option value="Netherlands">🇳🇱 Netherlands (Salaried CAO / MSCA)</option>
+            <option value="Sweden">🇸🇪 Sweden (Karolinska / SciLifeLab)</option>
+            <option value="Japan">🇯🇵 Japan (MEXT / RIKEN / UTokyo)</option>
+            <option value="Canada">🇨🇦 Canada (Direct-Ph.D. / UofT / UBC)</option>
+            <option value="Australia">🇦🇺 Australia (RTP / Melbourne / Peter Mac)</option>
+          </select>
+        </div>
+        <div>
+          <label class="muted">Entry Vector</label>
+          <select id="discTrack">
+            <option value="Direct-Ph.D. / Integrated Fast-Track">Direct-Ph.D. / Integrated Fast-Track</option>
+            <option value="MSCA / Individual Grant Ph.D.">MSCA / Individual Grant Ph.D.</option>
+            <option value="Paid Research Associate Launchpad">Paid Research Associate Launchpad</option>
+            <option value="Fully Funded M.S. Safety">Fully Funded M.S. Safety</option>
+          </select>
+        </div>
+      </div>
+      <button onclick="runGradDiscovery(this)">🚀 Auto-Fetch &amp; Enrich 4 Programs</button>
+    </div>
+
+    <div id="dailyOpsPanel" class="card hidden" style="border-color:#10b981;"></div>
+    <div id="kpiStrip" class="grid-4" style="margin-bottom:12px;"></div>
+    <div id="microChartsStrip" class="grid-2" style="margin-bottom:12px;"></div>
+    <div id="countdownStrip" class="card"></div>
+    function renderMicroCharts(list) {
+      const t1 = list.filter(r => String(r.Risk_Tier || "").includes("Tier 1")).length;
+      const t2 = list.filter(r => String(r.Risk_Tier || "").includes("Tier 2")).length;
+      const t3 = list.filter(r => String(r.Risk_Tier || "").includes("Tier 3")).length;
+      const t4 = list.filter(r => String(r.Risk_Tier || "").includes("Tier 4")).length;
+      const total = Math.max(1, t1 + t2 + t3 + t4);
+
+      const missProb = Math.pow(0.88, t1) * Math.pow(0.72, t2) * Math.pow(0.60, t3) * Math.pow(0.45, t4);
+      const certaintyPct = list.length ? Math.min(99.9, (1 - missProb) * 100).toFixed(1) : "0.0";
+
+      const p1 = (t1 / total) * 100, p2 = (t2 / total) * 100, p3 = (t3 / total) * 100;
+      const topSurplus = [...list]
+        .map(r => ({
+          name: `${r.Country_Region} (${String(r.University_or_Institute || "").split(/[/(]/)[0].trim().slice(0, 14)})`,
+          net: (Number(r.Monthly_Stipend_USD) || 0) - (Number(r.Monthly_Living_USD) || 0)
+        }))
+        .sort((a, b) => b.net - a.net).slice(0, 5);
+      const maxNet = Math.max(1, ...topSurplus.map(x => x.net));
+
+      const barsHtml = topSurplus.map(x => {
+        const wPct = Math.max(6, Math.round((x.net / maxNet) * 100));
+        return `<div>
+          <div style="display:flex;justify-content:space-between;"><span>${x.name}</span><b style="color:#10b981;">+$${x.net.toLocaleString()}/mo</b></div>
+          <div style="background:#1e293b;height:6px;border-radius:4px;overflow:hidden;margin-top:2px;">
+            <div style="background:#10b981;height:100%;width:${wPct}%;"></div>
+          </div>
+        </div>`;
+      }).join("") || "<span class='muted'>Seed programs to render PPP savings bars.</span>";
+
+      document.getElementById("microChartsStrip").innerHTML = `
+        <div class="card" style="margin:0;">
+          <strong style="font-size:0.84rem;">🎯 4-Tier Failover Distribution &amp; Deterministic Certainty</strong>
+          <div style="display:flex;align-items:center;gap:14px;margin-top:8px;">
+            <svg width="88" height="88" viewBox="0 0 36 36">
+              <circle cx="18" cy="18" r="15.9" fill="none" stroke="#1e293b" stroke-width="3.6"></circle>
+              <circle cx="18" cy="18" r="15.9" fill="none" stroke="#a855f7" stroke-width="3.6" stroke-dasharray="${p1} ${100 - p1}" stroke-dashoffset="25"></circle>
+              <circle cx="18" cy="18" r="15.9" fill="none" stroke="#10b981" stroke-width="3.6" stroke-dasharray="${p2} ${100 - p2}" stroke-dashoffset="${25 - p1}"></circle>
+              <circle cx="18" cy="18" r="15.9" fill="none" stroke="#38bdf8" stroke-width="3.6" stroke-dasharray="${p3} ${100 - p3}" stroke-dashoffset="${25 - p1 - p2}"></circle>
+              <text x="18" y="19.5" text-anchor="middle" fill="#f8fafc" font-size="6.2" font-weight="bold">${certaintyPct}%</text>
+            </svg>
+            <div style="font-size:0.78rem;line-height:1.6;color:#cbd5e1;">
+              <div><span style="color:#a855f7;">■</span> <b>Tier 1 Reach Direct-Ph.D.:</b> ${t1}</div>
+              <div><span style="color:#10b981;">■</span> <b>Tier 2 High-ROI Fast-Track:</b> ${t2}</div>
+              <div><span style="color:#38bdf8;">■</span> <b>Tier 3 Funded M.S. Safety:</b> ${t3}</div>
+              <div><span style="color:#f59e0b;">■</span> <b>Tier 4 Paid RA Launchpad:</b> ${t4}</div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin:0;">
+          <strong style="font-size:0.84rem;">💰 Top 5 Net Monthly Savings (After Rent &amp; Tax, PPP USD)</strong>
+          <div style="margin-top:8px;display:grid;gap:5px;font-size:0.76rem;">${barsHtml}</div>
+        </div>
+      `;
+    }
+    const API_URL = "YOUR_DEPLOYED_APPS_SCRIPT_WEB_APP_URL";
+    let USER_PIN = "";
+
+    async function gradApiCall(payload) {
+      payload.pin = USER_PIN;
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    async function unlockGradApp() {
+      USER_PIN = document.getElementById("pinInput").value.trim();
+      if (!USER_PIN) return;
+      document.getElementById("lockMsg").textContent = "Authenticating Mission Control...";
+      try {
+        const res = await gradApiCall({ action: "getGradRows" });
+        if (res.status !== "ok") {
+          document.getElementById("lockMsg").textContent = res.message || "Invalid PIN";
+          return;
+        }
+        GRAD_ROWS = res.rows || [];
+        document.getElementById("lockScreen").classList.add("hidden");
+        document.getElementById("mainApp").classList.remove("hidden");
+        const mb = document.getElementById("modeBadge");
+        mb.textContent = res.safeTestMode ? "SAFE TEST MODE (info@oncobindu.com)" : "LIVE OUTREACH MODE";
+        mb.className = res.safeTestMode ? "badge warn" : "badge ok";
+        populateProgramDropdown();
+        renderCountdownCalendar();
+        renderGradList();
+      } catch (e) {
+        document.getElementById("lockMsg").textContent = "Connection error: " + e.message;
+      }
+    }
+
+    function populateProgramDropdown() {
+      const sel = document.getElementById("progFilter");
+      const cur = sel.value;
+      sel.innerHTML = `<option value="ALL">All Programs (${GRAD_ROWS.length})</option>` +
+        GRAD_ROWS.map(r => `<option value="${r.rowNumber}">${r.Country_Region} — ${r.University_or_Institute} (${r.Program_Name})</option>`).join("");
+      if (cur) sel.value = cur;
+    }
+
+    function setGradFilter(f, btn) {
+      CURRENT_GRAD_FILTER = f;
+      document.getElementById("progFilter").value = "ALL";
+      document.querySelectorAll("#pillBar button").forEach(b => b.classList.remove("active-pill"));
+      if (btn) btn.classList.add("active-pill");
+      renderGradList();
+    }
+
+    function resetGradFilters() {
+      CURRENT_GRAD_FILTER = "ALL";
+      ["progFilter", "countryFilter", "tierFilter"].forEach(id => document.getElementById(id).value = "ALL");
+      document.getElementById("sortFilter").value = "ROI_DESC";
+      document.querySelectorAll("#pillBar button").forEach((b, i) => b.classList.toggle("active-pill", i === 0));
+      renderGradList();
+    }
+
+    function toggleDiscoverPanel() { document.getElementById("discoverPanel").classList.toggle("hidden"); }
+
+    function toggleDailyOpsPanel() {
+      const box = document.getElementById("dailyOpsPanel");
+      box.classList.toggle("hidden");
+      if (box.classList.contains("hidden")) return;
+      const checks = JSON.parse(localStorage.getItem("bindu_daily_ooda") || "[false,false,false,false]");
+      const items = [
+        "08:00 AM IST — Shift-Left Audit: Verify hg38 build, MD5 checksums, leak-free CV splits & T-Minus milestones before coding",
+        "Lab Sprint — 48-Hour Working Artifact Rule: Ship v0.1 plot/table on public TCGA/GEO proxy if private lab data stalls >24h",
+        "Outreach Window — Execute 2 Asymmetric Moves: 1 tailored PI/Coordinator pitch (+Grad CV) + 1 Postdoc/GitHub PR side-door",
+        "Mentor Sync — Binary Decision Framing: Present Option A vs Option B with live plots instead of open-ended questions"
+      ];
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="color:#6ee7b7;">⚡ SpaceX / First-Principles Daily Operating Cadence (Zero-Failure Execution)</strong>
+          <button class="secondary" style="padding:2px 8px;" onclick="toggleDailyOpsPanel()">✕ Close</button>
+        </div>
+        <div style="display:grid;gap:6px;font-size:0.81rem;">
+          ${items.map((txt, i) => `<label style="display:flex;align-items:flex-start;gap:6px;cursor:pointer;background:#090f1d;padding:7px 9px;border-radius:6px;">
+            <input type="checkbox" ${checks[i] ? "checked" : ""} onchange="const c=JSON.parse(localStorage.getItem('bindu_daily_ooda')||'[false,false,false,false]');c[${i}]=this.checked;localStorage.setItem('bindu_daily_ooda',JSON.stringify(c));" />
+            <span>${txt}</span>
+          </label>`).join("")}
+        </div>`;
+    }
+
+    function buildUniversityCounterStrategy(r) {
+      const tier = String(r.Risk_Tier || "");
+      const country = String(r.Country_Region || "");
+      const gate = String(r.Gatekeeper_Mode || "");
+      const fac = String(r.Target_Faculty_2 || "target faculty").split(",")[0].trim();
+
+      if (tier.includes("Tier 1")) {
+        return `<b>⚡ SpaceX Counter-Maneuver (&lt;4% Admit Bottleneck):</b> Central committees filter out generic applicants. Open a clean PR/benchmark on ${fac}'s GitHub tool 60 days early, message their 2026 first-author postdoc (${r.First_Author_Postdoc || "lab scholar"}), and anchor SOP on bioRxiv DOI + 14m thesis.`;
+      }
+      if (country === "Germany" || country === "Netherlands" || country === "Sweden") {
+        return `<b>⚡ EU Fast-Track &amp; Vetting Counter-Maneuver:</b> Bypass 2-yr M.Sc. delay via 240-ECTS / Integrated Fast-Track route; file Germany APS on Aug 1, 2027, and pitch ${fac} as a zero-overhead dry-lab candidate for salaried TVöD/CAO/MSCA slots.`;
+      }
+      if (country === "Singapore" || country === "Japan") {
+        return `<b>⚡ APAC Zero-Debt Counter-Maneuver:</b> Lock PI endorsement from ${fac} 45 days before portal cutoff (MEXT May '27 / SINGA Dec '27); pair with A*STAR Research Officer / RIKEN IPA as an instant paid active-active failover.`;
+      }
+      if (gate.includes("PI-Gatekeeper")) {
+        return `<b>⚡ PI-Gatekeeper Counter-Maneuver:</b> Admission depends 90% on ${fac}'s direct sign-off. Send technical 150-word pitch citing their recent paper + OncoBindu.com workbench + Grad CV PDF to secure a 15-min Zoom pre-interview.`;
+      }
+      return `<b>⚡ Asymmetric Leverage Counter-Maneuver:</b> Request application fee waiver + MOI English waiver from coordinator immediately, and triangulate 3 distinct LORs across Thesis, AI, and Wet-Lab mentors.`;
+    }
+    function openGradOutreachStudio(rowNum, mode) {
+      const r = GRAD_ROWS.find(x => String(x.rowNumber) === String(rowNum));
+      if (!r) return;
+      document.getElementById(`edit-${rowNum}`).style.display = "block";
+
+      const subjEl = document.getElementById(`subj-${rowNum}`);
+      const bodyEl = document.getElementById(`body-${rowNum}`);
+      const fuEl = document.getElementById(`fu-${rowNum}`);
+      const fac = String(r.Target_Faculty_2 || "Professor").split(",")[0].trim();
+      const lastName = fac.replace(/Dr\.|Prof\.|,?\s*Ph\.?D\.?/gi, "").trim().split(" ").pop();
+      const siteUrl = ["https://", "oncobindu", ".", "com"].join("");
+
+      if (mode === "COORDINATOR") {
+        subjEl.value = `Fall 2028 ${r.Track_Type} – 4-Yr B.Tech. Eligibility & Fee Waiver Inquiry (${r.Program_Name})`;
+        bodyEl.value =
+          `Dear Graduate Admissions Coordinator,\n\n` +
+          `I am Hima Bindu Kanumuri, a final-year B.Tech. Bioinformatics student (4-year degree, 240 ECTS equivalent) at Amity University, preparing to apply to ${r.Program_Name} at ${r.University_or_Institute} for Fall 2028.\n\n` +
+          `Could you kindly confirm: (1) that a 4-year B.Tech. with a 1-year computational oncology dissertation qualifies directly for this track, (2) whether an official English Medium-of-Instruction (MOI) certificate waives IELTS/TOEFL, and (3) how an international applicant may request an application fee waiver?\n\n` +
+          `I have attached my Academic CV (PDF) for your reference. Thank you very much for your guidance.\n\n` +
+          `Warm regards,\nHima Bindu Kanumuri\nB.Tech. Bioinformatics (2024–2028) | ${siteUrl}`;
+      } else {
+        subjEl.value = `Prospective Fall 2028 Ph.D. Rotation / Fellow Inquiry – Computational Oncology (${r.University_or_Institute})`;
+        bodyEl.value =
+          `Dear Prof. ${lastName},\n\n` +
+          `I am Hima Bindu Kanumuri, a B.Tech. Bioinformatics researcher at Amity University completing a 14-month computational oncology dissertation alongside faculty-mentored deep learning research (Amity × IIIT Kottayam) and wet-lab Sanger R&D training.\n\n` +
+          `I am applying to ${r.Program_Name} at ${r.University_or_Institute} for Fall 2028 and hope to rotate/work in your group. My dry-lab pipelines in somatic variant VAF deconvolution, spatial TME modeling, and survival stratification (live at ${siteUrl}) align closely with your lab's direction.\n\n` +
+          `Are you anticipating taking new Fall 2028 doctoral students or pre-funded fellows? I have attached my Academic CV (PDF) and would welcome a brief 10-minute chat.\n\n` +
+          `Warm regards,\nHima Bindu Kanumuri\nB.Tech. Bioinformatics (2024–2028) | ${siteUrl}`;
+      }
+
+      if (!fuEl.value.trim()) {
+        fuEl.value =
+          `Dear Prof. ${lastName} / Admissions Team,\n\n` +
+          `Briefly following up on my note below regarding Fall 2028 admission to ${r.Program_Name}. I recently updated my reproducible cancer genomics workflows at ${siteUrl}.\n\n` +
+          `Thank you again for your time and consideration.\n\nWarm regards,\nHima Bindu Kanumuri`;
+      }
+    }
+
+    async function runGradAction(action, payload, btn) {
+      const orig = btn ? btn.textContent : "";
+      if (btn) { btn.disabled = true; btn.textContent = "Working..."; }
+      try {
+        const res = await gradApiCall(Object.assign({ action }, payload));
+        if (res.status === "ok") {
+          if (res.result && res.result.text && payload.row) {
+            const aBox = document.getElementById(`asset-${payload.row}`);
+            aBox.style.display = "block";
+            aBox.innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:6px;"><strong>✨ Generated Dossier Output</strong><button class="secondary" style="padding:2px 8px;" onclick="this.parentElement.parentElement.style.display='none'">✕</button></div><pre style="white-space:pre-wrap;font-family:inherit;margin:0;color:#e2e8f0;">${res.result.text}</pre>`;
+          } else {
+            alert(res.result?.message || "Completed!");
+            await unlockGradApp();
+          }
+        } else {
+          alert("Notice: " + res.message);
+        }
+      } catch (e) {
+        alert("Error: " + e.message);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = orig; }
+      }
+    }
+
+    function seedGradPrograms(btn) { runGradAction("seedGradPrograms", {}, btn); }
+    function reassessAllGrad(btn) { runGradAction("reassessAllGrad", {}, btn); }
+    function runGradDiscovery(btn) {
+      runGradAction("discoverGradPrograms", {
+        country: document.getElementById("discCountry").value,
+        track: document.getElementById("discTrack").value
+      }, btn);
+    }
+
+    async function saveGradEdits(row, btn) {
+      const orig = btn.textContent;
+      btn.disabled = true; btn.textContent = "Saving...";
+      try {
+        await gradApiCall({ action: "updateGradField", row, field: "Coordinator_or_PI_Email", value: document.getElementById(`em-${row}`).value });
+        await gradApiCall({ action: "updateGradField", row, field: "Subject_Line", value: document.getElementById(`subj-${row}`).value });
+        await gradApiCall({ action: "updateGradField", row, field: "Generated_Email", value: document.getElementById(`body-${row}`).value });
+        await gradApiCall({ action: "updateGradField", row, field: "Follow_Up_Draft", value: document.getElementById(`fu-${row}`).value });
+        alert("Saved sequence to MS_PhD_Tracker!");
+        await unlockGradApp();
+      } finally {
+        btn.disabled = false; btn.textContent = orig;
+      }
+    }
+    function renderGradList() {
+      const pf = document.getElementById("progFilter").value;
+      const cf = document.getElementById("countryFilter").value;
+      const tf = document.getElementById("tierFilter").value;
+      const sortBy = document.getElementById("sortFilter").value;
+      const toNum = v => parseFloat(String(v || "").replace(/[^\d.-]/g, "")) || 0;
+
+      let filtered = GRAD_ROWS.filter(r => {
+        if (pf !== "ALL") return String(r.rowNumber) === String(pf);
+        if (cf !== "ALL" && String(r.Country_Region) !== cf) return false;
+        if (tf !== "ALL" && !String(r.Risk_Tier || "").includes(tf)) return false;
+
+        const tr = String(r.Track_Type || "");
+        const fee = Number(r.App_Fee_USD || 0);
+        const wv = String(r.Fee_Waiver_Strategy || "");
+        const tu = String(r.Tuition_Status || "");
+        const st = String(r.Application_Status || "").toLowerCase();
+
+        if (CURRENT_GRAD_FILTER === "FAST_TRACK") return /Direct-Ph\.D\.|Fast-Track|Integrated|MSCA/i.test(tr);
+        if (CURRENT_GRAD_FILTER === "ZERO_FEE") return fee === 0 || /Waiver|Free/i.test(wv);
+        if (CURRENT_GRAD_FILTER === "SALARIED") return /Salary|Salaried|Tax-Free|TVöD|CAO/i.test(tu);
+        if (CURRENT_GRAD_FILTER === "PAID_RA") return tr.includes("Research Associate");
+        if (CURRENT_GRAD_FILTER === "PI_GATE") return String(r.Gatekeeper_Mode || "").includes("PI-Gatekeeper");
+        if (CURRENT_GRAD_FILTER === "STAGED") return st.includes("staged") || st.includes("submitted");
+        return true;
+      });
+
+      if (sortBy === "ROI_DESC") filtered.sort((a, b) => toNum(b.ROI_Potentiality_Score) - toNum(a.ROI_Potentiality_Score));
+      else if (sortBy === "SURPLUS_DESC") filtered.sort((a, b) => ((toNum(b.Monthly_Stipend_USD) - toNum(b.Monthly_Living_USD)) - (toNum(a.Monthly_Stipend_USD) - toNum(a.Monthly_Living_USD))));
+      else if (sortBy === "DUR_ASC") filtered.sort((a, b) => (toNum(a.Duration_Years) || 9) - (toNum(b.Duration_Years) || 9));
+      else if (sortBy === "FEE_ASC") filtered.sort((a, b) => toNum(a.App_Fee_USD) - toNum(b.App_Fee_USD));
+
+      document.getElementById("countBadge").textContent = `Showing ${filtered.length} of ${GRAD_ROWS.length} Programs`;
+      const avgRoi = filtered.length ? (filtered.reduce((s, x) => s + toNum(x.ROI_Potentiality_Score), 0) / filtered.length).toFixed(1) : "0";
+      const zeroFeeCount = filtered.filter(x => Number(x.App_Fee_USD || 0) === 0 || /Waiver|Free/i.test(String(x.Fee_Waiver_Strategy || ""))).length;
+      const savedINR = zeroFeeCount * 9200;
+
+      document.getElementById("kpiStrip").innerHTML = `
+        <div class="kpi-box"><div class="muted">Mean ROI &amp; Potentiality</div><div class="kpi-val">${avgRoi} / 100</div></div>
+        <div class="kpi-box"><div class="muted">$0 / Fee-Waived Targets</div><div class="kpi-val" style="color:#10b981;">${zeroFeeCount} Programs</div></div>
+        <div class="kpi-box"><div class="muted">App Fee Arbitrage Saved</div><div class="kpi-val" style="color:#fbbf24;">₹${savedINR.toLocaleString()}</div></div>
+        <div class="kpi-box"><div class="muted">Active Global Corridors</div><div class="kpi-val" style="color:#a855f7;">${new Set(filtered.map(x => x.Country_Region)).size} Countries</div></div>
+      `;
+
+      renderMicroCharts(filtered);
+
+      document.getElementById("programList").innerHTML = filtered.map(r => {
+        const net = (Number(r.Monthly_Stipend_USD) || 0) - (Number(r.Monthly_Living_USD) || 0);
+        const lorNext = s => s === "✅ Uploaded" ? "⬜ Not Sent" : (s === "⏳ Sent" ? "✅ Uploaded" : "⏳ Sent");
+        return [
+          `<div class="card">`,
+            `<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">`,
+              `<div>`,
+                `<strong style="font-size:1rem;">${r.Program_Name}</strong> <span class="badge ok">${r.Country_Region}</span> `,
+                `<span class="badge">${r.Track_Type} (${r.Duration_Years} Yrs)</span> `,
+                `<span class="badge ${toNum(r.ROI_Potentiality_Score) >= 80 ? 'ok' : 'warn'}">🎯 ROI: ${r.ROI_Potentiality_Score || "80/100"}</span>`,
+                `<div class="muted" style="margin-top:4px;">🏛️ <b>${r.University_or_Institute}</b> • Deadline: <b>${r.Deadline_Date}</b> • ${r.Gatekeeper_Mode}</div>`,
+                `<div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:4px;">`,
+                  `<span class="badge ok">${r.Tuition_Status}</span>`,
+                  `<span class="badge ${net >= 500 ? 'ok' : 'warn'}">💵 Net Surplus: +$${net}/mo (PPP)</span>`,
+                  `<span class="badge">Upfront Outlay: ₹${Number(r.Upfront_Outlay_INR || 0).toLocaleString()}</span>`,
+                  `<span class="badge">${r.APS_WES_ATAS_Flag}</span>`,
+                  `<span class="badge ok">🛂 ${r.Visa_PR_Pathway}</span>`,
+                `</div>`,
+                `<div class="muted" style="margin-top:5px;">🧬 Target Faculty: <b>${r.Target_Faculty_2}</b> • First-Author Postdoc: <b>${r.First_Author_Postdoc || "Auto-Fetch"}</b> • Contact: <b>${r.Coordinator_or_PI_Email || "Pending"}</b> (${r.Email_MX_Status || ""})</div>`,
+                `<div class="muted" style="margin-top:3px;">🛡️ Geopolitical &amp; Security: ${r.Geopolitical_Security_Note}</div>`,
+                `<div class="counter-box">${buildUniversityCounterStrategy(r)}</div>`,
+              `</div>`,
+              `<div style="text-align:right;">`,
+                `<div class="badge ok">${r.Application_Status || "Shortlisted"}</div>`,
+                `<div style="margin-top:6px;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">`,
+                  `<button class="secondary" style="padding:3px 7px;font-size:0.72rem;" onclick="runGradAction('updateGradField',{row:${r.rowNumber},field:'LOR1_Status',value:'${lorNext(r.LOR1_Status)}'},this)">LOR1: ${r.LOR1_Status || "⬜"}</button>`,
+                  `<button class="secondary" style="padding:3px 7px;font-size:0.72rem;" onclick="runGradAction('updateGradField',{row:${r.rowNumber},field:'LOR2_Status',value:'${lorNext(r.LOR2_Status)}'},this)">LOR2: ${r.LOR2_Status || "⬜"}</button>`,
+                  `<button class="secondary" style="padding:3px 7px;font-size:0.72rem;" onclick="runGradAction('updateGradField',{row:${r.rowNumber},field:'LOR3_Status',value:'${lorNext(r.LOR3_Status)}'},this)">LOR3: ${r.LOR3_Status || "⬜"}</button>`,
+                `</div>`,
+              `</div>`,
+            `</div>`,
+            `<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;">`,
+              `<button style="background:#38bdf8;color:#050a14;" onclick="openGradOutreachStudio(${r.rowNumber},'PI')">🧬 Pitch Rotation PI (+Grad CV)</button>`,
+              `<button class="secondary" onclick="openGradOutreachStudio(${r.rowNumber},'COORDINATOR')">🆓 Coordinator Waiver / Eligibility</button>`,
+              `<button class="secondary" style="border-color:#10b981;color:#6ee7b7;" onclick="runGradAction('stageGradGmail',{row:${r.rowNumber},type:'initial'},this)">✉️ Stage Gmail (+Grad CV PDF)</button>`,
+              `<button class="secondary" onclick="runGradAction('generateGradAsset',{row:${r.rowNumber},kind:'sop'},this)">📄 2-Faculty SOP</button>`,
+              `<button class="secondary" style="border-color:#a855f7;color:#d8b4fe;" onclick="runGradAction('generateGradAsset',{row:${r.rowNumber},kind:'redteam'},this)">🛡️ Red-Team Audit</button>`,
+              `<button class="secondary" onclick="runGradAction('generateGradAsset',{row:${r.rowNumber},kind:'interview'},this)">🎯 Interview &amp; Paper Drill</button>`,
+              `<button class="secondary" style="color:#f87171;" onclick="if(confirm('Remove program?'))runGradAction('deleteGradRow',{row:${r.rowNumber}},this)">🗑️</button>`,
+            `</div>`,
+            `<div id="asset-${r.rowNumber}" class="asset-box"></div>`,
+            `<div id="edit-${r.rowNumber}" class="editor-box">`,
+              `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">`,
+                `<strong style="color:#38bdf8;">✉️ Outreach &amp; Waiver Studio (Auto-Attaches Bindu_Kanumuri_Grad_CV.pdf)</strong>`,
+                `<button class="secondary" style="padding:2px 8px;" onclick="document.getElementById('edit-${r.rowNumber}').style.display='none'">✕ Close</button>`,
+              `</div>`,
+              `<label class="muted">PI / Coordinator Email</label><input id="em-${r.rowNumber}" value="${r.Coordinator_or_PI_Email || ""}" />`,
+              `<label class="muted">Subject Line</label><input id="subj-${r.rowNumber}" value="${(r.Subject_Line || "").replace(/"/g, '&quot;')}" />`,
+              `<label class="muted">Primary Email Body</label><textarea id="body-${r.rowNumber}" rows="7">${r.Generated_Email || ""}</textarea>`,
+              `<label class="muted">Follow-Up Note</label><textarea id="fu-${r.rowNumber}" rows="3">${r.Follow_Up_Draft || ""}</textarea>`,
+              `<div style="display:flex;gap:6px;flex-wrap:wrap;">`,
+                `<button onclick="saveGradEdits(${r.rowNumber},this)">💾 Save to Sheet</button>`,
+                `<button class="secondary" style="border-color:#10b981;color:#6ee7b7;" onclick="runGradAction('stageGradGmail',{row:${r.rowNumber},type:'initial'},this)">✉️ Stage Initial (+Grad CV PDF)</button>`,
+                `<button class="secondary" onclick="runGradAction('stageGradGmail',{row:${r.rowNumber},type:'followup'},this)">⏳ Stage Follow-Up</button>`,
+              `</div>`,
+            `</div>`,
+          `</div>`
+        ].join("");
+      }).join("");
+    }
+  </script>
+</body>
+</html>
