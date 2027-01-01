@@ -34,48 +34,6 @@
     .hidden { display: none; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
-    .strategic-pills {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-top: 8px;
-}
-.pill-omics {
-  background: #e6f4ea;
-  color: #137333;
-  border: 1px solid #ceead6;
-  padding: 3px 8px;
-  border-radius: 12px;
-  font-size: 11px;
-  font-weight: 600;
-}
-.pill-warn {
-  background: #fef7e0;
-  color: #b06000;
-  border: 1px solid #fde293;
-  padding: 3px 8px;
-  border-radius: 12px;
-  font-size: 11px;
-  font-weight: 600;
-}
-.pill-global {
-  background: #e8f0fe;
-  color: #1967d2;
-  border: 1px solid #d2e3fc;
-  padding: 3px 8px;
-  border-radius: 12px;
-  font-size: 11px;
-  font-weight: 600;
-}
-.pill-continuity {
-  background: #f3e8fd;
-  color: #7627bb;
-  border: 1px solid #e9d2fd;
-  padding: 3px 8px;
-  border-radius: 12px;
-  font-size: 11px;
-  font-weight: 600;
-}
   </style>
 </head>
 <body>
@@ -83,7 +41,7 @@
   <header>
     <div>
       <h1>Bindu App</h1>
-      <div class="muted">Deliverability &amp; Decision Strip</div>
+      <div class="muted">Deliverability, Scientific Mindset &amp; Ph.D. Pipeline</div>
     </div>
     <div style="display:flex;gap:6px;align-items:center;">
       <button id="installAppBtn" class="badge ok" style="cursor:pointer;" onclick="triggerPwaInstall()">📲 Install</button>
@@ -98,7 +56,6 @@
     <button onclick="unlockApp()" style="width:100%;">Continue</button>
     <div id="lockMsg" class="muted" style="color:#f87171;margin-top:8px;"></div>
   </div>
-
   <div id="mainApp" class="hidden">
     <div id="kpiStrip" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:10px;">
       <div class="card" style="padding:10px;margin:0;text-align:center;">
@@ -130,12 +87,16 @@
           <button class="secondary" onclick="runSeedCurated(this)">🌱 Seed Curated Labs</button>
           <button class="secondary" onclick="runWeeklyScout(this)">📰 Fresh 72h Papers</button>
           <button onclick="fillAllBlank(this)">⚡ Auto-Fill Blank Rows</button>
+          <button class="secondary" style="border-color:#10b981;color:#10b981;" onclick="showTodaysSafeQueue()">🚀 Today's Top 5 Safe Sends</button>
           <button class="secondary" onclick="togglePanel('bioPanel')">📋 Smart Paste Bio</button>
           <button class="secondary" onclick="togglePanel('addForm')">+ Manual PI</button>
           <button class="secondary" onclick="openEvaluatorForRow('')">⚖️ Offer Evaluator</button>
           <button class="secondary" onclick="syncReplies(this)">↻ Sync Replies</button>
           <button class="secondary" onclick="runEmailRecovery(this)">📧 Audit &amp; Fix Emails</button>
           <button class="secondary" onclick="downloadCSV()">📥 Backup CSV</button>
+          <button class="secondary" onclick="exportCareerDossier()">🖨️ Print / PDF Dossier</button>
+          <button class="secondary" onclick="toggleTelemetryPanel()">📊 Funnel Telemetry</button>
+          <button class="secondary" style="border-color:#ec4899;color:#f472b6;" onclick="toggleMindsetPanel()">🧠 Pre-Mortem &amp; Mindset</button>
           <button class="secondary" style="color:#f87171;border-color:#7f1d1d;" onclick="openBulkCleanup(this)">🧹 Bulk Cleanup</button>
           <select id="perspectiveFilter" onchange="if(document.getElementById('piFilter')) document.getElementById('piFilter').value='ALL'; renderList();" style="width:auto;">
             <option value="ALL">🔭 Deep Lens: All Strategic Profiles</option>
@@ -174,6 +135,8 @@
 
         <div style="margin-top:6px;">
           <button class="secondary active-pill" onclick="setFilter('ALL', this)">All Labs</button>
+          <button class="secondary" onclick="setFilter('ZERO_IRB', this)">🧬 Zero-IRB Ready</button>
+          <button class="secondary" onclick="setFilter('GLOBAL_BRIDGE', this)">🌍 Global Bridge</button>
           <button class="secondary" onclick="setFilter('TOP_PRIORITY', this)">🟢 Top Priority</button>
           <button class="secondary" onclick="setFilter('HIGH_FIT', this)">⭐ High Fit (8+)</button>
           <button class="secondary" onclick="setFilter('GRANT_ONLY', this)">💰 Grant-Funded</button>
@@ -246,12 +209,12 @@
         <h3 style="margin:0;">⚖️ Offer, Stipend &amp; Ph.D.-Timeline Evaluator (2027 → Fall 2028)</h3>
         <button class="secondary" onclick="closeAllPanels()">✕ Close</button>
       </div>
-      <p class="muted">Select a PI from your Sheet to score stipend, WFH flexibility, 2-week exam break &amp; Oct–Nov 2027 Ph.D. app bandwidth—and save the Scale &amp; Remarks directly into your Google Sheet.</p>
+      <p class="muted">Select a PI from your Sheet to score stipend, WFH flexibility, 2-week exam break &amp; Oct–Nov 2027 Ph.D. app bandwidth—and inspect multi-factor trade-offs live.</p>
       <div class="grid-2">
-        <select id="evRowSelect" onchange="prefillEvaluatorFromRow(this.value)">
+        <select id="evRowSelect" onchange="prefillEvaluatorFromRow(this.value); renderTradeOffSimulator();">
           <option value="">-- Select Target PI from Sheet --</option>
         </select>
-        <select id="evMode">
+        <select id="evMode" onchange="renderTradeOffSimulator()">
           <option value="HYBRID">Hybrid: 8–10w On-Site Summer + WFH/Remote Sem 7–8 (Ideal)</option>
           <option value="WFH">100% Work-From-Home / Remote Computational Collaboration</option>
           <option value="HYD">Hyderabad Local (Zero Rent, Check Commute / Hybrid WFH Days)</option>
@@ -264,21 +227,21 @@
         <input id="evCost" type="number" placeholder="Est. Monthly Rent + Travel + Food (₹)" />
       </div>
       <div class="grid-2">
-        <select id="evExamLeave">
+        <select id="evExamLeave" onchange="renderTradeOffSimulator()">
           <option value="10">✅ 2-Week University Exam Vacation Agreed</option>
           <option value="4">⚠️ No Clear Exam Leave Policy Yet (Must Confirm)</option>
         </select>
-        <select id="evPhdWindow">
+        <select id="evPhdWindow" onchange="renderTradeOffSimulator()">
           <option value="10">✅ Flexible Hours in Oct–Nov 2027 for Fall 2028 Ph.D. Apps</option>
           <option value="4">⚠️ Rigid 6-Day Lab Hours During Oct–Nov 2027 App Crunch</option>
         </select>
       </div>
       <div class="grid-2">
-        <select id="evMentorship">
+        <select id="evMentorship" onchange="renderTradeOffSimulator()">
           <option value="10">Direct Weekly PI Mentorship + Oct 2027 Preprint/Repo</option>
           <option value="6">Postdoc-Led / Embargoed Clinical Pipeline</option>
         </select>
-        <select id="evCompute">
+        <select id="evCompute" onchange="renderTradeOffSimulator()">
           <option value="10">VPN / SSH Cluster Access Confirmed for WFH</option>
           <option value="6">On-Premise Workstation Only (Limits WFH)</option>
         </select>
@@ -296,12 +259,13 @@
   </div>
 </div>
 <script>
-  const API_URL = "https://script.google.com/macros/s/AKfycbymnizSC9u1ZFUS0YeHZolWZTMpZ9BAtWBmCZOt32u7ZKfvPTuQrZ_YpI8VM9nJ0KMVwQ/exec";
+  const API_URL = "https://google.com";
   const gLink = document.getElementById("gmailDraftsLink");
   if (gLink) gLink.href = ["https://", "mail", ".", "google", ".", "com", "/mail/#drafts"].join("");
   let ACTIVE_PIN = "";
   let ALL_ROWS = [];
   let CURRENT_FILTER = "ALL";
+
   async function apiCall(payload) {
     payload.pin = ACTIVE_PIN;
     const params = new URLSearchParams();
@@ -314,7 +278,7 @@
     return await res.json();
   }
 
-    async function unlockApp() {
+  async function unlockApp() {
     ACTIVE_PIN = document.getElementById("pinInput").value.trim();
     const msgEl = document.getElementById("lockMsg");
     msgEl.textContent = "Connecting...";
@@ -335,38 +299,38 @@
       msgEl.textContent = "Connection failed (" + e.message + ").";
     }
   }
+
   function populateEvaluatorDropdown() {
-  const evSel = document.getElementById("evRowSelect");
-  if (evSel) {
-    const curEv = evSel.value;
-    const evOpts = ['<option value="">-- Select Target PI from Sheet --</option>'];
-    ALL_ROWS.forEach(r => {
-      const name = r.Professor_Name || `Row ${r.rowNumber}`;
-      const inst = r.University_or_Institute ? ` — ${r.University_or_Institute}` : "";
-      evOpts.push(`<option value="${r.rowNumber}">${name}${inst}</option>`);
-    });
-    evSel.innerHTML = evOpts.join("");
-    if (curEv) evSel.value = curEv;
-  }
+    const evSel = document.getElementById("evRowSelect");
+    if (evSel) {
+      const curEv = evSel.value;
+      const evOpts = ['<option value="">-- Select Target PI from Sheet --</option>'];
+      ALL_ROWS.forEach(r => {
+        const name = r.Professor_Name || `Row ${r.rowNumber}`;
+        const inst = r.University_or_Institute ? ` — ${r.University_or_Institute}` : "";
+        evOpts.push(`<option value="${r.rowNumber}">${name}${inst}</option>`);
+      });
+      evSel.innerHTML = evOpts.join("");
+      if (curEv) evSel.value = curEv;
+    }
 
-  const piSel = document.getElementById("piFilter");
-  if (piSel) {
-    const curPi = piSel.value || "ALL";
-    const sorted = [...ALL_ROWS].sort((a, b) =>
-      String(a.Professor_Name || "").localeCompare(String(b.Professor_Name || ""))
-    );
-    const opts = [`<option value="ALL">👤 PI: All PIs (${ALL_ROWS.length})</option>`];
-    sorted.forEach(r => {
-      const name = String(r.Professor_Name || "").trim();
-      if (!name) return;
-      const inst = r.University_or_Institute ? ` — ${r.University_or_Institute}` : "";
-      opts.push(`<option value="${r.rowNumber}">${name}${inst}</option>`);
-    });
-    piSel.innerHTML = opts.join("");
-    piSel.value = curPi;
+    const piSel = document.getElementById("piFilter");
+    if (piSel) {
+      const curPi = piSel.value || "ALL";
+      const sorted = [...ALL_ROWS].sort((a, b) =>
+        String(a.Professor_Name || "").localeCompare(String(b.Professor_Name || ""))
+      );
+      const opts = [`<option value="ALL">👤 PI: All PIs (${ALL_ROWS.length})</option>`];
+      sorted.forEach(r => {
+        const name = String(r.Professor_Name || "").trim();
+        if (!name) return;
+        const inst = r.University_or_Institute ? ` — ${r.University_or_Institute}` : "";
+        opts.push(`<option value="${r.rowNumber}">${name}${inst}</option>`);
+      });
+      piSel.innerHTML = opts.join("");
+      piSel.value = curPi;
+    }
   }
-}
-
 
   function setFilter(filter, btn) {
     CURRENT_FILTER = filter;
@@ -385,181 +349,521 @@
   }
 
   function analyzeBinduStrategicFit(r) {
-  const blob = `${r.PI_Research_Focus || ""} ${r.Core_Topics || ""} ${r.Top_CoAuthors_Lineage || ""} ${r.PI_Archetype || ""} ${r.Active_Clinical_Trials || ""} ${r.Grant_Funding_Signal || ""}`.toLowerCase();
-  const inst = String(r.University_or_Institute || "").toLowerCase();
-  const reg = String(r.Region || "India").toLowerCase();
+    const blob = `${r.PI_Research_Focus || ""} ${r.Core_Topics || ""} ${r.Top_CoAuthors_Lineage || ""} ${r.PI_Archetype || ""} ${r.Active_Clinical_Trials || ""} ${r.Grant_Funding_Signal || ""}`.toLowerCase();
+    const inst = String(r.University_or_Institute || "").toLowerCase();
+    const reg = String(r.Region || "India").toLowerCase();
 
-  const clinicalRedFlags = /(patient cohort|electronic health record|ehr|hospital registry|clinical trial|retrospective clinical|biopsy ethics|irb|clinical oncology)/i;
-  const dryLabGoldmines = /(sc-?rna|single-cell|spatial|tcga|cptac|depmap|somatic|clonal|variant|gwas|multi-omics|crispr|structural|molecular dynamics|graph|deep learning|machine learning|bioinformatics|computational|evolution|phylogen)/i;
+    const clinicalRedFlags = /(patient cohort|electronic health record|ehr|hospital registry|clinical trial|retrospective clinical|biopsy ethics|irb|clinical oncology)/i;
+    const dryLabGoldmines = /(sc-?rna|single-cell|spatial|tcga|cptac|depmap|somatic|clonal|variant|gwas|multi-omics|crispr|structural|molecular dynamics|graph|deep learning|machine learning|bioinformatics|computational|evolution|phylogen)/i;
 
-  let dataTrack = "⚖️ Verify Non-Clinical Dataset";
-  let isClinicalWarn = false;
-  if ((clinicalRedFlags.test(blob) || String(r.Active_Clinical_Trials || "").includes("🏥")) && !dryLabGoldmines.test(blob)) {
-    dataTrack = "⚠️ Clinical/IRB Heavy (Pitch Public Data/Tools)";
-    isClinicalWarn = true;
-  } else if (dryLabGoldmines.test(blob)) {
-    dataTrack = "🧬 Zero-IRB / Public & Omics Ready";
+    let dataTrack = "⚖️ Verify Non-Clinical Dataset";
+    let isClinicalWarn = false;
+    if ((clinicalRedFlags.test(blob) || String(r.Active_Clinical_Trials || "").includes("🏥")) && !dryLabGoldmines.test(blob)) {
+      dataTrack = "⚠️ Clinical/IRB Heavy (Pitch Public Data/Tools)";
+      isClinicalWarn = true;
+    } else if (dryLabGoldmines.test(blob)) {
+      dataTrack = "🧬 Zero-IRB / Public & Omics Ready";
+    }
+
+    const globalHubs = /(harvard|mit|stanford|broad|mskcc|md anderson|nih|nci|embl|max planck|sanger|crick|oxford|cambridge|eth zurich|karolinska|nus|ntu|a\*star|riken|unimelb|us|uk|germany|singapore)/i;
+    const match = blob.match(globalHubs);
+    const globalBridge = match ? `🌍 Global Co-Author (${match[0].toUpperCase()})` : "";
+
+    const isWestHyd = /iiit|uoh|university of hyderabad|aig|niab|gachibowli|hitech/.test(inst);
+    const isEastHyd = /ccmb|cdfd|iict|habsiguda|uppal|tarnaka|osmania/.test(inst);
+    const isHyd = isWestHyd || isEastHyd || reg.includes("hyderabad") || inst.includes("hyderabad") || String(r.Local_Hub_Flag || "").includes("Hyderabad");
+
+    let continuity = "✈️ Summer '27 / Remote Dry-Lab Track";
+    if (isWestHyd) continuity = "🚇 14m Arc • Gachibowli (~25m from Kukatpally)";
+    else if (isEastHyd) continuity = "🔗 14m Arc • East Hyd (Negotiate Hybrid 2d + SSH)";
+    else if (isHyd) continuity = "🔗 14m Arc Ready (Summer '27 + Sem 7–8 Thesis)";
+
+    return { dataTrack, isClinicalWarn, globalBridge, continuity, isHyd };
   }
 
-  const globalHubs = /(harvard|mit|stanford|broad|mskcc|md anderson|nih|nci|embl|max planck|sanger|crick|oxford|cambridge|eth zurich|karolinska|nus|ntu|a\*star|riken|unimelb|us|uk|germany|singapore)/i;
-  const match = blob.match(globalHubs);
-  const globalBridge = match ? `🌍 Global Co-Author (${match[0].toUpperCase()})` : "";
+  function getFollowUpAgingBadge(r) {
+    const st = String(r.Outreach_Status || "");
+    if (st.toLowerCase().includes("replied")) return "";
+    const rawDate = r.Date_Sent || r.Last_Contacted || st;
+    const match = String(rawDate).match(/(\d{4}-\d{2}-\d{2})/);
+    if (!match) return "";
 
-  const isHyd = reg.includes("hyderabad") || inst.includes("hyderabad") || inst.includes("ccmb") || inst.includes("cdfd") || inst.includes("iiit") || String(r.Local_Hub_Flag || "").includes("Hyderabad");
-  const continuity = isHyd
-    ? "🔗 14m Arc Ready (Summer '27 + Sem 7–8 Thesis)"
-    : "✈️ Summer '27 / Remote Dry-Lab Track";
+    const sentDate = new Date(match[1]);
+    if (isNaN(sentDate.getTime())) return "";
+    const daysElapsed = Math.floor((Date.now() - sentDate.getTime()) / (1000 * 60 * 60 * 24));
 
-  return { dataTrack, isClinicalWarn, globalBridge, continuity, isHyd };
-}
-function renderCareerCommandStrip() {
-  const listEl = document.getElementById("piList");
-  if (!listEl) return;
-
-  let strip = document.getElementById("binduCommandStrip");
-  if (!strip) {
-    strip = document.createElement("div");
-    strip.id = "binduCommandStrip";
-    strip.style.cssText = "margin:12px 0 16px 0;padding:12px 14px;background:#0f172a;border:1px solid #1e293b;border-radius:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;font-size:0.8rem;";
-    listEl.parentNode.insertBefore(strip, listEl);
+    if (daysElapsed >= 14) return `<span class="badge warn" style="border-color:#f59e0b;color:#fbbf24;">🔥 ${daysElapsed}d Silent — Send Day-14 Bump</span>`;
+    if (daysElapsed >= 7) return `<span class="badge" style="border-color:#38bdf8;color:#38bdf8;">⏳ ${daysElapsed}d Since Sent — Follow-Up Window</span>`;
+    return `<span class="badge">🕒 Sent ${daysElapsed}d ago</span>`;
+  }
+  function assignLorSlot(slotNum, rowNum) {
+    const r = ALL_ROWS.find(x => String(x.rowNumber) === String(rowNum));
+    if (!r) return;
+    const saved = JSON.parse(localStorage.getItem("bindu_lor_slots") || "{}");
+    saved[`slot${slotNum}`] = `${r.Professor_Name} (${r.University_or_Institute || "Lab"})`;
+    localStorage.setItem("bindu_lor_slots", JSON.stringify(saved));
+    renderCareerCommandStrip();
   }
 
-  const repliedPIs = ALL_ROWS.filter(r => String(r.Outreach_Status || "").toLowerCase().includes("replied"));
-  const hydReady = ALL_ROWS.filter(r => analyzeBinduStrategicFit(r).isHyd && !analyzeBinduStrategicFit(r).isClinicalWarn).length;
-  const globalBridges = ALL_ROWS.filter(r => Boolean(analyzeBinduStrategicFit(r).globalBridge)).length;
-
-  strip.innerHTML = `
-    <div style="background:#1e293b;padding:10px;border-radius:8px;border-left:3px solid #38bdf8;">
-      <div style="font-weight:700;color:#f8fafc;margin-bottom:4px;">🎓 3-LOR Strategic Trio (Due Nov 2027)</div>
-      <div style="color:#cbd5e1;line-height:1.45;">
-        • <b>LOR 1 (Thesis Anchor):</b> ${repliedPIs[0] ? repliedPIs[0].Professor_Name : `${hydReady} Zero-IRB Hyd PIs in queue`}<br/>
-        • <b>LOR 2 (Biomedical AI):</b> Amity × IIIT Kottayam Mentor (Active)<br/>
-        • <b>LOR 3 (Summer/Global):</b> ${repliedPIs[1] ? repliedPIs[1].Professor_Name : `${globalBridges} Global-Bridge PIs tracked`}
-      </div>
-    </div>
-    <div style="background:#1e293b;padding:10px;border-radius:8px;border-left:3px solid #10b981;">
-      <div style="font-weight:700;color:#f8fafc;margin-bottom:4px;">📅 Fall 2028 Direct-Ph.D. Radar</div>
-      <div style="color:#cbd5e1;line-height:1.45;">
-        • <b>May–Jul 2027:</b> Summer Internship → Sem 7–8 Thesis<br/>
-        • <b>Aug–Oct 2027:</b> SINGA (SG), RTP (AU), UKRI, bioRxiv Preprint<br/>
-        • <b>Nov–Dec 2027:</b> US Direct-Ph.D., EMBL/IMPRS (EU), PMRF (IN)
-      </div>
-    </div>
-    <div style="background:#1e293b;padding:10px;border-radius:8px;border-left:3px solid #a855f7;">
-      <div style="font-weight:700;color:#f8fafc;margin-bottom:4px;">🛡️ Non-Clinical & Portfolio Guardrail</div>
-      <div style="color:#cbd5e1;line-height:1.45;">
-        • <b>Strict Filter:</b> Zero patient/EHR data; public/omics/ML only<br/>
-        • <b>Live Proof:</b> <a href="https://oncobindu.com" target="_blank" style="color:#38bdf8;text-decoration:underline;">oncobindu.com</a> auto-linked by PI niche
-      </div>
-    </div>
-  `;
-}
-function injectOncoBinduPitch(rowNum, modeOverride) {
-  const r = ALL_ROWS.find(x => String(x.rowNumber) === String(rowNum));
-  if (!r) return;
-
-  const context = `${r.PI_Research_Focus || ""} ${r.Core_Topics || ""} ${r.University_or_Institute || ""} ${r.Top_CoAuthors_Lineage || ""}`.toLowerCase();
-  const fit = analyzeBinduStrategicFit(r);
-  const mode = modeOverride || (fit.isHyd ? "THESIS_14M" : "SUMMER_FAST");
-  const lastName = String(r.Professor_Name || "Professor").replace(/Dr\.|Prof\.|,?\s*Ph\.?D\.?/gi, "").trim().split(" ").pop();
-
-  // 1. Match PI's scientific niche to Bindu's exact live OncoBindu module
-  let matchedModule = "Actionable Oncogenomics Explorer & Consensus Somatic Variant Filter";
-  let skillHook = "somatic variant benchmarking, clonal VAF deconvolution, and multi-omics cohort mining (TCGA/CPTAC/GEO)";
-  let starterDeliverable = "benchmarking somatic driver/resistance signatures or automating NGS variant-calling QC";
-
-  if (/sc-?rna|single-cell|spatial|tme|microenvironment|immune|atlas/.test(context)) {
-    matchedModule = "scRNA-seq Tumor-Immune UMAP (Scanpy) & Spatial TME (Squidpy) Workbenches";
-    skillHook = "single-cell transcriptomic clustering (Scanpy), spatial neighborhood mapping (Squidpy), and cell-state deconvolution";
-    starterDeliverable = "building reproducible Scanpy/Squidpy single-cell or spatial analysis workflows on your sequencing datasets";
-  } else if (/deep learning|neural|graph|network|ai|machine learning|biomarker|signal|eeg/.test(context)) {
-    matchedModule = "Biomedical ML & Complex Network AI (Visibility Graph & RNN Architectures)";
-    skillHook = "deep sequence modeling (RNN/LSTM), graph-theoretic feature extraction, and leakage-free cross-validation";
-    starterDeliverable = "training and benchmarking interpretable ML or network-topology models on your omics or signal datasets";
-  } else if (/structural|crispr|sequence|motif|protein|evolution|phylogen|comparative/.test(context)) {
-    matchedModule = "DNA Sequence Analysis Suite & Reproducible Biopython QC Pipelines";
-    skillHook = "sliding-window sequence profiling, motif/ORF discovery, and comparative genomics in Python/R";
-    starterDeliverable = "automating sequence QC, functional motif annotation, or evolutionary benchmarking pipelines";
+  function clearLorSlot(slotNum) {
+    const saved = JSON.parse(localStorage.getItem("bindu_lor_slots") || "{}");
+    delete saved[`slot${slotNum}`];
+    localStorage.setItem("bindu_lor_slots", JSON.stringify(saved));
+    renderCareerCommandStrip();
   }
 
-  // 2. Non-clinical safety clause (extra explicit if PI has clinical/IRB flags)
-  const dataClause = fit.isClinicalWarn
-    ? "To avoid any clinical/IRB data delays, I focus exclusively on non-clinical workflows—reproducible tool development, public consortium validation (TCGA/GEO/SRA), or de-identified benchmark datasets."
-    : "Working purely in dry-lab computational biology, I require zero wet-lab reagent or bench overhead and can contribute immediately using public cohorts (TCGA/GEO/SRA) or de-identified lab datasets.";
+  function toggleAmityCheck(idx) {
+    const checks = JSON.parse(localStorage.getItem("bindu_amity_checks") || "[false,false,false,false]");
+    checks[idx] = !checks[idx];
+    localStorage.setItem("bindu_amity_checks", JSON.stringify(checks));
+    renderCareerCommandStrip();
+  }
 
-  // 3. Global co-author or institute-specific hook
-  const topicSnippet = r.Core_Topics ? String(r.Core_Topics).split(",")[0].trim() : "computational genomics";
-  const askSentence = mode === "THESIS_14M"
-    ? `I am writing to inquire about a **Summer 2027 computational internship (May–July 2027)** seamlessly extending into my **1-year B.Tech. Final Year Dissertation (July 2027 – May 2028)** in your group at ${r.University_or_Institute || "your institute"}.`
-    : `I am writing to inquire about a **Summer 2027 dry-lab research internship (May–July 2027, on-site or remote/hybrid)** in your group at ${r.University_or_Institute || "your institute"} ahead of my Fall 2028 direct-Ph.D. applications.`;
+  function cyclePaperStage(paperIdx) {
+    const saved = JSON.parse(localStorage.getItem("bindu_paper_stages") || "[0,0,0]");
+    saved[paperIdx] = ((saved[paperIdx] || 0) + 1) % 4;
+    localStorage.setItem("bindu_paper_stages", JSON.stringify(saved));
+    renderCareerCommandStrip();
+  }
 
-  const subject = mode === "THESIS_14M"
-    ? `B.Tech. Bioinformatics (3rd Yr) – Summer 2027 & 1-Yr Thesis Inquiry (${topicSnippet})`
-    : `B.Tech. Bioinformatics (3rd Yr) – Summer 2027 Computational Genomics Internship (${topicSnippet})`;
+  function renderCareerCommandStrip() {
+    const listEl = document.getElementById("piList");
+    if (!listEl) return;
 
-  const body =
-    `Dear Prof. ${lastName},\n\n` +
-    `I am Hima Bindu Kanumuri, a 3rd-year B.Tech. Bioinformatics student at Amity University with wet-lab molecular R&D training (Revelations Biotech) and active faculty-mentored ML research (Amity × IIIT Kottayam).\n\n` +
-    `Following your lab's work on ${topicSnippet}, ${askSentence}\n\n` +
-    `${dataClause} My background aligns directly with ${skillHook}, and I can support your team immediately by ${starterDeliverable}. You can inspect my live Python/R pipelines and ${matchedModule} at https://oncobindu.com` +
-    `I have attached my CV and would welcome a brief 10-minute chat or a starter data-analysis benchmark task.\n\n` +
-    `Warm regards,\nHima Bindu Kanumuri\nB.Tech. Bioinformatics (2024–2028) | https://oncobindu.com`;
+    let strip = document.getElementById("binduCommandStrip");
+    if (!strip) {
+      strip = document.createElement("div");
+      strip.id = "binduCommandStrip";
+      strip.style.cssText = "margin:12px 0 16px 0;padding:12px 14px;background:#0f172a;border:1px solid #1e293b;border-radius:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;font-size:0.8rem;";
+      listEl.parentNode.insertBefore(strip, listEl);
+    }
 
-  // Sync with Edit Draft inputs in background
-  const subjInp = document.getElementById(`inp-subj-${rowNum}`);
-  const bodyInp = document.getElementById(`inp-body-${rowNum}`);
-  const wcSpan = document.getElementById(`wc-${rowNum}`);
-  if (subjInp) subjInp.value = subject;
-  if (bodyInp) bodyInp.value = body;
-  if (wcSpan) wcSpan.textContent = countWords(body);
+    const saved = JSON.parse(localStorage.getItem("bindu_lor_slots") || "{}");
+    const repliedPIs = ALL_ROWS.filter(r => String(r.Outreach_Status || "").toLowerCase().includes("replied"));
+    const hydReady = ALL_ROWS.filter(r => analyzeBinduStrategicFit(r).isHyd && !analyzeBinduStrategicFit(r).isClinicalWarn).length;
+    const globalBridges = ALL_ROWS.filter(r => Boolean(analyzeBinduStrategicFit(r).globalBridge)).length;
 
-  // Render rich OncoBindu Pitch Card
-  const box = document.getElementById(`asset-${rowNum}`);
-  if (box) {
-    box.style.display = "block";
-    box.style.borderLeftColor = "#38bdf8";
-    box.innerHTML =
-      `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">` +
-        `<strong style="color:#38bdf8;">🧬 OncoBindu Tailored Pitch (${countWords(body)} words)</strong>` +
-        `<div style="display:flex;gap:4px;">` +
-          `<button class="secondary" style="padding:3px 8px;font-size:0.74rem;${mode === 'THESIS_14M' ? 'border-color:#38bdf8;color:#38bdf8;' : ''}" onclick="injectOncoBinduPitch(${rowNum}, 'THESIS_14M')">🔗 14m Summer+Thesis</button>` +
-          `<button class="secondary" style="padding:3px 8px;font-size:0.74rem;${mode === 'SUMMER_FAST' ? 'border-color:#38bdf8;color:#38bdf8;' : ''}" onclick="injectOncoBinduPitch(${rowNum}, 'SUMMER_FAST')">✈️ Summer '27 Only</button>` +
+    const s1 = saved.slot1 || (repliedPIs[0] ? `${repliedPIs[0].Professor_Name} (Replied)` : `${hydReady} Zero-IRB Hyd PIs in queue`);
+    const s2 = saved.slot2 || "Amity × IIIT Kottayam Mentor (Active)";
+    const s3 = saved.slot3 || (repliedPIs[1] ? `${repliedPIs[1].Professor_Name} (Replied)` : `${globalBridges} Global-Bridge PIs tracked`);
+
+    const stages = ["1. Drafting", "2. GitHub+Figs", "3. PI Review", "4. bioRxiv Live ✅"];
+    const papers = [
+      { title: "Paper 1: EEG Visibility Graph", due: "May '27" },
+      { title: "Paper 2: IIIT-K RNN Signals", due: "May '27" },
+      { title: "Paper 3: 14m Thesis Genomics", due: "Oct '27" }
+    ];
+    const pSaved = JSON.parse(localStorage.getItem("bindu_paper_stages") || "[0,0,0]");
+    const checks = JSON.parse(localStorage.getItem("bindu_amity_checks") || "[false,false,false,false]");
+
+    strip.innerHTML = `
+      <div style="background:#1e293b;padding:10px;border-radius:8px;border-left:3px solid #38bdf8;">
+        <div style="font-weight:700;color:#f8fafc;margin-bottom:4px;">🎓 3-LOR Strategic Trio (Due Nov 2027)</div>
+        <div style="color:#cbd5e1;line-height:1.5;">
+          • <b>LOR 1 (14m Thesis):</b> ${s1} ${saved.slot1 ? `<a href="javascript:clearLorSlot(1)" style="color:#f87171;">[×]</a>` : ""}<br/>
+          • <b>LOR 2 (AI/Signal):</b> ${s2} ${saved.slot2 ? `<a href="javascript:clearLorSlot(2)" style="color:#f87171;">[×]</a>` : ""}<br/>
+          • <b>LOR 3 (Summer/Global):</b> ${s3} ${saved.slot3 ? `<a href="javascript:clearLorSlot(3)" style="color:#f87171;">[×]</a>` : ""}
+        </div>
+      </div>
+      <div style="background:#1e293b;padding:10px;border-radius:8px;border-left:3px solid #10b981;">
+        <div style="font-weight:700;color:#f8fafc;margin-bottom:4px;">🚨 Active Summer '27 Portals & Ph.D. Radar</div>
+        <div style="color:#cbd5e1;line-height:1.5;">
+          • <b>Jan 15, 2027:</b> <a href="https://jncasr.ac.in" target="_blank" rel="noopener" style="color:#fbbf24;text-decoration:underline;">JNCASR SRFP (₹12.5k/mo)</a><br/>
+          • <b>Feb 1, 2027:</b> <a href="https://iiit.ac.in" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:underline;">IIIT-H Amgen Scholars (₹1.72L)</a><br/>
+          • <b>Aug–Dec 2027:</b> bioRxiv Preprint → SINGA / UKRI / US & EU Direct-Ph.D.
+        </div>
+      </div>
+      <div style="background:#1e293b;padding:10px;border-radius:8px;border-left:3px solid #f59e0b;">
+        <div style="font-weight:700;color:#f8fafc;margin-bottom:4px;">📋 Amity NOC & Thesis Guardrails</div>
+        <div style="color:#cbd5e1;line-height:1.5;font-size:0.78rem;">
+          ${[
+            "Dean/HoD Pre-Approval (Summer + Sem 7–8)",
+            "Internal Amity Co-Guide Locked (LOR #3)",
+            "External Lab Letterhead Invite (Attendance)",
+            "Preprint / Thesis Co-Authorship Confirmed"
+          ].map((label, i) => `<label style="display:block;cursor:pointer;"><input type="checkbox" ${checks[i] ? "checked" : ""} onchange="toggleAmityCheck(${i})" style="margin-right:5px;"/>${label}</label>`).join("")}
+        </div>
+      </div>
+      <div style="background:#1e293b;padding:10px;border-radius:8px;border-left:3px solid #ec4899;">
+        <div style="font-weight:700;color:#f8fafc;margin-bottom:4px;">📝 Preprint Velocity (Click to Advance)</div>
+        <div style="color:#cbd5e1;line-height:1.5;font-size:0.78rem;">
+          ${papers.map((p, i) => `<div style="cursor:pointer;" onclick="cyclePaperStage(${i})"><b>${p.title}</b> (${p.due}): <span style="color:${pSaved[i] === 3 ? '#10b981' : '#f472b6'};text-decoration:underline;">${stages[pSaved[i] || 0]}</span></div>`).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function showTodaysSafeQueue() {
+    const lockedInstitutes = new Set();
+    ALL_ROWS.forEach(r => {
+      const st = String(r.Outreach_Status || "").toLowerCase();
+      const instKey = String(r.University_or_Institute || "").split(/[,–-]/)[0].trim().toLowerCase();
+      if (!instKey) return;
+      if (st.includes("drafted") || st.includes("sent") || st.includes("replied") || st.includes("whatsapp")) {
+        const m = String(r.Date_Sent || st).match(/(\d{4}-\d{2}-\d{2})/);
+        const days = m ? Math.floor((Date.now() - new Date(m[1]).getTime()) / (1000 * 60 * 60 * 24)) : 0;
+        if (days <= 14) lockedInstitutes.add(instKey);
+      }
+    });
+
+    const candidates = ALL_ROWS.filter(r => {
+      const st = String(r.Outreach_Status || "").toLowerCase();
+      const email = String(r.PI_Email || "");
+      const mx = String(r.Email_MX_Status || "");
+      const fit = analyzeBinduStrategicFit(r);
+      const instKey = String(r.University_or_Institute || "").split(/[,–-]/)[0].trim().toLowerCase();
+      if (!email.includes("@") || mx.includes("⚠️")) return false;
+      if (st.includes("drafted") || st.includes("sent") || st.includes("replied") || st.includes("deferred")) return false;
+      if (fit.isClinicalWarn || lockedInstitutes.has(instKey)) return false;
+      return true;
+    }).sort((a, b) => (Number(b.Opportunity_Score) || 0) - (Number(a.Opportunity_Score) || 0)).slice(0, 5);
+
+    const listEl = document.getElementById("piList");
+    let qBox = document.getElementById("safeQueueBanner");
+    if (!qBox) {
+      qBox = document.createElement("div");
+      qBox.id = "safeQueueBanner";
+      qBox.style.cssText = "margin-bottom:14px;padding:12px 14px;background:#064e3b;border:1px solid #10b981;border-radius:10px;color:#ecfdf5;font-size:0.84rem;";
+      listEl.parentNode.insertBefore(qBox, listEl);
+    }
+
+    if (!candidates.length) {
+      qBox.innerHTML = `<strong>✅ All eligible collision-free labs are drafted or in 14-day cooldown!</strong> <button class="secondary" style="float:right;padding:2px 8px;" onclick="this.parentElement.remove()">✕</button>`;
+      return;
+    }
+
+    qBox.innerHTML =
+      `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">` +
+        `<strong>🚀 Today's Collision-Free Safe-Send Queue (${candidates.length} Labs • 0 Overlapping Institutes)</strong>` +
+        `<button class="secondary" style="padding:2px 8px;" onclick="this.parentElement.parentElement.remove()">✕ Close</button>` +
+      `</div>` +
+      candidates.map((c, idx) =>
+        `<div style="padding:6px 0;border-top:1px solid rgba(255,255,255,0.15);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">` +
+          `<span><b>${idx + 1}. ${c.Professor_Name}</b> (${c.University_or_Institute}) — 🎯 Opp: ${c.Opportunity_Score || "-"}/10 • ${c.Optimal_Send_IST || "8:30 AM IST"}</span>` +
+          `<button style="padding:4px 10px;font-size:0.78rem;" onclick="document.getElementById('piFilter').value='${c.rowNumber}';renderList();injectOncoBinduPitch(${c.rowNumber});">🧬 Open &amp; Pitch</button>` +
+        `</div>`
+      ).join("");
+  }
+  function injectOncoBinduPitch(rowNum, modeOverride) {
+    const r = ALL_ROWS.find(x => String(x.rowNumber) === String(rowNum));
+    if (!r) return;
+
+    const context = `${r.PI_Research_Focus || ""} ${r.Core_Topics || ""} ${r.University_or_Institute || ""} ${r.Top_CoAuthors_Lineage || ""}`.toLowerCase();
+    const fit = analyzeBinduStrategicFit(r);
+    const mode = modeOverride || (fit.isHyd ? "THESIS_14M" : "SUMMER_FAST");
+    const lastName = String(r.Professor_Name || "Professor").replace(/Dr\.|Prof\.|,?\s*Ph\.?D\.?/gi, "").trim().split(" ").pop();
+
+    let matchedModule = "Actionable Oncogenomics Explorer & Consensus Somatic Variant Filter";
+    let skillHook = "somatic variant benchmarking, clonal VAF deconvolution, and multi-omics cohort mining (TCGA/CPTAC/GEO)";
+    let starterDeliverable = "benchmarking somatic driver/resistance signatures or automating NGS variant-calling QC";
+
+    if (/sc-?rna|single-cell|spatial|tme|microenvironment|immune|atlas/.test(context)) {
+      matchedModule = "scRNA-seq Tumor-Immune UMAP (Scanpy) & Spatial TME (Squidpy) Workbenches";
+      skillHook = "single-cell transcriptomic clustering (Scanpy), spatial neighborhood mapping (Squidpy), and cell-state deconvolution";
+      starterDeliverable = "building reproducible Scanpy/Squidpy single-cell or spatial analysis workflows on your sequencing datasets";
+    } else if (/deep learning|neural|graph|network|ai|machine learning|biomarker|signal|eeg/.test(context)) {
+      matchedModule = "Biomedical ML & Complex Network AI (Visibility Graph & RNN Architectures)";
+      skillHook = "deep sequence modeling (RNN/LSTM), graph-theoretic feature extraction, and leakage-free cross-validation";
+      starterDeliverable = "training and benchmarking interpretable ML or network-topology models on your omics or signal datasets";
+    } else if (/structural|crispr|sequence|motif|protein|evolution|phylogen|comparative/.test(context)) {
+      matchedModule = "DNA Sequence Analysis Suite & Reproducible Biopython QC Pipelines";
+      skillHook = "sliding-window sequence profiling, motif/ORF discovery, and comparative genomics in Python/R";
+      starterDeliverable = "automating sequence QC, functional motif annotation, or evolutionary benchmarking pipelines";
+    }
+
+    const dataClause = fit.isClinicalWarn
+      ? "To avoid any clinical/IRB data delays, I focus exclusively on non-clinical workflows—reproducible tool development, public consortium validation (TCGA/GEO/SRA), or de-identified benchmark datasets."
+      : "Working purely in dry-lab computational biology, I require zero wet-lab reagent or bench overhead and can contribute immediately using public cohorts (TCGA/GEO/SRA) or de-identified lab datasets.";
+
+    const topicSnippet = r.Core_Topics ? String(r.Core_Topics).split(",")[0].trim() : "computational genomics";
+    const askSentence = mode === "THESIS_14M"
+      ? `I am writing to inquire about a Summer 2027 computational internship (May–July 2027) seamlessly extending into my 1-year B.Tech. Final Year Dissertation (July 2027 – May 2028) in your group at ${r.University_or_Institute || "your institute"}.`
+      : `I am writing to inquire about a Summer 2027 dry-lab research internship (May–July 2027, on-site or remote/hybrid) in your group at ${r.University_or_Institute || "your institute"} ahead of my Fall 2028 direct-Ph.D. applications.`;
+
+    const subject = mode === "THESIS_14M"
+      ? `B.Tech. Bioinformatics (3rd Yr) – Summer 2027 & 1-Yr Thesis Inquiry (${topicSnippet})`
+      : `B.Tech. Bioinformatics (3rd Yr) – Summer 2027 Computational Genomics Internship (${topicSnippet})`;
+
+    const siteUrl = ["https://", "oncobindu", ".", "com"].join("");
+    const body =
+      `Dear Prof. ${lastName},\n\n` +
+      `I am Hima Bindu Kanumuri, a 3rd-year B.Tech. Bioinformatics student at Amity University with wet-lab molecular R&D training (Revelations Biotech) and active faculty-mentored ML research (Amity × IIIT Kottayam).\n\n` +
+      `Following your lab's work on ${topicSnippet}, ${askSentence}\n\n` +
+      `${dataClause} My background aligns directly with ${skillHook}, and I can support your team immediately by ${starterDeliverable}. You can inspect my live Python/R pipelines and ${matchedModule} at ${siteUrl}.\n\n` +
+      `I have attached my CV and would welcome a brief 10-minute chat or a starter data-analysis benchmark task.\n\n` +
+      `Warm regards,\nHima Bindu Kanumuri\nB.Tech. Bioinformatics (2024–2028) | ${siteUrl}`;
+
+    const subjInp = document.getElementById(`inp-subj-${rowNum}`);
+    const bodyInp = document.getElementById(`inp-body-${rowNum}`);
+    const wcSpan = document.getElementById(`wc-${rowNum}`);
+    if (subjInp) subjInp.value = subject;
+    if (bodyInp) bodyInp.value = body;
+    if (wcSpan) wcSpan.textContent = countWords(body);
+
+    const box = document.getElementById(`asset-${rowNum}`);
+    if (box) {
+      box.style.display = "block";
+      box.style.borderLeftColor = "#38bdf8";
+      box.innerHTML =
+        `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">` +
+          `<strong style="color:#38bdf8;">🧬 OncoBindu Tailored Pitch (${countWords(body)} words)</strong>` +
+          `<div style="display:flex;gap:4px;">` +
+            `<button class="secondary" style="padding:3px 8px;font-size:0.74rem;${mode === 'THESIS_14M' ? 'border-color:#38bdf8;color:#38bdf8;' : ''}" onclick="injectOncoBinduPitch(${rowNum}, 'THESIS_14M')">🔗 14m Summer+Thesis</button>` +
+            `<button class="secondary" style="padding:3px 8px;font-size:0.74rem;${mode === 'SUMMER_FAST' ? 'border-color:#38bdf8;color:#38bdf8;' : ''}" onclick="injectOncoBinduPitch(${rowNum}, 'SUMMER_FAST')">✈️ Summer '27 Only</button>` +
+          `</div>` +
         `</div>` +
+        `<div style="font-size:0.78rem;color:#cbd5e1;margin-bottom:8px;">• <b>Live Portfolio Match:</b> ${matchedModule}<br/>• <b>Guardrail Active:</b> ${fit.dataTrack}</div>` +
+        `<div style="background:#0f172a;padding:10px;border-radius:6px;white-space:pre-wrap;font-size:0.82rem;color:#e2e8f0;margin-bottom:8px;"><b>Subject:</b> ${subject}\n\n${body}</div>` +
+        `<div style="display:flex;gap:8px;flex-wrap:wrap;">` +
+          `<button onclick="saveEdits(${rowNum}, this)">💾 Save Pitch to Sheet</button>` +
+          `<button class="secondary" onclick="toggleBox('edit-${rowNum}')">✏️ Tweak in Editor</button>` +
+        `</div>`;
+    }
+  }
+  function generateDay14Bump(rowNum) {
+    const r = ALL_ROWS.find(x => String(x.rowNumber) === String(rowNum));
+    if (!r) return;
+    const lastName = String(r.Professor_Name || "Professor").replace(/Dr\.|Prof\.|,?\s*Ph\.?D\.?/gi, "").trim().split(" ").pop();
+    const topic = r.Core_Topics ? String(r.Core_Topics).split(",")[0].trim() : "computational genomics";
+    const siteUrl = ["https://", "oncobindu", ".", "com"].join("");
+
+    const bump =
+      `Dear Prof. ${lastName},\n\n` +
+      `Briefly bumping this up—I just pushed an updated reproducible ${topic} workflow to my portfolio (${siteUrl}) and GitHub.\n\n` +
+      `If your group has bandwidth for a zero-overhead Summer 2027 / 1-year dry-lab trainee, I would be grateful for a quick 10-minute chat.\n\n` +
+      `Warm regards,\nHima Bindu Kanumuri`;
+
+    const fuBox = document.getElementById(`inp-fu-${rowNum}`);
+    if (fuBox) fuBox.value = bump;
+    const editBox = document.getElementById(`edit-${rowNum}`);
+    if (editBox) editBox.style.display = "block";
+  }
+
+  function generateStarterBenchmark(rowNum) {
+    const r = ALL_ROWS.find(x => String(x.rowNumber) === String(rowNum));
+    if (!r) return;
+    const context = `${r.PI_Research_Focus || ""} ${r.Core_Topics || ""}`.toLowerCase();
+    const topic = r.Core_Topics ? String(r.Core_Topics).split(",")[0].trim() : "computational oncology";
+    const lastName = String(r.Professor_Name || "Professor").replace(/Dr\.|Prof\.|,?\s*Ph\.?D\.?/gi, "").trim().split(" ").pop();
+
+    let dataset = "TCGA Pan-Cancer / CPTAC public multi-omics cohort (zero clinical IRB required)";
+    let pipeline = "Python (pysam, scikit-learn, lifelines) + R (DESeq2/survival) reproducible Conda pipeline";
+
+    if (/sc-?rna|single-cell|spatial|tme|immune/.test(context)) {
+      dataset = "Public GEO scRNA-seq / Visium spatial dataset matching your tissue model";
+      pipeline = "Scanpy / Squidpy Leiden clustering, cell-cell interaction scoring, and UMAP marker dashboard";
+    } else if (/deep learning|neural|graph|network|ai|signal|eeg/.test(context)) {
+      dataset = "Public benchmark time-series / omics graph cohort (strict subject-grouped CV splits)";
+      pipeline = "PyTorch RNN/LSTM + NetworkX Visibility Graph feature extraction with leakage-free ROC/AUC validation";
+    }
+
+    const plan =
+      `🧪 14-Day Starter Dry-Lab Pilot Plan — Prof. ${lastName} Lab (${topic})\n` +
+      `--------------------------------------------------\n` +
+      `• Public / Zero-IRB Dataset: ${dataset}\n` +
+      `• Reproducible Stack: ${pipeline}\n` +
+      `• Days 1–4 (Audit & QC): Ingest cohort, run automated QC/batch check, and replicate a baseline figure from your recent paper.\n` +
+      `• Days 5–10 (Core Analysis): Run differential/clonal or ML feature benchmarking with FDR < 0.05 & leak-free cross-validation.\n` +
+      `• Days 11–14 (Deliverable): Share clean GitHub repo (environment.yml + README) and an interactive summary view on OncoBindu.com.`;
+
+    const box = document.getElementById(`asset-${rowNum}`);
+    if (box) {
+      box.style.display = "block";
+      box.style.borderLeftColor = "#10b981";
+      box.innerHTML = `<div style="background:#0f172a;padding:10px;border-radius:6px;white-space:pre-wrap;font-size:0.82rem;color:#e2e8f0;">${linkifyBrief(plan)}</div>`;
+    }
+  }
+  function openLabScholarBackchannel(rowNum) {
+    const r = ALL_ROWS.find(x => String(x.rowNumber) === String(rowNum));
+    if (!r) return;
+    const lastName = String(r.Professor_Name || "").replace(/Dr\.|Prof\.|,?\s*Ph\.?D\.?/gi, "").trim().split(" ").pop();
+    const inst = r.University_or_Institute || "";
+    const topic = r.Core_Topics ? String(r.Core_Topics).split(",")[0].trim() : "computational genomics";
+    const siteUrl = ["https://", "oncobindu", ".", "com"].join("");
+    const scholarBase = ["https://", "scholar", ".", "google", ".", "com", "/scholar?as_ylo=2025&q="].join("");
+    const scholarQuery = scholarBase + encodeURIComponent(`"${lastName}" "${inst}" ${topic}`);
+
+    const peerMsg =
+      `Hi [First Author Name],\n\n` +
+      `I really enjoyed your recent paper with Prof. ${lastName} on ${topic}. I'm Hima Bindu, a 3rd-year B.Tech. Bioinformatics student (${siteUrl}) skilled in Python, R, NGS QC, and single-cell/ML pipelines.\n\n` +
+      `I'm looking for a Summer 2027 dry-lab internship / 1-year dissertation (zero bench space or clinical data needed) and would love to support any computational analysis on your current projects. Could you let me know if Prof. ${lastName}'s group has bandwidth for a dry-lab trainee?\n\n` +
+      `Thanks so much,\nHima Bindu Kanumuri`;
+
+    const box = document.getElementById(`asset-${rowNum}`);
+    if (box) {
+      box.style.display = "block";
+      box.style.borderLeftColor = "#f59e0b";
+      box.innerHTML =
+        `<div style="font-weight:700;color:#fbbf24;margin-bottom:6px;">🧑‍🔬 Senior Ph.D. / Postdoc Backchannel (3x Higher Reply Rate)</div>` +
+        `<div style="margin-bottom:8px;">1. <a href="${scholarQuery}" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:underline;">Find First Authors (2025–2026 Papers) in Prof. ${lastName}'s Lab →</a></div>` +
+        `<div style="background:#0f172a;padding:10px;border-radius:6px;white-space:pre-wrap;font-size:0.82rem;color:#e2e8f0;">${peerMsg}</div>`;
+    }
+  }
+
+  function generateLorBragSheet(rowNum) {
+    const r = ALL_ROWS.find(x => String(x.rowNumber) === String(rowNum));
+    if (!r) return;
+    const siteUrl = ["https://", "oncobindu", ".", "com"].join("");
+    const box = document.getElementById(`asset-${rowNum}`);
+    box.style.display = "block";
+    box.innerHTML = linkifyBrief(
+      `🎓 LOR Brag-Sheet Packet for ${r.Professor_Name || "Recommender"} (${r.University_or_Institute || ""})\n` +
+      `--------------------------------------------------\n` +
+      `• Candidate: Hima Bindu Kanumuri — B.Tech. Bioinformatics (2024–2028), Amity University\n` +
+      `• Target Program: Fall 2028 Direct-Entry Ph.D. (Computational Oncology, Genomics & Biomedical AI)\n` +
+      `• Target Regions: US, UK, Europe (EMBL/IMPRS), Asia-Pacific (SINGA/RTP), India (PMRF)\n` +
+      `• Live Portfolio & Code: ${siteUrl} (Actionable Variant Explorer, scRNA-seq/Spatial Workbenches, DNA QC Suite)\n` +
+      `• Prior Wet-Lab R&D: Revelations Biotech Pvt. Ltd. (Molecular biology & Sanger sequencing workflows)\n` +
+      `• Ongoing Manuscripts: (1) EEG Topological Biomarkers via Visibility Graph Analysis; (2) RNNs for Biomedical Signals (Amity × IIIT Kottayam)\n` +
+      `• Key Points to Highlight in Letter:\n` +
+      `  1. Independent dry-lab execution & reproducible Python/R/Linux pipeline engineering.\n` +
+      `  2. Ability to bridge experimental assay mechanics with statistical/ML validation (zero data leakage, FDR rigor).\n` +
+      `  3. Readiness for direct Ph.D. research without requiring a preliminary Master's degree.`
+    );
+  }
+  function renderTradeOffSimulator() {
+    const panel = document.getElementById("evalPanel");
+    if (!panel) return;
+    let simBox = document.getElementById("tradeOffSimBox");
+    if (!simBox) {
+      simBox = document.createElement("div");
+      simBox.id = "tradeOffSimBox";
+      simBox.style.cssText = "margin-top:12px;padding:12px;background:#0f172a;border:1px solid #334155;border-radius:8px;font-size:0.82rem;";
+      panel.appendChild(simBox);
+    }
+
+    const mode = document.getElementById("evMode")?.value || "HYBRID";
+    const examLeave = Number(document.getElementById("evExamLeave")?.value || 10);
+    const phdWindow = Number(document.getElementById("evPhdWindow")?.value || 10);
+    const mentor = Number(document.getElementById("evMentorship")?.value || 10);
+    const compute = Number(document.getElementById("evCompute")?.value || 10);
+
+    const consequences = [], tradeOffs = [];
+    if (mode === "HYD") tradeOffs.push("<b>Gain:</b> Zero relocation &amp; 14m Sem 7–8 continuity. <b>Cost:</b> Must build global visibility via preprints/GitHub.");
+    else if (mode === "OUT_HOSTEL" || mode === "OUT_PG") tradeOffs.push("<b>Gain:</b> Brand-name external exposure. <b>Cost:</b> High Aug '27 transition risk—must negotiate remote SSH continuity.");
+    else if (mode === "WFH") tradeOffs.push("<b>Gain:</b> Maximum schedule autonomy. <b>Cost:</b> Higher risk of slow PI replies—requires weekly milestone check-ins.");
+
+    if (phdWindow < 10) consequences.push("⚠️ <b>Oct–Nov 2027 Bottleneck:</b> Rigid lab hours will squeeze Fall 2028 Ph.D. applications.");
+    if (mentor < 10) consequences.push("⚠️ <b>Preprint &amp; LOR Risk:</b> Embargoed data or hands-off supervision may delay Oct '27 preprint.");
+    if (compute < 10 && mode !== "HYD") consequences.push("⚠️ <b>Sem 7–8 Continuity Break:</b> Without SSH/VPN compute, project stalls in August 2027.");
+    if (examLeave < 10) consequences.push("⚠️ <b>Academic Friction:</b> Unconfirmed exam break risks conflict with Amity evaluations.");
+
+    const savedHypothesis = localStorage.getItem("bindu_decision_journal") || "";
+    simBox.innerHTML =
+      `<div style="font-weight:700;color:#38bdf8;margin-bottom:6px;">🧭 Multi-Factor Trade-Off &amp; Second-Order Consequence Map</div>` +
+      `<div style="color:#cbd5e1;margin-bottom:8px;">${tradeOffs.join("<br/>")}</div>` +
+      `<div style="color:${consequences.length ? '#fbbf24' : '#10b981'};line-height:1.5;margin-bottom:10px;">` +
+        (consequences.length ? consequences.join("<br/>") : "✅ <b>Balanced Trajectory:</b> No critical second-order bottlenecks detected.") +
       `</div>` +
-      `<div style="font-size:0.78rem;color:#cbd5e1;margin-bottom:8px;">` +
-        `• <b>Live Portfolio Match:</b> ${matchedModule}<br/>` +
-        `• <b>Guardrail Active:</b> ${fit.dataTrack}` +
-      `</div>` +
-      `<div style="background:#0f172a;padding:10px;border-radius:6px;white-space:pre-wrap;font-size:0.82rem;color:#e2e8f0;margin-bottom:8px;"><b>Subject:</b> ${subject}\n\n${body}</div>` +
-      `<div style="display:flex;gap:8px;flex-wrap:wrap;">` +
-        `<button onclick="saveEdits(${rowNum}, this)">💾 Save Pitch to Sheet</button>` +
-        `<button class="secondary" onclick="toggleBox('edit-${rowNum}')">✏️ Tweak in Editor</button>` +
+      `<div style="border-top:1px solid #1e293b;padding-top:8px;">` +
+        `<div class="muted" style="margin-bottom:4px;">📓 <b>Decision Journal (Hypothesis vs. Reality):</b> Log why you favor a lab today &amp; what assumption must hold in 30 days:</div>` +
+        `<textarea id="decisionJournalInput" rows="2" style="margin-bottom:6px;">${savedHypothesis}</textarea>` +
+        `<button class="secondary" style="padding:4px 10px;font-size:0.78rem;" onclick="localStorage.setItem('bindu_decision_journal', document.getElementById('decisionJournalInput').value); this.textContent='✅ Hypothesis Saved'; setTimeout(()=>this.textContent='💾 Save Decision Hypothesis', 1500);">💾 Save Decision Hypothesis</button>` +
       `</div>`;
   }
-}
-  
-function generateLorBragSheet(rowNum) {
-  const r = ALL_ROWS.find(x => String(x.rowNumber) === String(rowNum));
-  if (!r) return;
-  const box = document.getElementById(`asset-${rowNum}`);
-  box.style.display = "block";
-  box.innerHTML = linkifyBrief(
-    `🎓 LOR Brag-Sheet Packet for ${r.Professor_Name || "Recommender"} (${r.University_or_Institute || ""})\n` +
-    `--------------------------------------------------\n` +
-    `• Candidate: Hima Bindu Kanumuri — B.Tech. Bioinformatics (2024–2028), Amity University\n` +
-    `• Target Program: Fall 2028 Direct-Entry Ph.D. (Computational Oncology, Genomics & Biomedical AI)\n` +
-    `• Target Regions: US, UK, Europe (EMBL/IMPRS), Asia-Pacific (SINGA/RTP), India (PMRF)\n` +
-    `• Live Portfolio & Code: https://oncobindu.com (Actionable Variant Explorer, scRNA-seq/Spatial Workbenches, DNA QC Suite)\n` +
-    `• Prior Wet-Lab R&D: Revelations Biotech Pvt. Ltd. (Molecular biology & Sanger sequencing workflows)\n` +
-    `• Ongoing Manuscripts: (1) EEG Topological Biomarkers via Visibility Graph Analysis; (2) RNNs for Biomedical Signals (Amity × IIIT Kottayam)\n` +
-    `• Key Points to Highlight in Letter:\n` +
-    `  1. Independent dry-lab execution & reproducible Python/R/Linux pipeline engineering.\n` +
-    `  2. Ability to bridge experimental assay mechanics with statistical/ML validation (zero data leakage, FDR rigor).\n` +
-    `  3. Readiness for direct Ph.D. research without requiring a preliminary Master's degree.`
-  );
-}
 
-    function renderList() {
+  function toggleTelemetryPanel() {
+    let box = document.getElementById("telemetryPanel");
+    if (box) { box.remove(); return; }
+    const listEl = document.getElementById("piList");
+    if (!listEl) return;
+
+    box = document.createElement("div");
+    box.id = "telemetryPanel";
+    box.style.cssText = "margin-bottom:14px;padding:14px;background:#0f172a;border:1px solid #38bdf8;border-radius:10px;font-size:0.82rem;";
+    listEl.parentNode.insertBefore(box, listEl);
+
+    const total = ALL_ROWS.length;
+    const contacted = ALL_ROWS.filter(r => /drafted|sent|follow-up|replied|whatsapp|deferred/i.test(String(r.Outreach_Status || "")));
+    const replied = ALL_ROWS.filter(r => /replied|whatsapp/i.test(String(r.Outreach_Status || "")));
+    const replyRate = contacted.length ? ((replied.length / contacted.length) * 100).toFixed(1) : "0.0";
+
+    const midC = contacted.filter(r => { const h = Number(r.PI_h_index || 0); return h >= 10 && h <= 35; });
+    const midR = midC.filter(r => /replied|whatsapp/i.test(String(r.Outreach_Status || "")));
+    const dreamC = contacted.filter(r => Number(r.PI_h_index || 0) > 35);
+    const dreamR = dreamC.filter(r => /replied|whatsapp/i.test(String(r.Outreach_Status || "")));
+
+    box.innerHTML =
+      `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">` +
+        `<strong style="color:#38bdf8;">📊 Outreach Funnel Telemetry &amp; A/B Strategy Loop</strong>` +
+        `<button class="secondary" style="padding:2px 8px;" onclick="this.parentElement.parentElement.remove()">✕ Close</button>` +
+      `</div>` +
+      `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:8px;">` +
+        `<div style="background:#1e293b;padding:8px;border-radius:6px;text-align:center;"><div class="muted">Total Pipeline</div><strong>${total} PIs</strong></div>` +
+        `<div style="background:#1e293b;padding:8px;border-radius:6px;text-align:center;"><div class="muted">Drafted / Sent</div><strong>${contacted.length}</strong></div>` +
+        `<div style="background:#1e293b;padding:8px;border-radius:6px;text-align:center;"><div class="muted">Replied / Active</div><strong style="color:#10b981;">${replied.length} (${replyRate}%)</strong></div>` +
+      `</div>` +
+      `<div style="color:#cbd5e1;">• <b>A/B Split:</b> Mid-Size Labs (h 10–35): <b>${midR.length}/${midC.length}</b> replies vs. Senior PIs (h &gt; 35): <b>${dreamR.length}/${dreamC.length}</b> replies</div>`;
+  }
+  function toggleMindsetPanel() {
+    let box = document.getElementById("mindsetPanel");
+    if (box) { box.remove(); return; }
+    const listEl = document.getElementById("piList");
+    if (!listEl) return;
+
+    const saved = JSON.parse(localStorage.getItem("bindu_premortem_data") || "{}");
+    box = document.createElement("div");
+    box.id = "mindsetPanel";
+    box.style.cssText = "margin-bottom:14px;padding:14px;background:#0f172a;border:1px solid #ec4899;border-radius:10px;font-size:0.82rem;";
+    listEl.parentNode.insertBefore(box, listEl);
+
+    box.innerHTML =
+      `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">` +
+        `<strong style="color:#f472b6;">🧠 Scientific Temperament: Pre-Mortem, Timeouts &amp; Falsification Lab</strong>` +
+        `<button class="secondary" style="padding:2px 8px;" onclick="this.parentElement.parentElement.remove()">✕ Close</button>` +
+      `</div>` +
+      `<div class="grid-2">` +
+        `<div><label style="color:#e2e8f0;font-weight:600;">1. Inversion (Nov 2027 Pre-Mortem)</label>` +
+        `<textarea id="pmFailure" rows="2" placeholder="Assume it's Nov 2027 and no preprint is out. #1 preventable cause?">${saved.failure || ""}</textarea></div>` +
+        `<div><label style="color:#e2e8f0;font-weight:600;">2. Fail-Fast Timeout (Anti-Sunk-Cost)</label>` +
+        `<textarea id="pmTimeout" rows="2" placeholder="e.g., If lab data isn't live by Day 14, pivot to public TCGA/GEO benchmark...">${saved.timeout || ""}</textarea></div>` +
+      `</div>` +
+      `<div style="margin-bottom:8px;"><label style="color:#38bdf8;font-weight:600;">3. Active Hypothesis &amp; Falsification Test (Change 1 Variable at a Time)</label>` +
+      `<textarea id="pmExperiment" rows="2" placeholder="Hypothesis + Single Variable Tested + What result falsifies it...">${saved.experiment || ""}</textarea></div>` +
+      `<button class="secondary" style="border-color:#ec4899;color:#f472b6;" onclick="localStorage.setItem('bindu_premortem_data', JSON.stringify({failure:document.getElementById('pmFailure').value, timeout:document.getElementById('pmTimeout').value, experiment:document.getElementById('pmExperiment').value})); this.textContent='✅ Scientific Guardrails Locked'; setTimeout(()=>this.textContent='💾 Lock In Scientific Guardrails', 1500);">💾 Lock In Scientific Guardrails</button>`;
+  }
+
+  function exportCareerDossier() {
+    const savedLors = JSON.parse(localStorage.getItem("bindu_lor_slots") || "{}");
+    const checks = JSON.parse(localStorage.getItem("bindu_amity_checks") || "[false,false,false,false]");
+    const checkLabels = [
+      "Dean/HoD Pre-Approval (Summer + Sem 7–8)",
+      "Internal Amity Co-Guide Locked (LOR #3)",
+      "External Lab Letterhead Invite (Attendance)",
+      "Preprint / Thesis Co-Authorship Confirmed"
+    ];
+    const activeLabs = ALL_ROWS.filter(r => /replied|whatsapp|evaluated|drafted/i.test(String(r.Outreach_Status || "")));
+
+    const win = window.open("", "_blank");
+    if (!win) { alert("Allow popups to open printable Career Dossier."); return; }
+
+    const rowsHtml = activeLabs.map(r => {
+      const fit = analyzeBinduStrategicFit(r);
+      return "<tr><td><b>" + r.Professor_Name + "</b><br/>" + r.University_or_Institute + "</td>" +
+             "<td>" + fit.dataTrack + "<br/>" + fit.continuity + "</td>" +
+             "<td>" + (r.Outreach_Status || "") + "<br/><b>" + (r.Offer_Decision_Scale || "") + "</b></td></tr>";
+    }).join("") || "<tr><td colspan='3'>No active/replied labs logged yet.</td></tr>";
+
+    const siteUrl = ["https://", "oncobindu", ".", "com"].join("");
+    const docBody = [
+      "<h1>Hima Bindu Kanumuri — Summer 2027, Dissertation &amp; Fall 2028 Ph.D. Dossier</h1>",
+      "<p><b>Degree:</b> B.Tech. Bioinformatics (2024–2028), Amity University | <b>Portfolio:</b> " + siteUrl + " | <b>Date:</b> " + new Date().toLocaleDateString() + "</p>",
+      "<h2>1. Pinned 3-Recommender Strategic Trio (Due Nov 2027)</h2><ul>",
+      "<li><b>LOR 1 (14-Month Thesis Advisor):</b> " + (savedLors.slot1 || "Pending final lab lock-in") + "</li>",
+      "<li><b>LOR 2 (Biomedical AI &amp; Signal Mentor):</b> " + (savedLors.slot2 || "Amity × IIIT Kottayam Faculty Mentor") + "</li>",
+      "<li><b>LOR 3 (Summer / External / Amity Co-Guide):</b> " + (savedLors.slot3 || "Pending lock-in") + "</li></ul>",
+      "<h2>2. Amity University NOC &amp; Dissertation Compliance</h2><ul>",
+      checkLabels.map((l, i) => "<li>[" + (checks[i] ? "✓" : " ") + "] " + l + "</li>").join(""),
+      "</ul><h2>3. Active Lab Pipeline (" + activeLabs.length + " Labs)</h2>",
+      "<table border='1' cellpadding='6' cellspacing='0' style='width:100%;border-collapse:collapse;'><tr><th>Professor &amp; Institute</th><th>Strategic Fit</th><th>Status &amp; Offer Scale</th></tr>",
+      rowsHtml,
+      "</table>"
+    ].join("");
+
+    win.document.body.innerHTML = "<div style='font-family:system-ui,sans-serif;padding:24px;max-width:820px;margin:auto;'>" + docBody + "</div>";
+    win.print();
+  }
+  function renderList() {
     populateEvaluatorDropdown();
     renderCareerCommandStrip();
 
@@ -578,6 +882,8 @@ function generateLorBragSheet(rowNum) {
       if (regFilter === "INTL" && reg === "india") return false;
       if (regFilter === "HYD" && !signals.includes("Hyderabad Local") && !String(r.Local_Hub_Flag || "").includes("Hyderabad Local")) return false;
 
+      if (CURRENT_FILTER === "ZERO_IRB") return !analyzeBinduStrategicFit(r).isClinicalWarn && analyzeBinduStrategicFit(r).dataTrack.includes("🧬");
+      if (CURRENT_FILTER === "GLOBAL_BRIDGE") return Boolean(analyzeBinduStrategicFit(r).globalBridge);
       if (CURRENT_FILTER === "TOP_PRIORITY") return signals.includes("TOP PRIORITY");
       if (CURRENT_FILTER === "HIGH_FIT") return extractFitScore(r) >= 8;
       if (CURRENT_FILTER === "GRANT_ONLY") return grant.includes("🏆") || grant.includes("💰");
@@ -601,6 +907,7 @@ function generateLorBragSheet(rowNum) {
       const wc = countWords(r.Generated_Email);
       const wcBadge = wc ? `<span class="badge ${wc >= 150 && wc <= 205 ? 'ok' : 'warn'}">${wc} words</span>` : "";
       const mxBadge = r.Email_MX_Status ? `<span class="badge ${String(r.Email_MX_Status).includes('Verified') ? 'ok' : 'warn'}">${r.Email_MX_Status}</span>` : "";
+      const agingBadge = getFollowUpAgingBadge(r);
 
       const grantStr = String(r.Grant_Funding_Signal || "");
       const grantBadge = (grantStr.includes("🏆") || grantStr.includes("💰"))
@@ -613,6 +920,7 @@ function generateLorBragSheet(rowNum) {
       const citVal = Number(r.PI_Citations || 0);
       const impactBadge = hVal
         ? `<span class="badge" title="${citVal.toLocaleString()} total citations">📈 h-index: ${hVal}${citVal ? ` (${citVal >= 1000 ? (citVal / 1000).toFixed(1) + 'k' : citVal} cit.)` : ""}</span>` : "";
+
       const gateStr = String(r.Four_Gate_Verdict || "");
       const gateClass = gateStr.includes("🛑") ? "warn" : (gateStr.includes("✅") ? "ok" : "");
       const gateBadge = gateStr
@@ -630,7 +938,6 @@ function generateLorBragSheet(rowNum) {
         `<span class="badge ${fit.isClinicalWarn ? 'warn' : 'ok'}">${fit.dataTrack}</span> ` +
         (fit.globalBridge ? `<span class="badge ok" style="border-color:#38bdf8;color:#38bdf8;">${fit.globalBridge}</span> ` : "") +
         `<span class="badge" style="border-color:#a855f7;color:#d8b4fe;">${fit.continuity}</span>`;
-
       const roleBadge = r.Seniority_Role ? `<span class="badge">${r.Seniority_Role}</span>` : "";
       const indBadge = String(r.Industry_Ties || "").includes("Yes") ? `<span class="badge ok">${r.Industry_Ties}</span>` : "";
       const trialBadge = String(r.Active_Clinical_Trials || "").includes("🏥")
@@ -671,11 +978,12 @@ function generateLorBragSheet(rowNum) {
       const remarksHtml = r.Offer_Remarks_Guardrails
         ? `<div class="muted" style="color:#10b981;margin-top:4px;">📝 Saved Remarks: ${r.Offer_Remarks_Guardrails}</div>`
         : "";
+
       return [
         `<div class="card">`,
           `<div class="pi-header">`,
             `<div>`,
-              `<strong>${r.Professor_Name || ""}</strong> <span class="muted">(${r.Region || "India"})</span> ${wcBadge} ${mxBadge} ${grantBadge} ${offerBadge} ${impactBadge}<br/>`,
+              `<strong>${r.Professor_Name || ""}</strong> <span class="muted">(${r.Region || "India"})</span> ${wcBadge} ${mxBadge} ${agingBadge} ${grantBadge} ${offerBadge} ${impactBadge}<br/>`,
               `<div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:4px;">${gateBadge} ${fitSummaryBadge} ${oppBadge} ${strategicBadges}</div>`,
               `<div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:4px;">${roleBadge} ${indBadge} ${trialBadge} ${patentBadge} ${archBadge} ${clusterBadge} ${waBadge} ${objBadge} ${orcidLinkHtml}</div>`,
               `<span class="muted">${r.University_or_Institute || ""} • <b>${r.PI_Email || "No email yet"}</b></span><br/>`,
@@ -694,11 +1002,20 @@ function generateLorBragSheet(rowNum) {
             `<button class="secondary" style="border-color:#38bdf8;color:#38bdf8;" onclick="injectOncoBinduPitch(${r.rowNumber})">🧬 OncoBindu Pitch</button>`,
             `<button onclick="pushGmail(${r.rowNumber}, 'initial', this)">✉️ Push Gmail Draft</button>`,
             `<button class="secondary" onclick="pushGmail(${r.rowNumber}, 'followup', this)">⏳ 10d Follow-Up</button>`,
+            `<button class="secondary" onclick="generateDay14Bump(${r.rowNumber})">⚡ Day-14 Bump</button>`,
             `<button class="secondary" onclick="toggleBox('edit-${r.rowNumber}')">✏️ Edit Draft</button>`,
             `<button class="secondary" onclick="fetchAsset(${r.rowNumber}, 'interview', this)">🎯 Interview Prep</button>`,
-            `<button class="secondary" onclick="fetchAsset(${r.rowNumber}, 'sop', this)">📄 250w Portal SOP</button>`,
+            `<button class="secondary" onclick="generateStarterBenchmark(${r.rowNumber})">🧪 2-Wk Pilot Plan</button>`,
+            `<button class="secondary" onclick="fetchAsset(${r.rowNumber}, 'sop', this)">📄 Portal SOP</button>`,
             `<button class="secondary" onclick="fetchAsset(${r.rowNumber}, 'peer', this)">🤝 Peer Note</button>`,
+            `<button class="secondary" onclick="openLabScholarBackchannel(${r.rowNumber})">🧑‍🔬 Lab Ph.D. Backchannel</button>`,
             `<button class="secondary" style="border-color:#a855f7;color:#d8b4fe;" onclick="generateLorBragSheet(${r.rowNumber})">🎓 LOR Brag-Sheet</button>`,
+            `<select class="secondary" style="width:auto;padding:5px 8px;margin:5px 5px 0 0;font-size:0.78rem;" onchange="if(this.value){assignLorSlot(this.value, ${r.rowNumber});this.value='';}">` +
+              `<option value="">📌 Pin LOR...</option>` +
+              `<option value="1">Pin → LOR 1 (14m Thesis)</option>` +
+              `<option value="2">Pin → LOR 2 (AI/Signal)</option>` +
+              `<option value="3">Pin → LOR 3 (Summer/Global)</option>` +
+            `</select>`,
             `<button class="secondary" onclick="openEvaluatorForRow(${r.rowNumber})">⚖️ Evaluate Offer</button>`,
             `<button class="secondary" onclick="promptOutcomeLog(${r.rowNumber}, '${safeName}', this)">🏷️ Log Outcome</button>`,
             `<button class="secondary" style="color:#f87171;" onclick="deleteSinglePI(${r.rowNumber}, '${safeName}', this)">🗑️</button>`,
@@ -720,7 +1037,6 @@ function generateLorBragSheet(rowNum) {
       ].join("");
     }).join("");
   }
-
   function toggleBox(id) {
     const el = document.getElementById(id);
     el.style.display = el.style.display === "block" ? "none" : "block";
@@ -741,48 +1057,294 @@ function generateLorBragSheet(rowNum) {
   }
 
   async function evaluateAndSaveOffer(btn) {
-  const sel = document.getElementById("evRowSelect");
-  if (sel && !sel.value && sel.options.length > 1) {
-    sel.selectedIndex = 1;
-    prefillEvaluatorFromRow(sel.value);
+    const sel = document.getElementById("evRowSelect");
+    if (sel && !sel.value && sel.options.length > 1) {
+      sel.selectedIndex = 1;
+      prefillEvaluatorFromRow(sel.value);
+    }
+    const row = sel ? sel.value : "";
+    if (!row) { alert("No PIs loaded in the Sheet yet."); return; }
+
+    const mode = document.getElementById("evMode").value;
+    const stipend = Number(document.getElementById("evStipend").value || 0);
+    const cost = Number(document.getElementById("evCost").value || 0);
+    const examLeave = Number(document.getElementById("evExamLeave").value || 10);
+    const phdWindow = Number(document.getElementById("evPhdWindow").value || 10);
+    const mentor = Number(document.getElementById("evMentorship").value || 10);
+    const compute = Number(document.getElementById("evCompute").value || 10);
+    const notes = (document.getElementById("evNotes")?.value || "").trim();
+
+    const netMonthly = stipend - cost;
+    const budgetScore = netMonthly >= 0 ? 10 : (netMonthly >= -10000 ? 7 : 4);
+    const wfhBonus = (mode === "HYBRID" || mode === "WFH" || mode === "HYD") ? 10 : 6;
+    const totalScore = Math.round(((examLeave + phdWindow + mentor + compute + budgetScore + wfhBonus) / 60) * 100);
+    const verdict = totalScore >= 82 ? "GREEN LIGHT" : (totalScore >= 65 ? "NEGOTIATE TERMS" : "HIGH RISK");
+
+    const scaleStr = `${totalScore}/100 (${verdict})`;
+    const remarksStr = `Manual Eval | Net ₹${netMonthly.toLocaleString()}/mo | Mode: ${mode}${notes ? ` | ${notes}` : ""}`;
+
+    const box = document.getElementById("evResult");
+    box.style.display = "block";
+    box.textContent = `Calculating & saving ${scaleStr}...`;
+    if (btn) btn.disabled = true;
+
+    const res = await apiCall({ action: "saveOfferEval", row, scale: scaleStr, remarks: remarksStr });
+    if (res.status === "ok") {
+      box.textContent = `✅ ${scaleStr}\n📝 ${remarksStr}`;
+      await unlockApp();
+    } else {
+      box.textContent = "Error: " + res.message;
+    }
+    if (btn) btn.disabled = false;
   }
-  const row = sel ? sel.value : "";
-  if (!row) { alert("No PIs loaded in the Sheet yet."); return; }
 
-  const mode = document.getElementById("evMode").value;
-  const stipend = Number(document.getElementById("evStipend").value || 0);
-  const cost = Number(document.getElementById("evCost").value || 0);
-  const examLeave = Number(document.getElementById("evExamLeave").value || 10);
-  const phdWindow = Number(document.getElementById("evPhdWindow").value || 10);
-  const mentor = Number(document.getElementById("evMentorship").value || 10);
-  const compute = Number(document.getElementById("evCompute").value || 10);
-  const notes = (document.getElementById("evNotes")?.value || "").trim();
+  function openEvaluatorForRow(rowNum) {
+    closeAllPanels();
+    const panel = document.getElementById("evalPanel");
+    panel.classList.remove("hidden");
+    if (rowNum) {
+      document.getElementById("evRowSelect").value = String(rowNum);
+      prefillEvaluatorFromRow(rowNum);
+    }
+    renderTradeOffSimulator();
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
-  const netMonthly = stipend - cost;
-  const budgetScore = netMonthly >= 0 ? 10 : (netMonthly >= -10000 ? 7 : 4);
-  const wfhBonus = (mode === "HYBRID" || mode === "WFH" || mode === "HYD") ? 10 : 6;
-  const totalScore = Math.round(((examLeave + phdWindow + mentor + compute + budgetScore + wfhBonus) / 60) * 100);
-  const verdict = totalScore >= 82 ? "GREEN LIGHT" : (totalScore >= 65 ? "NEGOTIATE TERMS" : "HIGH RISK");
+  function prefillEvaluatorFromRow(rowNum) {
+    const r = ALL_ROWS.find(x => String(x.rowNumber) === String(rowNum));
+    if (!r) return;
 
-  const scaleStr = `${totalScore}/100 (${verdict})`;
-  const remarksStr = `Manual Eval | Net ₹${netMonthly.toLocaleString()}/mo | Mode: ${mode}${notes ? ` | ${notes}` : ""}`;
+    const inst = String(r.University_or_Institute || "").toLowerCase();
+    const reg = String(r.Region || "India").toLowerCase();
+    const grant = String(r.Grant_Funding_Signal || "");
+    const focus = String(r.PI_Research_Focus || "").toLowerCase();
 
-  const box = document.getElementById("evResult");
-  box.style.display = "block";
-  box.textContent = `Calculating & saving ${scaleStr}...`;
-  if (btn) { btn.disabled = true; }
+    const isHyd = inst.includes("hyderabad") || inst.includes("ccmb") || inst.includes("cdfd") || inst.includes("iiit");
+    const isIntl = reg !== "india";
+    const isComp = /computational|bioinformatics|genomics|algorithm|machine learning|ai|data|single-cell|transcriptomics|cbioportal|intogen/.test(focus);
 
-  const res = await apiCall({ action: "saveOfferEval", row, scale: scaleStr, remarks: remarksStr });
-  if (res.status === "ok") {
-    box.textContent = `✅ ${scaleStr}\n📝 ${remarksStr}`;
+    if (isHyd) {
+      document.getElementById("evMode").value = "HYD";
+      document.getElementById("evStipend").value = grant.includes("🏆") || grant.includes("🏢") ? 12000 : 0;
+      document.getElementById("evCost").value = 2500;
+    } else if (isIntl) {
+      document.getElementById("evMode").value = isComp ? "HYBRID" : "OUT_HOSTEL";
+      document.getElementById("evStipend").value = grant.includes("🏆") ? 150000 : 0;
+      document.getElementById("evCost").value = 110000;
+    } else {
+      document.getElementById("evMode").value = isComp ? "HYBRID" : "OUT_HOSTEL";
+      document.getElementById("evStipend").value = grant.includes("🏢") ? 20000 : (grant.includes("🏆") ? 15000 : 0);
+      document.getElementById("evCost").value = 12000;
+    }
+
+    document.getElementById("evCompute").value = isComp ? "10" : "6";
+    document.getElementById("evPhdWindow").value = isComp ? "10" : "4";
+  }
+
+  async function runAutoOfferEval(btn) {
+    const sel = document.getElementById("evRowSelect");
+    if (sel && !sel.value && sel.options.length > 1) {
+      sel.selectedIndex = 1;
+      prefillEvaluatorFromRow(sel.value);
+    }
+    const row = sel ? sel.value : "";
+    if (!row) { alert("No PIs loaded in the Sheet yet."); return; }
+
+    const box = document.getElementById("evResult");
+    box.style.display = "block";
+    box.textContent = "Checking Gmail reply & Sheet benchmarks...";
+    btn.disabled = true; btn.textContent = "Auto-Evaluating...";
+
+    const res = await apiCall({ action: "autoEvalReply", row });
+    if (res.status === "ok") {
+      const d = res.result;
+      document.getElementById("evMode").value = d.mode;
+      document.getElementById("evStipend").value = d.stipend;
+      document.getElementById("evCost").value = d.cost;
+      document.getElementById("evExamLeave").value = String(d.examLeave);
+      document.getElementById("evPhdWindow").value = String(d.phdWindow);
+      document.getElementById("evMentorship").value = String(d.mentor);
+      document.getElementById("evCompute").value = String(d.compute);
+      box.textContent = `✅ ${d.message}`;
+      renderTradeOffSimulator();
+      await unlockApp();
+    } else {
+      box.textContent = "Error: " + res.message;
+    }
+    btn.disabled = false; btn.textContent = "🤖 Auto-Evaluate From Sheet / Gmail Reply";
+  }
+  async function copyZoomAgenda(btn) {
+    const row = document.getElementById("evRowSelect").value;
+    const piObj = ALL_ROWS.find(x => String(x.rowNumber) === String(row));
+    const piName = piObj ? piObj.Professor_Name : "Professor";
+    const inst = piObj ? piObj.University_or_Institute : "the lab";
+    const mode = document.getElementById("evMode").value;
+    const stipend = Number(document.getElementById("evStipend").value || 0);
+    const phdWindow = Number(document.getElementById("evPhdWindow").value);
+    const compute = Number(document.getElementById("evCompute").value);
+
+    const questions = new Array();
+    questions.push("1. Non-Clinical Project & Deliverable Scope: Which public or de-identified dataset/pipeline would I focus on first so we can aim for a co-authored preprint or open-source repo by October 2027?");
+
+    if (mode === "OUT_PG" || mode === "OUT_HOSTEL" || mode === "HYBRID") {
+      questions.push("2. Sem 7–8 Continuity & Exam Break: After completing the full-time May–July 2027 on-site phase, can I continue my B.Tech dissertation remotely via SSH/VPN, with a ~2-week break for university semester exams?");
+    } else {
+      questions.push("2. Schedule & Exam Break: Would a ~2-week break during my Amity semester exams work smoothly alongside our weekly lab syncs?");
+    }
+
+    if (compute < 10) questions.push("3. Remote Compute Access: Will I be able to access the lab's Linux/HPC server remotely during semester months?");
+    else if (phdWindow < 10) questions.push("3. Fall 2028 Ph.D. Timeline: Would flexible hours during Oct–Nov 2027 be workable while I submit my Fall 2028 Ph.D. applications?");
+
+    if (stipend === 0) questions.push(`${questions.length + 1}. Visiting Student Support: Are there any institutional visiting-intern stipends or campus hostel accommodations available for the on-site months?`);
+
+    const agenda =
+      `🎯 Zoom Call Agenda – ${piName} (${inst})\n` +
+      `--------------------------------------------------\n` +
+      `• Quick Demo Ready: OncoBindu.com (TCGA / GEO / cBioPortal multi-omics workflow)\n\n` +
+      `Polite Questions to Confirm:\n` +
+      questions.join("\n");
+
+    const box = document.getElementById("evResult");
+    box.style.display = "block";
+    box.textContent = agenda;
+
+    try {
+      await navigator.clipboard.writeText(agenda);
+      const orig = btn.textContent;
+      btn.textContent = "✅ Copied Agenda!";
+      setTimeout(() => { btn.textContent = orig; }, 2000);
+    } catch (e) {
+      alert("Agenda generated below – select and copy!");
+    }
+  }
+
+  async function copyPostCallRecap(btn) {
+    const row = document.getElementById("evRowSelect").value;
+    const piObj = ALL_ROWS.find(x => String(x.rowNumber) === String(row));
+    const piName = piObj ? piObj.Professor_Name : "Professor";
+    const inst = piObj ? piObj.University_or_Institute : "your lab";
+    const siteUrl = ["https://", "oncobindu", ".", "com"].join("");
+
+    const recap =
+      `Subject: Thank you & 30-Day Computational Pilot Scope — ${piName} Lab\n\n` +
+      `Dear Prof. ${piName.replace(/Dr\.|Prof\./gi, "").trim().split(" ").pop()},\n\n` +
+      `Thank you for taking the time to speak with me today about ${inst}'s computational oncology research. Here is a quick 3-point summary of our discussion and proposed next steps:\n\n` +
+      `1. Key Lab Priority & Dataset: Focusing on your active non-clinical/public multi-omics pipeline, running all workflows on public cohorts or inside your institutional server via SSH/VPN (zero patient data involved).\n` +
+      `2. 30-Day Starter Milestone & Timeline: Delivering a reproducible baseline analysis & benchmark script within the first 30 days of my May–July 2027 internship, continuing into my Sem 7–8 B.Tech dissertation toward an October 2027 preprint.\n` +
+      `3. Academic Guardrails Confirmed: ~2-week break for Amity semester exams and flexible hours during Oct–Nov 2027 for Fall 2028 Ph.D. applications.\n\n` +
+      `Next Step: I have tentatively penciled in next Thursday at 4:00 PM IST for a brief 15-minute check-in with your senior Ph.D./postdoc to align on sample data formats—please let me know if that works.\n\n` +
+      `Warm regards,\nHima Bindu Kanumuri\nB.Tech Bioinformatics | ${siteUrl}`;
+
+    const box = document.getElementById("evResult");
+    box.style.display = "block";
+    box.textContent = recap;
+
+    try {
+      await navigator.clipboard.writeText(recap);
+      const orig = btn.textContent;
+      btn.textContent = "✅ Copied 24h Recap!";
+      setTimeout(() => { btn.textContent = orig; }, 2000);
+    } catch (e) {}
+  }
+  function applyMasterSortAndKPIs(filtered, sortBy) {
+    let list = [...filtered];
+    const lens = document.getElementById("perspectiveFilter")?.value || "ALL";
+    const toNum = (val) => parseFloat(String(val || "").replace(/[^\d.]/g, "")) || 0;
+
+    if (CURRENT_FILTER === "GRANT_ONLY") {
+      list = list.filter(x => {
+        const g = String(x.Grant_Funding_Signal || "");
+        return g.includes("🏆") || g.includes("💰");
+      });
+    }
+
+    if (lens === "GATE_4") {
+      list = list.filter(x => { const g = String(x.Four_Gate_Verdict || ""); return g.includes("4/4 Gates") || g.includes("✅ GO"); });
+    } else if (lens === "HYD_CLUSTER") {
+      list = list.filter(x => /hyderabad|ccmb|cdfd|iiit|lvpei|aig|niper|uoh|basavatarakam|nims|apollo|bits/.test(`${x.Bio_Cluster_Bridge || ""} ${x.Local_Hub_Flag || ""} ${x.University_or_Institute || ""}`.toLowerCase()));
+    } else if (lens === "CLINICAL_TRIAL") {
+      list = list.filter(x => { const b = `${x.Active_Clinical_Trials || ""} ${x.PI_Archetype || ""} ${x.PI_Research_Focus || ""}`.toLowerCase(); return b.includes("🏥") || /clinical|hospital|patient|cohort|trial/.test(b); });
+    } else if (lens === "OPEN_CODE") {
+      list = list.filter(x => { const b = `${x.Lab_Hiring_OpenCode || ""} ${x.PI_Research_Focus || ""}`.toLowerCase(); return b.includes("💻") || /github|software|pipeline|algorithm|computational|bioinformatics/.test(b); });
+    } else if (lens === "INDUSTRY_IP") {
+      list = list.filter(x => { const b = `${x.Industry_Ties || ""} ${x.Patent_IP_Count || ""} ${x.Grant_Funding_Signal || ""}`.toLowerCase(); return b.includes("yes") || b.includes("💡") || b.includes("🏢"); });
+    } else if (lens === "DREAM_PI") {
+      list = list.filter(x => toNum(x.PI_h_index) >= 35 || String(x.PI_Archetype || "").includes("Senior Dream PI"));
+    } else if (lens === "MID_PI") {
+      list = list.filter(x => { const h = toNum(x.PI_h_index); return (h >= 10 && h < 35) || String(x.Seniority_Role || "").includes("Active PI"); });
+    }
+
+    if (sortBy === "SHEET") list.sort((a, b) => Number(a.rowNumber || 0) - Number(b.rowNumber || 0));
+    else if (sortBy === "OPP_DESC") list.sort((a, b) => toNum(b.Opportunity_Score) - toNum(a.Opportunity_Score));
+    else if (sortBy === "HINDEX_DESC") list.sort((a, b) => toNum(b.PI_h_index) - toNum(a.PI_h_index));
+    else if (sortBy === "SCORE_DESC") list.sort((a, b) => (extractFitScore(b) || toNum(b.Opportunity_Score)) - (extractFitScore(a) || toNum(a.Opportunity_Score)));
+    else if (sortBy === "GRANT_FIRST") {
+      const grantRank = (r) => String(r.Grant_Funding_Signal || "").includes("🏆") ? 2 : (String(r.Grant_Funding_Signal || "").includes("💰") ? 1 : 0);
+      list.sort((a, b) => grantRank(b) - grantRank(a));
+    }
+
+    const scores = list.map(x => toNum(x.Opportunity_Score)).filter(n => n > 0);
+    const avgEl = document.getElementById("kpiAvgScore");
+    const primeEl = document.getElementById("kpiPrimeGrants");
+    const indEl = document.getElementById("kpiIndustry");
+    const verEl = document.getElementById("kpiVerified");
+
+    if (avgEl) avgEl.textContent = scores.length ? `${(scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1)} / 10` : "- / 10";
+    if (primeEl) primeEl.textContent = list.filter(x => String(x.Recent_Funding || x.Grant_Funding_Signal || "").includes("🏆")).length;
+    if (indEl) indEl.textContent = list.filter(x => String(x.Industry_Ties || "").includes("Yes")).length;
+    if (verEl) verEl.textContent = list.filter(x => String(x.PI_Email || "").includes("@") && !String(x.Email_MX_Status || "").includes("⚠️")).length;
+
+    return list;
+  }
+
+  async function saveEdits(row, btn) {
+    btn.disabled = true; btn.textContent = "Saving...";
+    const res = await apiCall({
+      action: "saveEdits",
+      row,
+      email: document.getElementById(`inp-email-${row}`).value,
+      subject: document.getElementById(`inp-subj-${row}`).value,
+      body: document.getElementById(`inp-body-${row}`).value,
+      followup: document.getElementById(`inp-fu-${row}`).value
+    });
+    alert(res.result?.message || res.message);
     await unlockApp();
-  } else {
-    box.textContent = "Error: " + res.message;
+    btn.disabled = false; btn.textContent = "💾 Save Edits to Sheet";
   }
-  if (btn) { btn.disabled = false; }
-}
 
-async function runLiveDiscovery(btn) {
+  async function fetchAsset(row, kind, btn, portalType) {
+    const box = document.getElementById(`asset-${row}`);
+    if (kind === "sop" && !portalType) {
+      box.style.display = "block";
+      box.style.borderLeftColor = "#10b981";
+      box.innerHTML =
+        `<div style="font-weight:700;color:#10b981;margin-bottom:6px;">📄 Portal SOP Customizer — Choose Target Track:</div>` +
+        `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">` +
+          `<button class="secondary" onclick="fetchAsset(${row}, 'sop', this, 'AMGEN_IIITH')">🔥 IIIT-H Amgen Scholars (Due Feb 1)</button>` +
+          `<button class="secondary" onclick="fetchAsset(${row}, 'sop', this, 'JNCASR_SRFP')">🚨 JNCASR SRFP (Due Jan 15)</button>` +
+          `<button class="secondary" onclick="fetchAsset(${row}, 'sop', this, 'THESIS_14M')">🔗 14m Summer + Sem 7–8 Thesis</button>` +
+          `<button class="secondary" onclick="fetchAsset(${row}, 'sop', this, 'PHD_FIT_2028')">🎓 Fall '28 Direct-Ph.D. Fit</button>` +
+        `</div>` +
+        `<div id="sop-out-${row}" class="muted">Select a portal above to generate a custom-tailored SOP...</div>`;
+      return;
+    }
+
+    if (btn) btn.disabled = true;
+    box.style.display = "block";
+    const targetEl = kind === "sop" ? (document.getElementById(`sop-out-${row}`) || box) : box;
+    targetEl.textContent = "Generating tailored " + (portalType || kind) + " draft...";
+
+    const res = await apiCall({ action: "extraBrief", row, kind, portalType: portalType || "" });
+    if (res.status === "ok") {
+      targetEl.innerHTML =
+        `<div style="background:#0f172a;padding:10px;border-radius:6px;white-space:pre-wrap;color:#e2e8f0;margin-top:6px;">${linkifyBrief(res.result.text)}</div>` +
+        `<div class="muted" style="margin-top:4px;">Word count: ${countWords(res.result.text)} words • Saved to Sheet</div>`;
+    } else {
+      targetEl.textContent = "Error: " + res.message;
+    }
+    if (btn) btn.disabled = false;
+  }
+  async function runLiveDiscovery(btn) {
     const topic = document.getElementById("discTopic").value.trim();
     const lab = document.getElementById("discLab").value.trim();
     const region = document.getElementById("discRegion").value;
@@ -802,317 +1364,46 @@ async function runLiveDiscovery(btn) {
   }
 
   async function runSeedCurated(btn) {
-  if (!confirm("Pre-populate curated top Indian & International bioinformatics / cancer genomics labs into your Sheet?")) return;
-  btn.disabled = true; btn.textContent = "Seeding Labs...";
-  const res = await apiCall({ action: "seedCurated" });
-  alert(res.status === "ok" ? res.result.message : ("Error: " + res.message));
-  await unlockApp();
-  btn.disabled = false; btn.textContent = "🌱 Seed Curated Labs";
-}
-
-async function runWeeklyScout(btn) {
-  btn.disabled = true; btn.textContent = "Scanning Last 7 Days...";
-  const res = await apiCall({ action: "weeklyScout" });
-  alert(res.status === "ok" ? res.result.message : ("Error: " + res.message));
-  await unlockApp();
-  btn.disabled = false; btn.textContent = "📰 Fresh 72h Papers";
-}
-
-async function promptOutcomeLog(row, name, btn) {
-  const choice = prompt(
-    `Log Outcome / Next Step for ${name}:\n` +
-    `1 = Moved to WhatsApp Fast-Lane 💬\n` +
-    `2 = Grant / Budget Pending (Re-engage in 90d)\n` +
-    `3 = No Current Opening (Re-engage Next Semester)\n` +
-    `4 = IRB / Clinical Cohort Delay (Re-engage in 90d)`
-  );
-  const map = {
-    "1": { whatsapp: "YES", tag: "" },
-    "2": { whatsapp: "NO", tag: "Grant / Budget Pending" },
-    "3": { whatsapp: "NO", tag: "No Current Opening" },
-    "4": { whatsapp: "NO", tag: "IRB / Cohort Delay" }
-  };
-  const picked = map[String(choice || "").trim()];
-  if (!picked) return;
-  btn.disabled = true; btn.textContent = "Saving...";
-  const res = await apiCall({ action: "logOutcome", row, tag: picked.tag, whatsapp: picked.whatsapp });
-  alert(res.status === "ok" ? res.result.message : ("Error: " + res.message));
-  await unlockApp();
-  btn.disabled = false; btn.textContent = "🏷️ Log Outcome";
-}
-
-function openEvaluatorForRow(rowNum) {
-  closeAllPanels();
-  const panel = document.getElementById("evalPanel");
-  panel.classList.remove("hidden");
-  if (rowNum) {
-    document.getElementById("evRowSelect").value = String(rowNum);
-    prefillEvaluatorFromRow(rowNum);
-  }
-  panel.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-function prefillEvaluatorFromRow(rowNum) {
-  const r = ALL_ROWS.find(x => String(x.rowNumber) === String(rowNum));
-  if (!r) return;
-
-  const inst = String(r.University_or_Institute || "").toLowerCase();
-  const reg = String(r.Region || "India").toLowerCase();
-  const grant = String(r.Grant_Funding_Signal || "");
-  const focus = String(r.PI_Research_Focus || "").toLowerCase();
-
-  const isHyd = inst.includes("hyderabad") || inst.includes("ccmb") || inst.includes("cdfd") || inst.includes("iiit");
-  const isIntl = reg !== "india";
-  const isComp = /computational|bioinformatics|genomics|algorithm|machine learning|ai|data|single-cell|transcriptomics|cbioportal|intogen/.test(focus);
-
-  if (isHyd) {
-    document.getElementById("evMode").value = "HYD";
-    document.getElementById("evStipend").value = grant.includes("🏆") || grant.includes("🏢") ? 12000 : 0;
-    document.getElementById("evCost").value = 2500;
-  } else if (isIntl) {
-    document.getElementById("evMode").value = isComp ? "HYBRID" : "OUT_HOSTEL";
-    document.getElementById("evStipend").value = grant.includes("🏆") ? 150000 : 0;
-    document.getElementById("evCost").value = 110000;
-  } else {
-    document.getElementById("evMode").value = isComp ? "HYBRID" : "OUT_HOSTEL";
-    document.getElementById("evStipend").value = grant.includes("🏢") ? 20000 : (grant.includes("🏆") ? 15000 : 0);
-    document.getElementById("evCost").value = 12000;
-  }
-
-  document.getElementById("evCompute").value = isComp ? "10" : "6";
-  document.getElementById("evPhdWindow").value = isComp ? "10" : "4";
-}
-
-async function runAutoOfferEval(btn) {
-  const sel = document.getElementById("evRowSelect");
-  if (sel && !sel.value && sel.options.length > 1) {
-    sel.selectedIndex = 1;
-    prefillEvaluatorFromRow(sel.value);
-  }
-  const row = sel ? sel.value : "";
-  if (!row) { alert("No PIs loaded in the Sheet yet."); return; }
-
-  const box = document.getElementById("evResult");
-  box.style.display = "block";
-  box.textContent = "Checking Gmail reply & Sheet benchmarks...";
-  btn.disabled = true; btn.textContent = "Auto-Evaluating...";
-
-  const res = await apiCall({ action: "autoEvalReply", row });
-  if (res.status === "ok") {
-    const d = res.result;
-    document.getElementById("evMode").value = d.mode;
-    document.getElementById("evStipend").value = d.stipend;
-    document.getElementById("evCost").value = d.cost;
-    document.getElementById("evExamLeave").value = String(d.examLeave);
-    document.getElementById("evPhdWindow").value = String(d.phdWindow);
-    document.getElementById("evMentorship").value = String(d.mentor);
-    document.getElementById("evCompute").value = String(d.compute);
-    box.textContent = `✅ ${d.message}`;
+    if (!confirm("Pre-populate curated top Indian & International bioinformatics / cancer genomics labs into your Sheet?")) return;
+    btn.disabled = true; btn.textContent = "Seeding Labs...";
+    const res = await apiCall({ action: "seedCurated" });
+    alert(res.status === "ok" ? res.result.message : ("Error: " + res.message));
     await unlockApp();
-  } else {
-    box.textContent = "Error: " + res.message;
-  }
-  btn.disabled = false; btn.textContent = "🤖 Auto-Evaluate From Sheet / Gmail Reply";
-}
-
-  async function copyZoomAgenda(btn) {
-  const row = document.getElementById("evRowSelect").value;
-  const piObj = ALL_ROWS.find(x => String(x.rowNumber) === String(row));
-  const piName = piObj ? piObj.Professor_Name : "Professor";
-  const inst = piObj ? piObj.University_or_Institute : "the lab";
-  const mode = document.getElementById("evMode").value;
-  const stipend = Number(document.getElementById("evStipend").value || 0);
-  const phdWindow = Number(document.getElementById("evPhdWindow").value);
-  const compute = Number(document.getElementById("evCompute").value);
-
-  const questions = [];
-  questions.push("1. Project & Deliverable Scope: Which dataset or computational pipeline would I focus on first so we can aim for a co-authored preprint or open-source repo by October 2027?");
-
-  if (mode === "OUT_PG" || mode === "OUT_HOSTEL" || mode === "HYBRID") {
-    questions.push("2. Sem 7–8 Continuity & Exam Break: After completing the full-time May–July 2027 on-site phase, can I continue my B.Tech dissertation remotely via SSH/VPN, with a ~2-week break for university semester exams?");
-  } else {
-    questions.push("2. Schedule & Exam Break: Would a ~2-week break during my Amity semester exams work smoothly alongside our weekly lab syncs?");
+    btn.disabled = false; btn.textContent = "🌱 Seed Curated Labs";
   }
 
-  if (compute < 10) {
-    questions.push("3. Remote Compute Access: Will I be able to access the lab's Linux/HPC server remotely during semester months?");
-  } else if (phdWindow < 10) {
-    questions.push("3. Fall 2028 Ph.D. Timeline: Would flexible hours during Oct–Nov 2027 be workable while I submit my Fall 2028 Ph.D. applications?");
+  async function runWeeklyScout(btn) {
+    btn.disabled = true; btn.textContent = "Scanning Last 7 Days...";
+    const res = await apiCall({ action: "weeklyScout" });
+    alert(res.status === "ok" ? res.result.message : ("Error: " + res.message));
+    await unlockApp();
+    btn.disabled = false; btn.textContent = "📰 Fresh 72h Papers";
   }
 
-  if (stipend === 0) {
-    questions.push(`${questions.length + 1}. Visiting Student Support: Are there any institutional visiting-intern stipends or campus hostel accommodations available for the on-site months?`);
-  }
-
-  const agenda =
-    `🎯 Zoom Call Agenda – ${piName} (${inst})\n` +
-    `--------------------------------------------------\n` +
-    `• Quick Demo Ready: OncoBindu.com (TCGA / GEO / cBioPortal multi-omics workflow)\n\n` +
-    `Polite Questions to Confirm:\n` +
-    questions.join("\n");
-
-  const box = document.getElementById("evResult");
-  box.style.display = "block";
-  box.textContent = agenda;
-
-  try {
-    await navigator.clipboard.writeText(agenda);
-    const orig = btn.textContent;
-    btn.textContent = "✅ Copied Agenda!";
-    setTimeout(() => { btn.textContent = orig; }, 2000);
-  } catch (e) {
-    alert("Agenda generated below – select and copy!");
-  }
-}
-
-async function copyPostCallRecap(btn) {
-  const row = document.getElementById("evRowSelect").value;
-  const piObj = ALL_ROWS.find(x => String(x.rowNumber) === String(row));
-  const piName = piObj ? piObj.Professor_Name : "Professor";
-  const inst = piObj ? piObj.University_or_Institute : "your lab";
-
-  const recap =
-    `Subject: Thank you & 30-Day Computational Pilot Scope — ${piName} Lab\n\n` +
-    `Dear Prof. ${piName.replace(/Dr\.|Prof\./gi, "").trim().split(" ").pop()},\n\n` +
-    `Thank you for taking the time to speak with me today about ${inst}'s computational oncology research. Here is a quick 3-point summary of our discussion and proposed next steps:\n\n` +
-    `1. Key Lab Priority & Dataset: Focusing on your active cohort/multi-omics pipeline, running all workflows on de-identified data or inside your institutional server via SSH/VPN (zero patient data leaves your firewall).\n` +
-    `2. 30-Day Starter Milestone & Timeline: Delivering a reproducible baseline analysis & benchmark script within the first 30 days of my May–July 2027 internship, continuing into my Sem 7–8 B.Tech dissertation toward an October 2027 preprint.\n` +
-    `3. Academic Guardrails Confirmed: ~2-week break for Amity semester exams and flexible hours during Oct–Nov 2027 for Fall 2028 Ph.D. applications.\n\n` +
-    `Next Step: I have tentatively penciled in next Thursday at 4:00 PM IST for a brief 15-minute check-in with your senior Ph.D./postdoc to align on sample data formats—please let me know if that works.\n\n` +
-    `Warm regards,\nHima Bindu Kanumuri\nB.Tech Bioinformatics | https://oncobindu.com`;
-
-  const box = document.getElementById("evResult");
-  box.style.display = "block";
-  box.textContent = recap;
-
-  try {
-    await navigator.clipboard.writeText(recap);
-    const orig = btn.textContent;
-    btn.textContent = "✅ Copied 24h Recap!";
-    setTimeout(() => { btn.textContent = orig; }, 2000);
-  } catch (e) {}
-}
-
-   function applyMasterSortAndKPIs(filtered, sortBy) {
-    let list = [...filtered];
-    const lens = document.getElementById("perspectiveFilter")?.value || "ALL";
-    const toNum = (val) => parseFloat(String(val || "").replace(/[^\d.]/g, "")) || 0;
-
-    if (CURRENT_FILTER === "GRANT_ONLY") {
-      list = list.filter(x => {
-        const g = String(x.Grant_Funding_Signal || "");
-        return g.includes("🏆") || g.includes("💰");
-      });
-    }
-
-    // Smart Deep Perspective Lens (checks assessment tags + row keywords)
-    if (lens === "GATE_4") {
-      list = list.filter(x => {
-        const g = String(x.Four_Gate_Verdict || "");
-        return g.includes("4/4 Gates") || g.includes("✅ GO");
-      });
-    } else if (lens === "HYD_CLUSTER") {
-      list = list.filter(x => {
-        const blob = `${x.Bio_Cluster_Bridge || ""} ${x.Local_Hub_Flag || ""} ${x.University_or_Institute || ""}`.toLowerCase();
-        return /hyderabad|ccmb|cdfd|iiit|lvpei|aig|niper|uoh|basavatarakam|nims|apollo|bits/.test(blob);
-      });
-    } else if (lens === "CLINICAL_TRIAL") {
-      list = list.filter(x => {
-        const blob = `${x.Active_Clinical_Trials || ""} ${x.PI_Archetype || ""} ${x.PI_Research_Focus || ""} ${x.University_or_Institute || ""}`.toLowerCase();
-        return blob.includes("🏥") || /clinical|hospital|patient|cohort|trial|oncology center|cancer centre|mskcc|actrec|tmc/.test(blob);
-      });
-    } else if (lens === "OPEN_CODE") {
-      list = list.filter(x => {
-        const blob = `${x.Lab_Hiring_OpenCode || ""} ${x.PI_Research_Focus || ""} ${x.Quick_Decision_Signals || ""}`.toLowerCase();
-        return blob.includes("💻") || /github|software|pipeline|algorithm|computational|bioinformatics|cbioportal|intogen|bioconductor|machine learning|deep learning/.test(blob);
-      });
-    } else if (lens === "INDUSTRY_IP") {
-      list = list.filter(x => {
-        const blob = `${x.Industry_Ties || ""} ${x.Patent_IP_Count || ""} ${x.Grant_Funding_Signal || ""} ${x.University_or_Institute || ""}`.toLowerCase();
-        return blob.includes("yes") || blob.includes("💡") || blob.includes("🏢") || /private|r&d|strand|medgenome|genentech|biotech|pharma/.test(blob);
-      });
-    } else if (lens === "DREAM_PI") {
-      list = list.filter(x => {
-        const h = toNum(x.PI_h_index);
-        const arch = String(x.PI_Archetype || "") + String(x.Seniority_Role || "");
-        return h >= 35 || arch.includes("Senior Dream PI") || arch.includes("Senior PI");
-      });
-    } else if (lens === "MID_PI") {
-      list = list.filter(x => {
-        const h = toNum(x.PI_h_index);
-        const arch = String(x.Seniority_Role || "");
-        return (h >= 10 && h < 35) || arch.includes("Active PI");
-      });
-    }
-
-    // Apply Primary Sort
-    if (sortBy === "SHEET") {
-      list.sort((a, b) => Number(a.rowNumber || 0) - Number(b.rowNumber || 0));
-    } else if (sortBy === "OPP_DESC") {
-      list.sort((a, b) => toNum(b.Opportunity_Score) - toNum(a.Opportunity_Score));
-    } else if (sortBy === "HINDEX_DESC") {
-      list.sort((a, b) => toNum(b.PI_h_index) - toNum(a.PI_h_index));
-    } else if (sortBy === "SCORE_DESC") {
-      list.sort((a, b) => {
-        const sA = extractFitScore(a) || toNum(a.Opportunity_Score);
-        const sB = extractFitScore(b) || toNum(b.Opportunity_Score);
-        return sB - sA;
-      });
-    } else if (sortBy === "GRANT_FIRST") {
-      const grantRank = (r) => {
-        const g = String(r.Grant_Funding_Signal || "");
-        if (g.includes("🏆")) return 2;
-        if (g.includes("💰")) return 1;
-        return 0;
-      };
-      list.sort((a, b) => grantRank(b) - grantRank(a));
-    }
-
-    // Update Top 4-Card KPI Strip
-    const scores = list.map(x => toNum(x.Opportunity_Score)).filter(n => n > 0);
-    const avgEl = document.getElementById("kpiAvgScore");
-    const primeEl = document.getElementById("kpiPrimeGrants");
-    const indEl = document.getElementById("kpiIndustry");
-    const verEl = document.getElementById("kpiVerified");
-
-    if (avgEl) avgEl.textContent = scores.length ? `${(scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1)} / 10` : "- / 10";
-    if (primeEl) primeEl.textContent = list.filter(x => String(x.Recent_Funding || x.Grant_Funding_Signal || "").includes("🏆")).length;
-    if (indEl) indEl.textContent = list.filter(x => String(x.Industry_Ties || "").includes("Yes")).length;
-    if (verEl) verEl.textContent = list.filter(x => String(x.PI_Email || "").includes("@") && !String(x.Email_MX_Status || "").includes("⚠️")).length;
-
-    return list;
-  }
-
-async function saveEdits(row, btn) {
+  async function promptOutcomeLog(row, name, btn) {
+    const choice = prompt(
+      `Log Outcome / Next Step for ${name}:\n` +
+      `1 = Moved to WhatsApp Fast-Lane 💬\n` +
+      `2 = Grant / Budget Pending (Re-engage in 90d)\n` +
+      `3 = No Current Opening (Re-engage Next Semester)\n` +
+      `4 = IRB / Clinical Cohort Delay (Re-engage in 90d)`
+    );
+    const map = {
+      "1": { whatsapp: "YES", tag: "" },
+      "2": { whatsapp: "NO", tag: "Grant / Budget Pending" },
+      "3": { whatsapp: "NO", tag: "No Current Opening" },
+      "4": { whatsapp: "NO", tag: "IRB / Cohort Delay" }
+    };
+    const picked = map[String(choice || "").trim()];
+    if (!picked) return;
     btn.disabled = true; btn.textContent = "Saving...";
-    const res = await apiCall({
-      action: "saveEdits",
-      row,
-      email: document.getElementById(`inp-email-${row}`).value,
-      subject: document.getElementById(`inp-subj-${row}`).value,
-      body: document.getElementById(`inp-body-${row}`).value,
-      followup: document.getElementById(`inp-fu-${row}`).value
-    });
-    alert(res.result?.message || res.message);
+    const res = await apiCall({ action: "logOutcome", row, tag: picked.tag, whatsapp: picked.whatsapp });
+    alert(res.status === "ok" ? res.result.message : ("Error: " + res.message));
     await unlockApp();
-    btn.disabled = false; btn.textContent = "💾 Save Edits to Sheet";
+    btn.disabled = false; btn.textContent = "🏷️ Log Outcome";
   }
 
-   async function fetchAsset(row, kind, btn) {
-    const box = document.getElementById(`asset-${row}`);
-    btn.disabled = true;
-    box.style.display = "block";
-    box.textContent = "Generating " + kind + " brief...";
-    const res = await apiCall({ action: "extraBrief", row, kind });
-    if (res.status === "ok") {
-      box.innerHTML = linkifyBrief(res.result.text);
-    } else {
-      box.textContent = "Error: " + res.message;
-    }
-    btn.disabled = false;
-  }
-  
-    async function fillAllBlank(btn) {
+  async function fillAllBlank(btn) {
     btn.disabled = true; btn.textContent = "Auto-Filling Batch (3)...";
     const res = await apiCall({ action: "fillAllBlank" });
     alert(res.status === "ok" ? res.result.message : ("Error: " + res.message));
@@ -1173,6 +1464,7 @@ async function saveEdits(row, btn) {
     } else { alert("Error: " + res.message); }
     btn.disabled = false;
   }
+
   async function runEmailRecovery(btn) {
     btn.disabled = true; btn.textContent = "Auditing & Searching...";
     const res = await apiCall({ action: "recoverEmails" });
@@ -1180,6 +1472,7 @@ async function saveEdits(row, btn) {
     await unlockApp();
     btn.disabled = false; btn.textContent = "📧 Audit & Fix Emails";
   }
+
   async function deleteSinglePI(row, name, btn) {
     if (!confirm(`Remove ${name} from your Google Sheet?`)) return;
     btn.disabled = true;
@@ -1206,9 +1499,11 @@ async function saveEdits(row, btn) {
     await unlockApp();
     btn.disabled = false; btn.textContent = "🧹 Bulk Cleanup";
   }
+
   function downloadCSV() {
     if (!ALL_ROWS.length) return;
-    const keys = Object.keys(ALL_ROWS[0]).filter(k => k !== "rowNumber");
+    const firstRow = ALL_ROWS.at(0);
+    const keys = Object.keys(firstRow).filter(k => k !== "rowNumber");
     const csv = [keys.join(",")].concat(
       ALL_ROWS.map(r => keys.map(k => `"${String(r[k] || "").replace(/"/g, '""')}"`).join(","))
     ).join("\n");
@@ -1245,70 +1540,18 @@ async function saveEdits(row, btn) {
     );
   }
 
-    function linkifyBrief(rawText) {
+  function linkifyBrief(rawText) {
     const safe = String(rawText || "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;");
     return safe
-      .replace(/(https?:\/\/[^\s|<]+)/g, '<a href="$1" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:underline;">$1</a>')
-      .replace(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g, '<a href="mailto:$1" style="color:#10b981;text-decoration:underline;">$1</a>');
+      .replace(/(https?:\/\/[^\s|<]+)/g, url => `<a href="${url}" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:underline;">${url}</a>`)
+      .replace(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g, em => `<a href="mailto:${em}" style="color:#10b981;text-decoration:underline;">${em}</a>`);
   }
-/**
- * Dynamically matches a PI's research keywords to Hima Bindu's live
- * OncoBindu workbenches and constructs a high-conversion 14-month pitch.
- */
-function buildDynamicOncoBinduPitch(pi) {
-  const context = `${pi.Department || ''} ${pi.Grant_Funding_Signal || ''} ${pi.Recent_Papers || ''}`.toLowerCase();
-  
-  let matchedSkill = "computational oncogenomics, somatic variant benchmarking, and multi-omics data mining (TCGA/CPTAC/GEO)";
-  let portfolioHook = "interactive Actionable Oncogenomics Explorer & Consensus Somatic Variant Filter (https://oncobindu.com)";
-  let labValueAdd = "automate NGS QC, run reproducible Python/R variant-calling pipelines, or mine public cohorts alongside your lab's experimental data—requiring zero wet-lab bench space or clinical IRB clearance";
-
-  // Match 1: Single-Cell / Spatial / TME
-  if (/sc-?rna|single-cell|spatial|tme|microenvironment|immune/.test(context)) {
-    matchedSkill = "single-cell RNA-seq clustering (Scanpy) and spatial tumor-microenvironment mapping (Squidpy)";
-    portfolioHook = "Single-Cell & Spatial TME Workbenches (https://oncobindu.com)";
-    labValueAdd = "build reproducible Scanpy/Squidpy analysis pipelines for your sequencing datasets without needing wet-lab bench space";
-  } 
-  // Match 2: Biomedical AI / Graph Networks / Deep Learning
-  else if (/deep learning|neural|graph|network|ai|machine learning|biomarker|signal/.test(context)) {
-    matchedSkill = "biomedical deep learning (RNN/LSTM) and complex network topology modeling (Visibility Graph analysis)";
-    portfolioHook = "Biomedical ML & Network AI builds (https://oncobindu.com)";
-    labValueAdd = "develop and benchmark machine learning or graph-theoretic models on your lab's non-clinical/public omics or signal datasets";
-  }
-  // Match 3: Structural / Sequence / CRISPR
-  else if (/structural|crispr|sequence|motif|protein|evolution|phylogen/.test(context)) {
-    matchedSkill = "sequence alignment, ORF/motif profiling, and evolutionary genomics pipelines in Python/Biopython";
-    portfolioHook = "DNA Sequence Analysis Suite & Reproducible Pipelines (https://oncobindu.com)";
-    labValueAdd = "automate sequence QC, CRISPR screen analysis, or evolutionary benchmarking from day one";
-  }
-
-  const isLocalHyd = String(pi.Region || '').toLowerCase().includes('hyderabad');
-  const durationAsk = isLocalHyd
-    ? "a Summer 2027 research internship (May–July 2027) seamlessly extending into my 1-year B.Tech. Final Year Dissertation (July 2027 – May 2028) in Hyderabad"
-    : "a Summer 2027 computational research internship (May–July 2027, on-site or hybrid/remote) with potential continuation into my 2027–2028 B.Tech. dissertation";
-
-  return `Subject: B.Tech. Bioinformatics (3rd Yr) – Computational Genomics / Dry-Lab Research Inquiry (Summer 2027 & 1-Yr Thesis)
-
-Dear Prof. ${pi.Professor_Name},
-
-I am Hima Bindu Kanumuri, a 3rd-year (6th Semester) B.Tech. Bioinformatics student at Amity University with prior molecular biology R&D training (Revelations Biotech) and active faculty-mentored research in biomedical machine learning (Amity × IIIT Kottayam).
-
-Having followed your group's work at ${pi.University_or_Institute}, I am writing to inquire about ${durationAsk} ahead of my Fall 2028 direct-Ph.D. applications.
-
-Because my focus is purely dry-lab and non-clinical computational biology, I can contribute immediately with zero wet-lab reagent overhead—specifically to ${labValueAdd}. My background aligns closely with your lab's focus through my work in ${matchedSkill}.
-
-You can inspect my live Python/R pipelines and interactive bioinformatics tools directly on my research portfolio: ${portfolioHook}.
-
-I have attached my CV and would welcome a brief 10-minute chat or a small trial data-analysis task to demonstrate how I can support your team.
-
-Warm regards,
-Hima Bindu Kanumuri
-B.Tech. Bioinformatics (2024–2028)
-Portfolio: https://oncobindu.com | GitHub | +91 83090 58155`;
-}
-
-  </script>
+</script>
 </body>
 </html>
+
+
+  
