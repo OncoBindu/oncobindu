@@ -97,6 +97,9 @@
           <button class="secondary" onclick="syncReplies(this)">↻ Sync Replies</button>
           <button class="secondary" onclick="runEmailRecovery(this)">📧 Audit &amp; Fix Emails</button>
           <button class="secondary" onclick="downloadCSV()">📥 Backup CSV</button>
+          <button class="secondary" style="border-color:#a855f7;color:#d8b4fe;" onclick="toggleSystemsArchitectPanel()">🏛️ Systems Architect</button>
+<button class="secondary" style="border-color:#10b981;color:#6ee7b7;" onclick="toggleLabOpsPanel()">🛡️ Lab Ops &amp; Shift-Left</button>
+<button class="secondary" style="color:#38bdf8;" onclick="resetAllFilters()">↺ Reset Filters</button>
           <button class="secondary" onclick="exportCareerDossier()">🖨️ Print / PDF Dossier</button>
           <button class="secondary" onclick="toggleTelemetryPanel()">📊 Funnel Telemetry</button>
           <button class="secondary" style="border-color:#ec4899;color:#f472b6;" onclick="toggleMindsetPanel()">🧠 Pre-Mortem &amp; Mindset</button>
@@ -135,19 +138,19 @@
             </select>
           </div>
         </div>
-
-        <div style="margin-top:6px;">
-          <button class="secondary active-pill" onclick="setFilter('ALL', this)">All Labs</button>
+          <div id="pillBar" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px;">
+          <button class="secondary active-pill" onclick="setFilter('ALL', this)">🏛️ All Curated</button>
+          <button class="secondary" onclick="setFilter('PROMINENT', this)">⭐ Prominent Institutes</button>
+          <button class="secondary" onclick="setFilter('GOLDMINE', this)">🔥 Goldmine (Opp 8+ &amp; Fit 8+)</button>
           <button class="secondary" onclick="setFilter('ZERO_IRB', this)">🧬 Zero-IRB Ready</button>
           <button class="secondary" onclick="setFilter('GLOBAL_BRIDGE', this)">🌍 Global Bridge</button>
-          <button class="secondary" onclick="setFilter('TOP_PRIORITY', this)">🟢 Top Priority</button>
-          <button class="secondary" onclick="setFilter('HIGH_FIT', this)">⭐ High Fit (8+)</button>
-          <button class="secondary" onclick="setFilter('GRANT_ONLY', this)">💰 Grant-Funded</button>
+          <button class="secondary" onclick="setFilter('PRIME_GRANT', this)">🏆 Prime Grant-Funded</button>
+          <button class="secondary" onclick="setFilter('TOP_PRIORITY', this)">🟢 Top Priority (4/4 Gates)</button>
           <button class="secondary" onclick="setFilter('NEEDS_DRAFT', this)">Needs Draft</button>
           <button class="secondary" onclick="setFilter('READY', this)">Ready / In Drafts</button>
           <button class="secondary" onclick="setFilter('FOLLOWUP', this)">Follow-Up Due</button>
           <button class="secondary" onclick="setFilter('REPLIED', this)">Replied!</button>
-        </div>
+        </div>     
       </div>
     </div>
     <div id="discoverPanel" class="card tool-panel hidden">
@@ -335,13 +338,6 @@
     }
   }
 
-  function setFilter(filter, btn) {
-    CURRENT_FILTER = filter;
-    document.querySelectorAll(".active-pill").forEach(b => b.classList.remove("active-pill"));
-    if (btn) btn.classList.add("active-pill");
-    renderList();
-  }
-
   function countWords(str) {
     return (str || "").trim().split(/\s+/).filter(Boolean).length;
   }
@@ -429,7 +425,7 @@
     renderCareerCommandStrip();
   }
 
-  function renderCareerCommandStrip() {
+    function renderCareerCommandStrip() {
     const listEl = document.getElementById("piList");
     if (!listEl) return;
 
@@ -496,7 +492,7 @@
     `;
   }
 
-  function showTodaysSafeQueue() {
+    function showTodaysSafeQueue() {
     const lockedInstitutes = new Set();
     ALL_ROWS.forEach(r => {
       const st = String(r.Outreach_Status || "").toLowerCase();
@@ -543,86 +539,11 @@
       candidates.map((c, idx) =>
         `<div style="padding:6px 0;border-top:1px solid rgba(255,255,255,0.15);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">` +
           `<span><b>${idx + 1}. ${c.Professor_Name}</b> (${c.University_or_Institute}) — 🎯 Opp: ${c.Opportunity_Score || "-"}/10 • ${c.Optimal_Send_IST || "8:30 AM IST"}</span>` +
-          `<button style="padding:4px 10px;font-size:0.78rem;" onclick="document.getElementById('piFilter').value='${c.rowNumber}';renderList();injectOncoBinduPitch(${c.rowNumber});">🧬 Open &amp; Pitch</button>` +
+          `<button style="padding:4px 10px;font-size:0.78rem;" onclick="document.getElementById('piFilter').value='${c.rowNumber}';renderList();openPitchStudio(${c.rowNumber});">🧬 Open &amp; Pitch</button>` +
         `</div>`
       ).join("");
   }
-  function injectOncoBinduPitch(rowNum, modeOverride) {
-    const r = ALL_ROWS.find(x => String(x.rowNumber) === String(rowNum));
-    if (!r) return;
 
-    const context = `${r.PI_Research_Focus || ""} ${r.Core_Topics || ""} ${r.University_or_Institute || ""} ${r.Top_CoAuthors_Lineage || ""}`.toLowerCase();
-    const fit = analyzeBinduStrategicFit(r);
-    const mode = modeOverride || (fit.isHyd ? "THESIS_14M" : "SUMMER_FAST");
-    const lastName = String(r.Professor_Name || "Professor").replace(/Dr\.|Prof\.|,?\s*Ph\.?D\.?/gi, "").trim().split(" ").pop();
-
-    let matchedModule = "Actionable Oncogenomics Explorer & Consensus Somatic Variant Filter";
-    let skillHook = "somatic variant benchmarking, clonal VAF deconvolution, and multi-omics cohort mining (TCGA/CPTAC/GEO)";
-    let starterDeliverable = "benchmarking somatic driver/resistance signatures or automating NGS variant-calling QC";
-
-    if (/sc-?rna|single-cell|spatial|tme|microenvironment|immune|atlas/.test(context)) {
-      matchedModule = "scRNA-seq Tumor-Immune UMAP (Scanpy) & Spatial TME (Squidpy) Workbenches";
-      skillHook = "single-cell transcriptomic clustering (Scanpy), spatial neighborhood mapping (Squidpy), and cell-state deconvolution";
-      starterDeliverable = "building reproducible Scanpy/Squidpy single-cell or spatial analysis workflows on your sequencing datasets";
-    } else if (/deep learning|neural|graph|network|ai|machine learning|biomarker|signal|eeg/.test(context)) {
-      matchedModule = "Biomedical ML & Complex Network AI (Visibility Graph & RNN Architectures)";
-      skillHook = "deep sequence modeling (RNN/LSTM), graph-theoretic feature extraction, and leakage-free cross-validation";
-      starterDeliverable = "training and benchmarking interpretable ML or network-topology models on your omics or signal datasets";
-    } else if (/structural|crispr|sequence|motif|protein|evolution|phylogen|comparative/.test(context)) {
-      matchedModule = "DNA Sequence Analysis Suite & Reproducible Biopython QC Pipelines";
-      skillHook = "sliding-window sequence profiling, motif/ORF discovery, and comparative genomics in Python/R";
-      starterDeliverable = "automating sequence QC, functional motif annotation, or evolutionary benchmarking pipelines";
-    }
-
-    const dataClause = fit.isClinicalWarn
-      ? "To avoid any clinical/IRB data delays, I focus exclusively on non-clinical workflows—reproducible tool development, public consortium validation (TCGA/GEO/SRA), or de-identified benchmark datasets."
-      : "Working purely in dry-lab computational biology, I require zero wet-lab reagent or bench overhead and can contribute immediately using public cohorts (TCGA/GEO/SRA) or de-identified lab datasets.";
-
-    const topicSnippet = r.Core_Topics ? String(r.Core_Topics).split(",")[0].trim() : "computational genomics";
-    const askSentence = mode === "THESIS_14M"
-      ? `I am writing to inquire about a Summer 2027 computational internship (May–July 2027) seamlessly extending into my 1-year B.Tech. Final Year Dissertation (July 2027 – May 2028) in your group at ${r.University_or_Institute || "your institute"}.`
-      : `I am writing to inquire about a Summer 2027 dry-lab research internship (May–July 2027, on-site or remote/hybrid) in your group at ${r.University_or_Institute || "your institute"} ahead of my Fall 2028 direct-Ph.D. applications.`;
-
-    const subject = mode === "THESIS_14M"
-      ? `B.Tech. Bioinformatics (3rd Yr) – Summer 2027 & 1-Yr Thesis Inquiry (${topicSnippet})`
-      : `B.Tech. Bioinformatics (3rd Yr) – Summer 2027 Computational Genomics Internship (${topicSnippet})`;
-
-    const siteUrl = ["https://", "oncobindu", ".", "com"].join("");
-    const body =
-      `Dear Prof. ${lastName},\n\n` +
-      `I am Hima Bindu Kanumuri, a 3rd-year B.Tech. Bioinformatics student at Amity University with wet-lab molecular R&D training (Revelations Biotech) and active faculty-mentored ML research (Amity × IIIT Kottayam).\n\n` +
-      `Following your lab's work on ${topicSnippet}, ${askSentence}\n\n` +
-      `${dataClause} My background aligns directly with ${skillHook}, and I can support your team immediately by ${starterDeliverable}. You can inspect my live Python/R pipelines and ${matchedModule} at ${siteUrl}.\n\n` +
-      `I have attached my CV and would welcome a brief 10-minute chat or a starter data-analysis benchmark task.\n\n` +  
-      `Warm regards,\nHima Bindu Kanumuri\nB.Tech. Bioinformatics (2024–2028) | ${siteUrl}`;
-
-    const subjInp = document.getElementById(`inp-subj-${rowNum}`);
-    const bodyInp = document.getElementById(`inp-body-${rowNum}`);
-    const wcSpan = document.getElementById(`wc-${rowNum}`);
-    if (subjInp) subjInp.value = subject;
-    if (bodyInp) bodyInp.value = body;
-    if (wcSpan) wcSpan.textContent = countWords(body);
-
-    const box = document.getElementById(`asset-${rowNum}`);
-    if (box) {
-      box.style.display = "block";
-      box.style.borderLeftColor = "#38bdf8";
-      box.innerHTML =
-        `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">` +
-          `<strong style="color:#38bdf8;">🧬 OncoBindu Tailored Pitch (${countWords(body)} words)</strong>` +
-          `<div style="display:flex;gap:4px;">` +
-            `<button class="secondary" style="padding:3px 8px;font-size:0.74rem;${mode === 'THESIS_14M' ? 'border-color:#38bdf8;color:#38bdf8;' : ''}" onclick="injectOncoBinduPitch(${rowNum}, 'THESIS_14M')">🔗 14m Summer+Thesis</button>` +
-            `<button class="secondary" style="padding:3px 8px;font-size:0.74rem;${mode === 'SUMMER_FAST' ? 'border-color:#38bdf8;color:#38bdf8;' : ''}" onclick="injectOncoBinduPitch(${rowNum}, 'SUMMER_FAST')">✈️ Summer '27 Only</button>` +
-          `</div>` +
-        `</div>` +
-        `<div style="font-size:0.78rem;color:#cbd5e1;margin-bottom:8px;">• <b>Live Portfolio Match:</b> ${matchedModule}<br/>• <b>Guardrail Active:</b> ${fit.dataTrack}</div>` +
-        `<div style="background:#0f172a;padding:10px;border-radius:6px;white-space:pre-wrap;font-size:0.82rem;color:#e2e8f0;margin-bottom:8px;"><b>Subject:</b> ${subject}\n\n${body}</div>` +
-        `<div style="display:flex;gap:8px;flex-wrap:wrap;">` +
-          `<button onclick="saveEdits(${rowNum}, this)">💾 Save Pitch to Sheet</button>` +
-          `<button class="secondary" onclick="toggleBox('edit-${rowNum}')">✏️ Tweak in Editor</button>` +
-        `</div>`;
-    }
-  }
   function generateDay14Bump(rowNum) {
     const r = ALL_ROWS.find(x => String(x.rowNumber) === String(rowNum));
     if (!r) return;
@@ -829,6 +750,7 @@
   function exportCareerDossier() {
     const savedLors = JSON.parse(localStorage.getItem("bindu_lor_slots") || "{}");
     const checks = JSON.parse(localStorage.getItem("bindu_amity_checks") || "[false,false,false,false]");
+    const labOps = JSON.parse(localStorage.getItem("bindu_lab_ops") || "{}");
     const checkLabels = [
       "Dean/HoD Pre-Approval (Summer + Sem 7–8)",
       "Internal Amity Co-Guide Locked (LOR #3)",
@@ -857,7 +779,11 @@
       "<li><b>LOR 3 (Summer / External / Amity Co-Guide):</b> " + (savedLors.slot3 || "Pending lock-in") + "</li></ul>",
       "<h2>2. Amity University NOC &amp; Dissertation Compliance</h2><ul>",
       checkLabels.map((l, i) => "<li>[" + (checks[i] ? "✓" : " ") + "] " + l + "</li>").join(""),
-      "</ul><h2>3. Active Lab Pipeline (" + activeLabs.length + " Labs)</h2>",
+      "</ul><h2>3. Lab Operations, Shift-Left QC &amp; RAID Guardrails</h2><ul>",
+      "<li><b>Shift-Left QC Gates:</b> " + (labOps.quality || "MD5, genome build &amp; leak-free CV verified Day 1") + "</li>",
+      "<li><b>Top Risks &amp; Issues:</b> " + (labOps.risks || "-") + " / " + (labOps.issues || "-") + "</li>",
+      "<li><b>Weekly Sync Agenda:</b> " + (labOps.meetings || "Artifact + Next 7d Milestone + Blocker") + "</li></ul>",
+      "<h2>4. Active Lab Pipeline (" + activeLabs.length + " Labs)</h2>",
       "<table border='1' cellpadding='6' cellspacing='0' style='width:100%;border-collapse:collapse;'><tr><th>Professor &amp; Institute</th><th>Strategic Fit</th><th>Status &amp; Offer Scale</th></tr>",
       rowsHtml,
       "</table>"
@@ -866,40 +792,203 @@
     win.document.body.innerHTML = "<div style='font-family:system-ui,sans-serif;padding:24px;max-width:820px;margin:auto;'>" + docBody + "</div>";
     win.print();
   }
+
+  function resetAllFilters() {
+    CURRENT_FILTER = "ALL";
+    if (document.getElementById("piFilter")) document.getElementById("piFilter").value = "ALL";
+    if (document.getElementById("regionFilter")) document.getElementById("regionFilter").value = "ALL";
+    if (document.getElementById("sortFilter")) document.getElementById("sortFilter").value = "SHEET";
+    if (document.getElementById("perspectiveFilter")) document.getElementById("perspectiveFilter").value = "ALL";
+    document.querySelectorAll("#pillBar button").forEach((b, i) => b.classList.toggle("active-pill", i === 0));
+    renderList();
+  }
+
+  function setFilter(filter, btn) {
+    CURRENT_FILTER = filter;
+    if (document.getElementById("piFilter")) document.getElementById("piFilter").value = "ALL";
+    document.querySelectorAll("#pillBar button").forEach(b => b.classList.remove("active-pill"));
+    if (btn) btn.classList.add("active-pill");
+    renderList();
+  }
+
+  function toggleSystemsArchitectPanel() {
+    let box = document.getElementById("systemsArchitectPanel");
+    if (box) { box.remove(); return; }
+    const listEl = document.getElementById("piList");
+    if (!listEl) return;
+    const s = JSON.parse(localStorage.getItem("bindu_systems_architect") || "{}");
+
+    box = document.createElement("div");
+    box.id = "systemsArchitectPanel";
+    box.style.cssText = "margin-bottom:14px;padding:14px;background:#0f172a;border:1px solid #a855f7;border-radius:10px;font-size:0.82rem;";
+    listEl.parentNode.insertBefore(box, listEl);
+
+    box.innerHTML =
+      `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">` +
+        `<strong style="color:#d8b4fe;">🏛️ Systems Architect: Backwards Design, Inversion &amp; Failure Control</strong>` +
+        `<button class="secondary" style="padding:2px 8px;" onclick="this.parentElement.parentElement.remove()">✕ Close</button>` +
+      `</div>` +
+      `<div class="grid-2">` +
+        `<div><label style="color:#38bdf8;font-weight:600;">1. End-Product Backwards (Nov 2027 Target State)</label>` +
+          `<textarea id="saBackwards" rows="2" placeholder="Start from finish line: 1 bioRxiv preprint + clean GitHub repo + 3 strong LORs by Nov 1, 2027...">${s.backwards || ""}</textarea></div>` +
+        `<div><label style="color:#f472b6;font-weight:600;">2. Inversion (How Does This Fail?)</label>` +
+          `<textarea id="saInversion" rows="2" placeholder="Top failure modes: (a) Hospital IRB stalls data, (b) Postdoc ghosts, (c) Oct '27 Ph.D. apps collide with lab hours...">${s.inversion || ""}</textarea></div>` +
+        `<div><label style="color:#10b981;font-weight:600;">3. Resource &amp; Constraint Audit</label>` +
+          `<textarea id="saResources" rows="2" placeholder="Assets: Python/R, TCGA/GEO, 14m Hyd continuity, OncoBindu.com | Constraints: Zero clinical EHR, 2-wk Amity exams...">${s.resources || ""}</textarea></div>` +
+        `<div><label style="color:#fbbf24;font-weight:600;">4. System Design (Decoupled Phases)</label>` +
+          `<textarea id="saDesign" rows="2" placeholder="Phase 1 (Jan–Feb '27): Portals + Safe Pitches | Phase 2 (May–Jul): 14d Pilot → Summer Sprint | Phase 3 (Aug–Oct): Sem 7–8 Thesis...">${s.design || ""}</textarea></div>` +
+        `<div><label style="color:#e2e8f0;font-weight:600;">5. Execution Cadence (Weekly Controllable Inputs)</label>` +
+          `<textarea id="saExecution" rows="2" placeholder="Tue/Thu 8:30 AM IST: 5 collision-free pitches; Friday: 1 reproducible notebook commit...">${s.execution || ""}</textarea></div>` +
+        `<div><label style="color:#f87171;font-weight:600;">6. Agility, Automation &amp; Circuit Breakers</label>` +
+          `<textarea id="saControl" rows="2" placeholder="Trigger → Action: 0 replies in 10 sends → Ph.D. Backchannel; Lab data delayed >14d → Public TCGA fallback...">${s.control || ""}</textarea></div>` +
+      `</div>` +
+      `<button style="background:#a855f7;color:#0b1120;margin-top:4px;" onclick="localStorage.setItem('bindu_systems_architect', JSON.stringify({backwards:document.getElementById('saBackwards').value, inversion:document.getElementById('saInversion').value, resources:document.getElementById('saResources').value, design:document.getElementById('saDesign').value, execution:document.getElementById('saExecution').value, control:document.getElementById('saControl').value})); this.textContent='✅ Blueprint Saved'; setTimeout(()=>this.textContent='💾 Save Systems Architecture', 1500);">💾 Save Systems Architecture</button>`;
+  }
+    
+  function toggleLabOpsPanel() {
+    let box = document.getElementById("labOpsPanel");
+    if (box) { box.remove(); return; }
+    const listEl = document.getElementById("piList");
+    if (!listEl) return;
+    const d = JSON.parse(localStorage.getItem("bindu_lab_ops") || "{}");
+
+    box = document.createElement("div");
+    box.id = "labOpsPanel";
+    box.style.cssText = "margin-bottom:14px;padding:14px;background:#0f172a;border:1px solid #10b981;border-radius:10px;font-size:0.82rem;";
+    listEl.parentNode.insertBefore(box, listEl);
+
+    box.innerHTML =
+      `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">` +
+        `<strong style="color:#6ee7b7;">🛡️ Lab Operations, RAID Log &amp; Shift-Left Quality Control</strong>` +
+        `<button class="secondary" style="padding:2px 8px;" onclick="this.parentElement.parentElement.remove()">✕ Close</button>` +
+      `</div>` +
+      `<div style="background:#1e293b;padding:8px 10px;border-radius:6px;border-left:3px solid #f59e0b;color:#e2e8f0;margin-bottom:10px;">` +
+        `<b>⚡ Shift-Left &amp; Cost-of-Mistake Rule:</b> A bug caught in raw data/code on Day 1 costs <b>1x (10 mins)</b>; after plotting figures costs <b>10x (1 week)</b>; after preprint/thesis submission costs <b>100x (credibility)</b>. Run automated QC, genome-build checks, and zero-leakage CV splits <i>before</i> modeling.` +
+      `</div>` +
+      `<div class="grid-2">` +
+        `<div><label style="color:#38bdf8;font-weight:600;">1. Shift-Left Quality Gates (Day-1 Verification)</label>` +
+          `<textarea id="loQuality" rows="2" placeholder="Verify FASTQ/BAM MD5 checksums, hg38 build match, sample IDs, and Git commit + environment.yml before analysis...">${d.quality || ""}</textarea></div>` +
+        `<div><label style="color:#f472b6;font-weight:600;">2. Risks (Future Threats &amp; Mitigation)</label>` +
+          `<textarea id="loRisks" rows="2" placeholder="Risk: Compute server queue delays -> Mitigation: Prototype locally on 10% subsampled public data first...">${d.risks || ""}</textarea></div>` +
+        `<div><label style="color:#f87171;font-weight:600;">3. Active Issues &amp; Dependencies (Blockers Today)</label>` +
+          `<textarea id="loIssues" rows="2" placeholder="Issue: Missing metadata column -> Action: Ask senior Ph.D. by 4 PM | Dependency: SSH/VPN credentials...">${d.issues || ""}</textarea></div>` +
+        `<div><label style="color:#10b981;font-weight:600;">4. Lab Meeting Schedule &amp; 15-Min Sync Agenda</label>` +
+          `<textarea id="loMeetings" rows="2" placeholder="Weekly Sync (Day/Time): [1] Completed artifact + plot [2] Next 7-day milestone [3] Blocker needing PI decision...">${d.meetings || ""}</textarea></div>` +
+      `</div>` +
+      `<button style="background:#10b981;color:#0b1120;margin-top:4px;" onclick="localStorage.setItem('bindu_lab_ops', JSON.stringify({quality:document.getElementById('loQuality').value, risks:document.getElementById('loRisks').value, issues:document.getElementById('loIssues').value, meetings:document.getElementById('loMeetings').value})); this.textContent='✅ Lab Ops & RAID Saved'; setTimeout(()=>this.textContent='💾 Save Lab Ops & RAID Log', 1500);">💾 Save Lab Ops &amp; RAID Log</button>`;
+  }
+  
+   function openPitchStudio(rowNum, modeOverride) {
+    const r = ALL_ROWS.find(x => String(x.rowNumber) === String(rowNum));
+    if (!r) return;
+
+    const subjInp = document.getElementById(`inp-subj-${rowNum}`);
+    const bodyInp = document.getElementById(`inp-body-${rowNum}`);
+    const fuInp = document.getElementById(`inp-fu-${rowNum}`);
+    const wcSpan = document.getElementById(`wc-${rowNum}`);
+
+    if (modeOverride || !bodyInp.value.trim()) {
+      const context = `${r.PI_Research_Focus || ""} ${r.Core_Topics || ""} ${r.University_or_Institute || ""} ${r.Top_CoAuthors_Lineage || ""}`.toLowerCase();
+      const fit = analyzeBinduStrategicFit(r);
+      const mode = modeOverride || (fit.isHyd ? "THESIS_14M" : "SUMMER_FAST");
+      const lastName = String(r.Professor_Name || "Professor").replace(/Dr\.|Prof\.|,?\s*Ph\.?D\.?/gi, "").trim().split(" ").pop();
+      const siteUrl = ["https://", "oncobindu", ".", "com"].join("");
+
+      let matchedModule = "Actionable Oncogenomics Explorer & Consensus Somatic Variant Filter";
+      let skillHook = "somatic variant benchmarking, clonal VAF deconvolution, and multi-omics cohort mining (TCGA/CPTAC/GEO)";
+      let starterDeliverable = "benchmarking somatic driver/resistance signatures or automating NGS variant-calling QC";
+
+      if (/sc-?rna|single-cell|spatial|tme|microenvironment|immune|atlas/.test(context)) {
+        matchedModule = "scRNA-seq Tumor-Immune UMAP (Scanpy) & Spatial TME (Squidpy) Workbenches";
+        skillHook = "single-cell transcriptomic clustering (Scanpy), spatial neighborhood mapping (Squidpy), and cell-state deconvolution";
+        starterDeliverable = "building reproducible Scanpy/Squidpy single-cell or spatial analysis workflows on your sequencing datasets";
+      } else if (/deep learning|neural|graph|network|ai|machine learning|biomarker|signal|eeg/.test(context)) {
+        matchedModule = "Biomedical ML & Complex Network AI (Visibility Graph & RNN Architectures)";
+        skillHook = "deep sequence modeling (RNN/LSTM), graph-theoretic feature extraction, and leakage-free cross-validation";
+        starterDeliverable = "training and benchmarking interpretable ML or network-topology models on your omics or signal datasets";
+      } else if (/structural|crispr|sequence|motif|protein|evolution|phylogen|comparative/.test(context)) {
+        matchedModule = "DNA Sequence Analysis Suite & Reproducible Biopython QC Pipelines";
+        skillHook = "sliding-window sequence profiling, motif/ORF discovery, and comparative genomics in Python/R";
+        starterDeliverable = "automating sequence QC, functional motif annotation, or evolutionary benchmarking pipelines";
+      }
+
+      const dataClause = fit.isClinicalWarn
+        ? "To avoid any clinical/IRB data delays, I focus exclusively on non-clinical workflows—reproducible tool development, public consortium validation (TCGA/GEO/SRA), or de-identified benchmark datasets."
+        : "Working purely in dry-lab computational biology, I require zero wet-lab reagent or bench overhead and can contribute immediately using public cohorts (TCGA/GEO/SRA) or de-identified lab datasets.";
+
+      const topicSnippet = r.Core_Topics ? String(r.Core_Topics).split(",")[0].trim() : "computational genomics";
+      const askSentence = mode === "THESIS_14M"
+        ? `I am writing to inquire about a Summer 2027 computational internship (May–July 2027) seamlessly extending into my 1-year B.Tech. Final Year Dissertation (July 2027 – May 2028) in your group at ${r.University_or_Institute || "your institute"}.`
+        : `I am writing to inquire about a Summer 2027 dry-lab research internship (May–July 2027, on-site or remote/hybrid) in your group at ${r.University_or_Institute || "your institute"} ahead of my Fall 2028 direct-Ph.D. applications.`;
+
+      subjInp.value = mode === "THESIS_14M"
+        ? `B.Tech. Bioinformatics (3rd Yr) – Summer 2027 & 1-Yr Thesis Inquiry (${topicSnippet})`
+        : `B.Tech. Bioinformatics (3rd Yr) – Summer 2027 Computational Genomics Internship (${topicSnippet})`;
+
+      bodyInp.value =
+        `Dear Prof. ${lastName},\n\n` +
+        `I am Hima Bindu Kanumuri, a 3rd-year B.Tech. Bioinformatics student at Amity University with wet-lab molecular R&D training (Revelations Biotech) and active faculty-mentored ML research (Amity × IIIT Kottayam).\n\n` +
+        `Following your lab's work on ${topicSnippet}, ${askSentence}\n\n` +
+        `${dataClause} My background aligns directly with ${skillHook}, and I can support your team immediately by ${starterDeliverable}. You can inspect my live Python/R pipelines and ${matchedModule} at ${siteUrl}.\n\n` +
+        `I have attached my CV (PDF) and would welcome a brief 10-minute chat or a starter data-analysis benchmark task.\n\n` +
+        `Warm regards,\nHima Bindu Kanumuri\nB.Tech. Bioinformatics (2024–2028) | ${siteUrl}`;
+
+      if (!fuInp.value.trim()) {
+        fuInp.value =
+          `Dear Prof. ${lastName},\n\n` +
+          `Briefly following up—I just pushed an updated reproducible ${topicSnippet} workflow to my portfolio (${siteUrl}) and GitHub.\n\n` +
+          `If your group has bandwidth for a zero-overhead Summer 2027 / 1-year dry-lab trainee, I would be grateful for a quick 10-minute chat (or direction to a senior Ph.D. scholar in your group).\n\n` +
+          `Warm regards,\nHima Bindu Kanumuri`;
+      }
+      if (wcSpan) wcSpan.textContent = countWords(bodyInp.value);
+    }
+
+    const editBox = document.getElementById(`edit-${rowNum}`);
+    if (editBox) editBox.style.display = "block";
+  }
+
   function renderList() {
     populateEvaluatorDropdown();
     renderCareerCommandStrip();
 
     const piFilter = document.getElementById("piFilter")?.value || "ALL";
     const regFilter = document.getElementById("regionFilter")?.value || "ALL";
+    const lens = document.getElementById("perspectiveFilter")?.value || "ALL";
     const sortBy = document.getElementById("sortFilter")?.value || "SHEET";
+    const toNum = (val) => parseFloat(String(val || "").replace(/[^\d.]/g, "")) || 0;
 
     let filtered = ALL_ROWS.filter(r => {
-      const st = String(r.Outreach_Status || "").toLowerCase();
-      const reg = String(r.Region || "India").toLowerCase();
-      const signals = String(r.Quick_Decision_Signals || "");
-      const grant = String(r.Grant_Funding_Signal || "");
+      if (piFilter !== "ALL") return String(r.rowNumber) === String(piFilter);
 
-      if (piFilter !== "ALL" && String(r.rowNumber) !== String(piFilter)) return false;
+      const reg = String(r.Region || "India").toLowerCase();
+      const inst = String(r.University_or_Institute || "");
+      const fit = analyzeBinduStrategicFit(r);
       if (regFilter === "INDIA" && reg !== "india") return false;
       if (regFilter === "INTL" && reg === "india") return false;
-      if (regFilter === "HYD" && !signals.includes("Hyderabad Local") && !String(r.Local_Hub_Flag || "").includes("Hyderabad Local")) return false;
+      if (regFilter === "HYD" && !fit.isHyd) return false;
 
-      if (CURRENT_FILTER === "ZERO_IRB") return !analyzeBinduStrategicFit(r).isClinicalWarn && analyzeBinduStrategicFit(r).dataTrack.includes("🧬");
-      if (CURRENT_FILTER === "GLOBAL_BRIDGE") return Boolean(analyzeBinduStrategicFit(r).globalBridge);
-      if (CURRENT_FILTER === "TOP_PRIORITY") return signals.includes("TOP PRIORITY");
-      if (CURRENT_FILTER === "HIGH_FIT") return extractFitScore(r) >= 8;
-      if (CURRENT_FILTER === "GRANT_ONLY") return grant.includes("🏆") || grant.includes("💰");
-      if (CURRENT_FILTER === "NEEDS_DRAFT") return !r.Generated_Email;
-      if (CURRENT_FILTER === "READY") return Boolean(r.Generated_Email) && !st.includes("replied");
+      if (lens === "GATE_4" && !String(r.Four_Gate_Verdict || "").includes("4/4 Gates")) return false;
+      if (lens === "HYD_CLUSTER" && !fit.isHyd) return false;
+      if (lens === "CLINICAL_TRIAL" && !(`${r.Active_Clinical_Trials || ""} ${r.PI_Archetype || ""}`.includes("🏥"))) return false;
+      if (lens === "OPEN_CODE" && !(`${r.Lab_Hiring_OpenCode || ""} ${r.PI_Research_Focus || ""}`.toLowerCase().match(/💻|github|software|pipeline|algorithm|bioconductor/))) return false;
+      if (lens === "INDUSTRY_IP" && !(`${r.Industry_Ties || ""} ${r.Patent_IP_Count || ""} ${r.Grant_Funding_Signal || ""}`.match(/Yes|💡|🏢/))) return false;
+      if (lens === "DREAM_PI" && toNum(r.PI_h_index) < 35) return false;
+      if (lens === "MID_PI" && (toNum(r.PI_h_index) < 10 || toNum(r.PI_h_index) > 35)) return false;
+
+      const st = String(r.Outreach_Status || "").toLowerCase();
+      const grantBlob = `${r.Grant_Funding_Signal || ""} ${r.Recent_Funding || ""}`;
+      if (CURRENT_FILTER === "PROMINENT") return PROMINENT_INSTITUTE_REGEX.test(inst);
+      if (CURRENT_FILTER === "GOLDMINE") return toNum(r.Opportunity_Score) >= 8 && extractFitScore(r) >= 8;
+      if (CURRENT_FILTER === "ZERO_IRB") return !fit.isClinicalWarn && fit.dataTrack.includes("🧬");
+      if (CURRENT_FILTER === "GLOBAL_BRIDGE") return Boolean(fit.globalBridge);
+      if (CURRENT_FILTER === "PRIME_GRANT") return grantBlob.includes("🏆") || grantBlob.includes("🏢");
+      if (CURRENT_FILTER === "TOP_PRIORITY") return String(r.Four_Gate_Verdict || "").includes("4/4 Gates") && String(r.PI_Email || "").includes("@") && !String(r.Email_MX_Status || "").includes("⚠️");
+      if (CURRENT_FILTER === "NEEDS_DRAFT") return !String(r.Generated_Email || "").trim();
+      if (CURRENT_FILTER === "READY") return Boolean(String(r.Generated_Email || "").trim()) && !st.includes("replied") && !st.includes("sent");
       if (CURRENT_FILTER === "FOLLOWUP") return st.includes("due");
       if (CURRENT_FILTER === "REPLIED") return st.includes("replied");
       return true;
     });
-
-    if (sortBy === "SCORE_DESC") {
-      filtered.sort((a, b) => extractFitScore(b) - extractFitScore(a));
-    }
 
     filtered = applyMasterSortAndKPIs(filtered, sortBy);
 
@@ -941,6 +1030,7 @@
         `<span class="badge ${fit.isClinicalWarn ? 'warn' : 'ok'}">${fit.dataTrack}</span> ` +
         (fit.globalBridge ? `<span class="badge ok" style="border-color:#38bdf8;color:#38bdf8;">${fit.globalBridge}</span> ` : "") +
         `<span class="badge" style="border-color:#a855f7;color:#d8b4fe;">${fit.continuity}</span>`;
+
       const roleBadge = r.Seniority_Role ? `<span class="badge">${r.Seniority_Role}</span>` : "";
       const indBadge = String(r.Industry_Ties || "").includes("Yes") ? `<span class="badge ok">${r.Industry_Ties}</span>` : "";
       const trialBadge = String(r.Active_Clinical_Trials || "").includes("🏥")
@@ -961,7 +1051,6 @@
         const isGood = tag.includes("TOP PRIORITY") || tag.includes("Mid-Size") || tag.includes("Hyderabad");
         return `<span class="badge ${isGood ? 'ok' : ''}" style="margin-right:4px;margin-bottom:3px;">${tag.trim()}</span>`;
       }).join("");
-
       const topicsLine = r.Core_Topics
         ? `<div class="muted" style="font-size:0.78rem;margin-top:2px;">🧬 Topics: ${r.Core_Topics}</div>` : "";
       const networkLine = r.Top_CoAuthors_Lineage
@@ -1000,46 +1089,58 @@
             `</div>`,
             `<div class="badge ok">${r.Outreach_Status || "Ready"}</div>`,
           `</div>`,
-          `<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;">`,
-            `<button class="secondary" onclick="generateDraft(${r.rowNumber}, this)">✨ Generate / Refresh</button>`,
-            `<button class="secondary" style="border-color:#38bdf8;color:#38bdf8;" onclick="injectOncoBinduPitch(${r.rowNumber})">🧬 OncoBindu Pitch</button>`,
-            `<button onclick="pushGmail(${r.rowNumber}, 'initial', this)">✉️ Push Gmail Draft</button>`,
-            `<button class="secondary" onclick="pushGmail(${r.rowNumber}, 'followup', this)">⏳ 10d Follow-Up</button>`,
-            `<button class="secondary" onclick="generateDay14Bump(${r.rowNumber})">⚡ Day-14 Bump</button>`,
-            `<button class="secondary" onclick="toggleBox('edit-${r.rowNumber}')">✏️ Edit Draft</button>`,
+          `<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">`,
+            `<button style="background:#38bdf8;color:#0b1120;" onclick="openPitchStudio(${r.rowNumber})">🧬 Craft / Edit Pitch</button>`,
+            `<button class="secondary" style="border-color:#10b981;color:#10b981;" onclick="pushGmail(${r.rowNumber}, 'initial', this)">✉️ Stage Gmail (+PDF CV)</button>`,
+            `<button class="secondary" onclick="pushGmail(${r.rowNumber}, 'followup', this)">⏳ Stage Follow-Up</button>`,
             `<button class="secondary" onclick="fetchAsset(${r.rowNumber}, 'interview', this)">🎯 Interview Prep</button>`,
-            `<button class="secondary" onclick="generateStarterBenchmark(${r.rowNumber})">🧪 2-Wk Pilot Plan</button>`,
+            `<button class="secondary" onclick="generateStarterBenchmark(${r.rowNumber})">🧪 2-Wk Pilot</button>`,
             `<button class="secondary" onclick="fetchAsset(${r.rowNumber}, 'sop', this)">📄 Portal SOP</button>`,
-            `<button class="secondary" onclick="fetchAsset(${r.rowNumber}, 'peer', this)">🤝 Peer Note</button>`,
-            `<button class="secondary" onclick="openLabScholarBackchannel(${r.rowNumber})">🧑‍🔬 Lab Ph.D. Backchannel</button>`,
-            `<button class="secondary" style="border-color:#a855f7;color:#d8b4fe;" onclick="generateLorBragSheet(${r.rowNumber})">🎓 LOR Brag-Sheet</button>`,
-            `<select class="secondary" style="width:auto;padding:5px 8px;margin:5px 5px 0 0;font-size:0.78rem;" onchange="if(this.value){assignLorSlot(this.value, ${r.rowNumber});this.value='';}">` +
+            `<button class="secondary" onclick="openLabScholarBackchannel(${r.rowNumber})">🧑‍🔬 Ph.D. Backchannel</button>`,
+            `<button class="secondary" style="border-color:#a855f7;color:#d8b4fe;" onclick="generateLorBragSheet(${r.rowNumber})">🎓 LOR Packet</button>`,
+            `<select class="secondary" style="width:auto;padding:6px 8px;margin:5px 0 0 0;font-size:0.78rem;" onchange="if(this.value){assignLorSlot(this.value, ${r.rowNumber});this.value='';}">` +
               `<option value="">📌 Pin LOR...</option>` +
               `<option value="1">Pin → LOR 1 (14m Thesis)</option>` +
               `<option value="2">Pin → LOR 2 (AI/Signal)</option>` +
               `<option value="3">Pin → LOR 3 (Summer/Global)</option>` +
             `</select>`,
             `<button class="secondary" onclick="openEvaluatorForRow(${r.rowNumber})">⚖️ Evaluate Offer</button>`,
-            `<button class="secondary" onclick="promptOutcomeLog(${r.rowNumber}, '${safeName}', this)">🏷️ Log Outcome</button>`,
+            `<button class="secondary" onclick="promptOutcomeLog(${r.rowNumber}, '${safeName}', this)">🏷️ Outcome</button>`,
             `<button class="secondary" style="color:#f87171;" onclick="deleteSinglePI(${r.rowNumber}, '${safeName}', this)">🗑️</button>`,
           `</div>`,
           repliedHtml,
           `<div id="asset-${r.rowNumber}" class="asset-box"></div>`,
           `<div id="edit-${r.rowNumber}" class="editor-box">`,
+            `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">` +
+              `<strong style="color:#38bdf8;">🧬 Unified Pitch &amp; Follow-Up Editor</strong>` +
+              `<div style="display:flex;gap:5px;flex-wrap:wrap;">` +
+                `<button class="secondary" style="padding:4px 8px;font-size:0.76rem;" onclick="openPitchStudio(${r.rowNumber}, 'THESIS_14M')">🔗 14m Summer+Thesis</button>` +
+                `<button class="secondary" style="padding:4px 8px;font-size:0.76rem;" onclick="openPitchStudio(${r.rowNumber}, 'SUMMER_FAST')">✈️ Summer '27 Only</button>` +
+                `<button class="secondary" style="padding:4px 8px;font-size:0.76rem;" onclick="generateDraft(${r.rowNumber}, this)">✨ AI Custom Rewrite</button>` +
+                `<button class="secondary" style="padding:4px 8px;font-size:0.76rem;" onclick="toggleBox('edit-${r.rowNumber}')">✕ Close</button>` +
+              `</div>` +
+            `</div>`,
             `<label class="muted">PI Email Address</label>`,
             `<input id="inp-email-${r.rowNumber}" value="${r.PI_Email || ""}" />`,
             `<label class="muted">Subject Line</label>`,
             `<input id="inp-subj-${r.rowNumber}" value="${(r.Subject_Line || "").replace(/"/g, '&quot;')}" />`,
             `<label class="muted">Initial Email Body (<span id="wc-${r.rowNumber}">${wc}</span> words — target 160–195)</label>`,
             `<textarea id="inp-body-${r.rowNumber}" rows="8" oninput="document.getElementById('wc-${r.rowNumber}').textContent=countWords(this.value)">${r.Generated_Email || ""}</textarea>`,
-            `<label class="muted">10-Day Follow-Up Draft</label>`,
+            `<label class="muted">Day-10 / Day-14 Value-Bump Follow-Up</label>`,
             `<textarea id="inp-fu-${r.rowNumber}" rows="4">${r.Follow_Up_Draft || ""}</textarea>`,
-            `<button onclick="saveEdits(${r.rowNumber}, this)">💾 Save Edits to Sheet</button>`,
+            `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">`,
+              `<button onclick="saveEdits(${r.rowNumber}, this)">💾 Save Sequence to Sheet</button>`,
+              `<button class="secondary" style="border-color:#10b981;color:#10b981;" onclick="pushGmail(${r.rowNumber}, 'initial', this)">✉️ Stage Initial (+PDF CV)</button>`,
+              `<button class="secondary" onclick="pushGmail(${r.rowNumber}, 'followup', this)">⏳ Stage Follow-Up</button>`,
+            `</div>`,
           `</div>`,
         `</div>`
       ].join("");
     }).join("");
   }
+
+
+  
   function toggleBox(id) {
     const el = document.getElementById(id);
     el.style.display = el.style.display === "block" ? "none" : "block";
@@ -1249,41 +1350,27 @@
       setTimeout(() => { btn.textContent = orig; }, 2000);
     } catch (e) {}
   }
-  function applyMasterSortAndKPIs(filtered, sortBy) {
-    let list = [...filtered];
-    const lens = document.getElementById("perspectiveFilter")?.value || "ALL";
+   function applyMasterSortAndKPIs(filtered, sortBy) {
+    const list = [...filtered];
     const toNum = (val) => parseFloat(String(val || "").replace(/[^\d.]/g, "")) || 0;
 
-    if (CURRENT_FILTER === "GRANT_ONLY") {
-      list = list.filter(x => {
-        const g = String(x.Grant_Funding_Signal || "");
-        return g.includes("🏆") || g.includes("💰");
-      });
-    }
-
-    if (lens === "GATE_4") {
-      list = list.filter(x => { const g = String(x.Four_Gate_Verdict || ""); return g.includes("4/4 Gates") || g.includes("✅ GO"); });
-    } else if (lens === "HYD_CLUSTER") {
-      list = list.filter(x => /hyderabad|ccmb|cdfd|iiit|lvpei|aig|niper|uoh|basavatarakam|nims|apollo|bits/.test(`${x.Bio_Cluster_Bridge || ""} ${x.Local_Hub_Flag || ""} ${x.University_or_Institute || ""}`.toLowerCase()));
-    } else if (lens === "CLINICAL_TRIAL") {
-      list = list.filter(x => { const b = `${x.Active_Clinical_Trials || ""} ${x.PI_Archetype || ""} ${x.PI_Research_Focus || ""}`.toLowerCase(); return b.includes("🏥") || /clinical|hospital|patient|cohort|trial/.test(b); });
-    } else if (lens === "OPEN_CODE") {
-      list = list.filter(x => { const b = `${x.Lab_Hiring_OpenCode || ""} ${x.PI_Research_Focus || ""}`.toLowerCase(); return b.includes("💻") || /github|software|pipeline|algorithm|computational|bioinformatics/.test(b); });
-    } else if (lens === "INDUSTRY_IP") {
-      list = list.filter(x => { const b = `${x.Industry_Ties || ""} ${x.Patent_IP_Count || ""} ${x.Grant_Funding_Signal || ""}`.toLowerCase(); return b.includes("yes") || b.includes("💡") || b.includes("🏢"); });
-    } else if (lens === "DREAM_PI") {
-      list = list.filter(x => toNum(x.PI_h_index) >= 35 || String(x.PI_Archetype || "").includes("Senior Dream PI"));
-    } else if (lens === "MID_PI") {
-      list = list.filter(x => { const h = toNum(x.PI_h_index); return (h >= 10 && h < 35) || String(x.Seniority_Role || "").includes("Active PI"); });
-    }
-
-    if (sortBy === "SHEET") list.sort((a, b) => Number(a.rowNumber || 0) - Number(b.rowNumber || 0));
-    else if (sortBy === "OPP_DESC") list.sort((a, b) => toNum(b.Opportunity_Score) - toNum(a.Opportunity_Score));
-    else if (sortBy === "HINDEX_DESC") list.sort((a, b) => toNum(b.PI_h_index) - toNum(a.PI_h_index));
-    else if (sortBy === "SCORE_DESC") list.sort((a, b) => (extractFitScore(b) || toNum(b.Opportunity_Score)) - (extractFitScore(a) || toNum(a.Opportunity_Score)));
-    else if (sortBy === "GRANT_FIRST") {
-      const grantRank = (r) => String(r.Grant_Funding_Signal || "").includes("🏆") ? 2 : (String(r.Grant_Funding_Signal || "").includes("💰") ? 1 : 0);
-      list.sort((a, b) => grantRank(b) - grantRank(a));
+    if (sortBy === "SHEET") {
+      list.sort((a, b) => Number(a.rowNumber || 0) - Number(b.rowNumber || 0));
+    } else if (sortBy === "OPP_DESC") {
+      list.sort((a, b) => (toNum(b.Opportunity_Score) - toNum(a.Opportunity_Score)) || (toNum(b.PI_h_index) - toNum(a.PI_h_index)));
+    } else if (sortBy === "HINDEX_DESC") {
+      list.sort((a, b) => (toNum(b.PI_h_index) - toNum(a.PI_h_index)) || (toNum(b.PI_Citations) - toNum(a.PI_Citations)));
+    } else if (sortBy === "SCORE_DESC") {
+      list.sort((a, b) => (extractFitScore(b) - extractFitScore(a)) || (toNum(b.Opportunity_Score) - toNum(a.Opportunity_Score)));
+    } else if (sortBy === "GRANT_FIRST") {
+      const grantRank = (r) => {
+        const g = `${r.Grant_Funding_Signal || ""} ${r.Recent_Funding || ""}`;
+        if (g.includes("🏆")) return 3;
+        if (g.includes("🏢")) return 2;
+        if (g.includes("💰")) return 1;
+        return 0;
+      };
+      list.sort((a, b) => (grantRank(b) - grantRank(a)) || (toNum(b.Opportunity_Score) - toNum(a.Opportunity_Score)));
     }
 
     const scores = list.map(x => toNum(x.Opportunity_Score)).filter(n => n > 0);
@@ -1293,7 +1380,7 @@
     const verEl = document.getElementById("kpiVerified");
 
     if (avgEl) avgEl.textContent = scores.length ? `${(scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1)} / 10` : "- / 10";
-    if (primeEl) primeEl.textContent = list.filter(x => String(x.Recent_Funding || x.Grant_Funding_Signal || "").includes("🏆")).length;
+    if (primeEl) primeEl.textContent = list.filter(x => `${x.Recent_Funding || ""} ${x.Grant_Funding_Signal || ""}`.includes("🏆")).length;
     if (indEl) indEl.textContent = list.filter(x => String(x.Industry_Ties || "").includes("Yes")).length;
     if (verEl) verEl.textContent = list.filter(x => String(x.PI_Email || "").includes("@") && !String(x.Email_MX_Status || "").includes("⚠️")).length;
 
@@ -1439,12 +1526,19 @@
   }
 
   async function generateDraft(row, btn) {
+    const orig = btn.textContent;
     btn.disabled = true; btn.textContent = "Generating...";
-    const res = await apiCall({ action: "generateDraft", row });
-    if (res.status === "ok") { alert("Draft, Grants, MX Check & Fit Score updated!"); await unlockApp(); }
-    else { alert("Error: " + res.message); }
-    btn.disabled = false;
+    try {
+      const res = await apiCall({ action: "generateDraft", row });
+      if (res.status === "ok") { alert("AI Draft, Grants, MX Check & Fit Score updated!"); await unlockApp(); }
+      else { alert("Quota/API Notice: " + res.message + "\n\nTip: Use the instant zero-quota pitch buttons in this editor!"); }
+    } catch (e) {
+      alert("Request error: " + e.message);
+    } finally {
+      btn.disabled = false; btn.textContent = orig;
+    }
   }
+
 
   async function pushGmail(row, type, btn) {
     btn.disabled = true; btn.textContent = "Saving Draft...";
