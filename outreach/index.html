@@ -544,25 +544,6 @@
       ).join("");
   }
 
-  function generateDay14Bump(rowNum) {
-    const r = ALL_ROWS.find(x => String(x.rowNumber) === String(rowNum));
-    if (!r) return;
-    const lastName = String(r.Professor_Name || "Professor").replace(/Dr\.|Prof\.|,?\s*Ph\.?D\.?/gi, "").trim().split(" ").pop();
-    const topic = r.Core_Topics ? String(r.Core_Topics).split(",")[0].trim() : "computational genomics";
-    const siteUrl = ["https://", "oncobindu", ".", "com"].join("");
-
-    const bump =
-      `Dear Prof. ${lastName},\n\n` +
-      `Briefly bumping this up—I just pushed an updated reproducible ${topic} workflow to my portfolio (${siteUrl}) and GitHub.\n\n` +
-      `If your group has bandwidth for a zero-overhead Summer 2027 / 1-year dry-lab trainee, I would be grateful for a quick 10-minute chat.\n\n` +
-      `Warm regards,\nHima Bindu Kanumuri`;
-
-    const fuBox = document.getElementById(`inp-fu-${rowNum}`);
-    if (fuBox) fuBox.value = bump;
-    const editBox = document.getElementById(`edit-${rowNum}`);
-    if (editBox) editBox.style.display = "block";
-  }
-
   function generateStarterBenchmark(rowNum) {
     const r = ALL_ROWS.find(x => String(x.rowNumber) === String(rowNum));
     if (!r) return;
